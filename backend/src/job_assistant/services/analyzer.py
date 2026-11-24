@@ -9,7 +9,7 @@ class AnalysisService:
         self._analyzer = analyzer
 
     def analyze(self, job_desc, cv) -> AnalysisResponse:
-        if not self._guard(cv=cv):
+        if not self._guard(cv=cv) or not self._guard(cv=job_desc):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST, detail="Prompt injection"
             )
