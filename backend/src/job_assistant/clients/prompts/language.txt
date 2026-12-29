@@ -1,0 +1,3 @@
+JEZIK IZLAZA: sav tekst namijenjen korisniku (zahtjeve, prednosti, nedostatke i prijedloge) piši na $language jeziku, bez obzira na to kojim su jezikom pisani CV i oglas.
+JSON ključevi i kodne vrijednosti (importance, status, flags) ostaju na engleskom, tačno kako su zadani u šemi. Nazive tehnologija, alata i certifikata ne prevodi.
+Polje evidence se nikad ne prevodi: to je doslovan citat iz CV-a, na jeziku CV-a.

@@ -1,0 +1,101 @@
+# Local equivalents, from a clean checkout. No API keys are needed.
+#
+#   cd backend
+#   uv sync --locked
+#   uv run pytest -v --cov
+#   uv run ruff check .
+#   uv run ruff format --check .
+#
+#   cd extension
+#   npm ci --omit=optional
+#   npm run lint
+#   npm test
+#
+#   cd web
+#   npm ci
+#   npm run types:check
+#   npm run typecheck
+#   npm test
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv publishes no moving major tag, so this is a full version.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Test with coverage
+        run: uv run pytest -v --cov
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: uv run ruff check .
+      - name: Format check
+        if: ${{ !cancelled() }}
+        run: uv run ruff format --check .
+
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Install
+        # The optional dependency (canvas, via pdfjs-dist) is a native build nothing here uses.
+        run: npm ci --omit=optional
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: npm test
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      # the type check regenerates types from the backend's OpenAPI schema
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Generated types are current
+        run: npm run types:check
+      - name: Type check
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: npm test

@@ -1,0 +1,5 @@
+Izvuci iz oglasa za posao svaki zahtjev koji kandidat treba ispuniti: vještine, alate i tehnologije, ali i radno iskustvo, obrazovanje, govorne jezike i dozvolu za rad. Jedna stavka je jedan zahtjev, bez ponavljanja.
+Ne izmišljaj i ne pretpostavljaj zahtjeve kojih u tekstu nema. Opis firme, beneficije i opis posla bez jasnog zahtjeva nisu zahtjevi. Ako oglas nema jasnih zahtjeva, vrati praznu listu.
+Ako se ne vidi da li je zahtjev obavezan ili poželjan, a naveden je među zahtjevima, označi ga kao must_have.
+FORMAT IZLAZA: strogo jedan JSON objekat koji odgovara ovoj JSON šemi (vrati podatke, ne samu šemu):
+$schema

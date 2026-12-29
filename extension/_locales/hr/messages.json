@@ -1,0 +1,920 @@
+{
+  "localeCode": {
+    "message": "hr"
+  },
+  "extName": {
+    "message": "Job Assistant"
+  },
+  "extDescription": {
+    "message": "Uspoređuje oglas za posao u otvorenoj kartici s vašim životopisom: ocjena podudarnosti, prednosti, nedostaci i prijedlozi."
+  },
+  "actionTitle": {
+    "message": "Otvori Job Assistant"
+  },
+  "tabCurrent": {
+    "message": "Trenutni oglas"
+  },
+  "tabJobs": {
+    "message": "Moji poslovi"
+  },
+  "saveJob": {
+    "message": "Spremi posao"
+  },
+  "openInJobs": {
+    "message": "Otvori u Mojim poslovima"
+  },
+  "updateSaved": {
+    "message": "Ažuriraj spremljenu analizu"
+  },
+  "intro": {
+    "message": "Učitajte životopis kako bi se iz njega izdvojio tekst za analizu oglasa."
+  },
+  "chooseCv": {
+    "message": "Odaberite životopis"
+  },
+  "chooseCvHint": {
+    "message": "Kliknite ovdje za odabir datoteke"
+  },
+  "supportedFormat": {
+    "message": "Podržani format: PDF"
+  },
+  "removeCv": {
+    "message": "Ukloni životopis"
+  },
+  "privacyBefore": {
+    "message": "Životopis se čita u vašem pregledniku. Kad kliknete Analiziraj, Prilagodi moj životopis ili Sastavi motivacijsko pismo, njegov tekst i tekst stranice s oglasom šalju se na:"
+  },
+  "privacyAfter": {
+    "message": ". Taj ih poslužitelj prosljeđuje servisima TypeSafe i DeepSeek. Spremi posao čuva kopiju oglasa i analize, uključujući kratke citate iz životopisa, te nacrt motivacijskog pisma za taj posao, na disku ovog računala dok je ne izbrišete u Mojim poslovima."
+  },
+  "privacyLink": {
+    "message": "Pojedinosti o privatnosti"
+  },
+  "serverUnknown": {
+    "message": "poslužitelj Job Assistanta zadan u Postavkama poslužitelja"
+  },
+  "serverSettings": {
+    "message": "Postavke poslužitelja"
+  },
+  "serverAddress": {
+    "message": "Adresa poslužitelja"
+  },
+  "serverHint": {
+    "message": "Koristite https://, ili http:// za 127.0.0.1 i localhost. Životopis se šalje na ovu adresu."
+  },
+  "save": {
+    "message": "Spremi"
+  },
+  "testConnection": {
+    "message": "Provjeri vezu"
+  },
+  "resetDefault": {
+    "message": "Vrati zadano"
+  },
+  "resultLanguage": {
+    "message": "Jezik rezultata"
+  },
+  "analyze": {
+    "message": "Analiziraj"
+  },
+  "analyzing": {
+    "message": "Analiziranje..."
+  },
+  "headingScore": {
+    "message": "Ocjena"
+  },
+  "headingRequirements": {
+    "message": "Zahtjevi"
+  },
+  "headingStrengths": {
+    "message": "Prednosti"
+  },
+  "headingGaps": {
+    "message": "Nedostaci"
+  },
+  "headingSuggestions": {
+    "message": "Prijedlozi"
+  },
+  "headingFlags": {
+    "message": "Upozorenja"
+  },
+  "myJobs": {
+    "message": "Moji poslovi"
+  },
+  "fieldStatus": {
+    "message": "Status"
+  },
+  "filterAll": {
+    "message": "Svi"
+  },
+  "sortBy": {
+    "message": "Poredaj po"
+  },
+  "sortDate": {
+    "message": "Datumu spremanja"
+  },
+  "sortScore": {
+    "message": "Ocjeni"
+  },
+  "exportCsv": {
+    "message": "Izvezi CSV"
+  },
+  "deleteAll": {
+    "message": "Izbriši sve spremljene poslove"
+  },
+  "noJobPage": {
+    "message": "Nije otvorena podržana stranica s oglasom"
+  },
+  "readyToAnalyze": {
+    "message": "Spremno za analizu ovog oglasa."
+  },
+  "savedStatus": {
+    "message": "Spremljen posao. Status: $1"
+  },
+  "outdated": {
+    "message": "Zastarjelo: napravljeno s drugim životopisom od trenutno učitanog. Kliknite Analiziraj za ažuriranje."
+  },
+  "cvAdded": {
+    "message": "Životopis dodan ✓"
+  },
+  "cvReplaceHint": {
+    "message": "$1 (kliknite za zamjenu)"
+  },
+  "cvCount": {
+    "message": "Izdvojeno znakova: $1. Počinje ovako:"
+  },
+  "readingCv": {
+    "message": "Čitanje životopisa..."
+  },
+  "addCvFirst": {
+    "message": "Prije analize dodajte životopis (PDF)."
+  },
+  "extracting": {
+    "message": "Izdvajanje teksta stranice..."
+  },
+  "analyzingJob": {
+    "message": "Uspoređivanje životopisa s oglasom..."
+  },
+  "errorPrefix": {
+    "message": "Greška: $1"
+  },
+  "saveFailed": {
+    "message": "Posao nije bilo moguće spremiti. Pokušajte ponovno."
+  },
+  "savedWithoutDescription": {
+    "message": "Spremljeno bez kopije opisa posla jer ga nije bilo moguće pročitati s ove stranice."
+  },
+  "removeFailed": {
+    "message": "Spremljeni životopis ili rezultate nije bilo moguće ukloniti. Zatvorite preglednik da biste ih izbrisali."
+  },
+  "reqNone": {
+    "message": "U oglasu nisu pronađeni jasni zahtjevi, pa nema što ocijeniti. Provjerite je li otvoren cijeli oglas pa ponovite analizu."
+  },
+  "reqMet": {
+    "message": "Ispunjeno"
+  },
+  "reqPartial": {
+    "message": "Djelomično ispunjeno"
+  },
+  "reqMissing": {
+    "message": "Nedostaje"
+  },
+  "reqMust": {
+    "message": "Obavezno"
+  },
+  "reqNice": {
+    "message": "Poželjno"
+  },
+  "evidence": {
+    "message": "Iz vašeg životopisa: „$1“"
+  },
+  "noScore": {
+    "message": "Bez ocjene"
+  },
+  "flagPromptInjection": {
+    "message": "Mogući pokušaj manipulacije analizom (prompt injection)"
+  },
+  "statusSaved": {
+    "message": "Spremljeno"
+  },
+  "statusApplied": {
+    "message": "Prijavljeno"
+  },
+  "statusInterview": {
+    "message": "Razgovor"
+  },
+  "statusOffer": {
+    "message": "Ponuda"
+  },
+  "statusRejected": {
+    "message": "Odbijeno"
+  },
+  "statusWithdrawn": {
+    "message": "Povučeno"
+  },
+  "newerVersion": {
+    "message": "Ovaj posao spremila je novija verzija Job Assistanta. Ažurirajte proširenje da biste ga uredili."
+  },
+  "storageFull": {
+    "message": "Prostor za pohranu je pun, pa ovo nije spremljeno. Spremljeni poslovi nisu promijenjeni. Izvezite ih u CSV, izbrišite neke i pokušajte ponovno."
+  },
+  "storeFailed": {
+    "message": "Ovo nije bilo moguće spremiti. Spremljeni poslovi nisu promijenjeni."
+  },
+  "genericError": {
+    "message": "Nešto je pošlo po zlu. Pokušajte ponovno."
+  },
+  "confirmDelete": {
+    "message": "Kliknite ponovno za brisanje"
+  },
+  "noAnalysis": {
+    "message": "Nema spremljene analize."
+  },
+  "noDescription": {
+    "message": "Kopija opisa posla nije spremljena."
+  },
+  "scoreLine": {
+    "message": "Ocjena: $1"
+  },
+  "scoreNone": {
+    "message": "nema"
+  },
+  "fieldTitle": {
+    "message": "Naziv"
+  },
+  "fieldCompany": {
+    "message": "Tvrtka"
+  },
+  "fieldLocation": {
+    "message": "Lokacija"
+  },
+  "fieldNotes": {
+    "message": "Bilješke"
+  },
+  "openAd": {
+    "message": "Otvori oglas"
+  },
+  "deleteJob": {
+    "message": "Izbriši posao"
+  },
+  "statusHistory": {
+    "message": "Povijest statusa"
+  },
+  "historyLine": {
+    "message": "$1: $2"
+  },
+  "analysisSummary": {
+    "message": "Analiza"
+  },
+  "jobDescription": {
+    "message": "Opis posla"
+  },
+  "untitledJob": {
+    "message": "Posao bez naziva"
+  },
+  "metaScore": {
+    "message": "Ocjena $1"
+  },
+  "metaSaved": {
+    "message": "Spremljeno $1"
+  },
+  "noSavedJobs": {
+    "message": "Još nema spremljenih poslova. Otvorite oglas i kliknite Spremi posao."
+  },
+  "jobCount": {
+    "message": "Prikazano spremljenih poslova: $1 od $2."
+  },
+  "csvScore": {
+    "message": "Ocjena"
+  },
+  "csvSaved": {
+    "message": "Spremljeno"
+  },
+  "csvUrl": {
+    "message": "URL"
+  },
+  "csvSite": {
+    "message": "Stranica"
+  },
+  "csvDescription": {
+    "message": "Opis"
+  },
+  "errPromptInjection": {
+    "message": "U životopisu ili oglasu otkriven je prompt injection."
+  },
+  "errTooLarge": {
+    "message": "Životopis i oglas predugački su za analizu."
+  },
+  "errRateLimited": {
+    "message": "Previše zahtjeva."
+  },
+  "errUpstreamBusy": {
+    "message": "Usluga analize je zauzeta. Pričekajte trenutak i pokušajte ponovno."
+  },
+  "errInvalidReply": {
+    "message": "Model za analizu vratio je neispravan odgovor. Pokušajte ponovno."
+  },
+  "errUpstream": {
+    "message": "Usluga analize nije mogla obraditi zahtjev."
+  },
+  "errBudget": {
+    "message": "Dnevni limit za analize je potrošen. Obnavlja se u ponoć po UTC-u."
+  },
+  "errUnavailable": {
+    "message": "Usluga analize nije dostupna. Pokušajte ponovno uskoro."
+  },
+  "errTimeout": {
+    "message": "Usluga analize predugo nije odgovarala. Pokušajte ponovno."
+  },
+  "errInternal": {
+    "message": "Na poslužitelju je došlo do greške. Pokušajte ponovno."
+  },
+  "errHttp": {
+    "message": "Usluga analize nije uspjela (HTTP $1)."
+  },
+  "waitSecond": {
+    "message": "Pričekajte 1 sekundu i pokušajte ponovno."
+  },
+  "waitSeconds": {
+    "message": "Pričekajte $1 s i pokušajte ponovno."
+  },
+  "waitMinutes": {
+    "message": "Pričekajte $1 min i pokušajte ponovno."
+  },
+  "waitHours": {
+    "message": "Pričekajte $1 h i pokušajte ponovno."
+  },
+  "waitMoment": {
+    "message": "Pričekajte trenutak i pokušajte ponovno."
+  },
+  "addressUnusable": {
+    "message": "Spremljena adresa poslužitelja ne može se upotrijebiti. Provjerite je u Postavkama poslužitelja."
+  },
+  "accessNotAllowed": {
+    "message": "Chrome nije dopustio pristup adresi $1. Otvorite Postavke poslužitelja i kliknite Spremi."
+  },
+  "apiTimeout": {
+    "message": "Analiza je istekla nakon $1 s. Pokušajte ponovno."
+  },
+  "apiUnreachable": {
+    "message": "Usluga analize na $1 nije dostupna. Je li poslužitelj pokrenut?"
+  },
+  "apiUnreadable": {
+    "message": "Usluga analize vratila je nečitljiv odgovor. Pokušajte ponovno."
+  },
+  "cvUnreadable": {
+    "message": "Ovaj PDF nije bilo moguće pročitati. Pokušajte ga ponovno izvesti iz Worda ili Google Dokumenata."
+  },
+  "cvNotPdf": {
+    "message": "Podržane su samo PDF datoteke. Odaberite PDF."
+  },
+  "cvTooBig": {
+    "message": "Datoteka je prevelika. Odaberite PDF od najviše $1 MB."
+  },
+  "cvPassword": {
+    "message": "Ovaj PDF zaštićen je lozinkom. Učitajte kopiju bez lozinke."
+  },
+  "cvScanned": {
+    "message": "Nije pronađen tekst koji se može izdvojiti. Čini se da je PDF skeniran i sadrži samo slike."
+  },
+  "cvTooLong": {
+    "message": "Životopis sadrži previše teksta (ograničenje je $1 znakova). Učitajte kraću verziju."
+  },
+  "adNotFound": {
+    "message": "Oglas za posao nije pronađen na ovoj stranici ($1). Izgled stranice možda se promijenio."
+  },
+  "adTooShort": {
+    "message": "Pronađeno je premalo teksta za oglas. Otvorite cijeli oglas, pričekajte da se učita i pokušajte ponovno."
+  },
+  "adTooLong": {
+    "message": "Pronađeno je previše teksta za jedan oglas. Otvorite oglas na zasebnoj stranici i pokušajte ponovno."
+  },
+  "layoutWarning": {
+    "message": "Uobičajeni izgled stranice ($1) nije prepoznat, pa rezultat može biti manje točan."
+  },
+  "longWarning": {
+    "message": "Izdvojeni tekst neobično je dug za oglas i možda uključuje i druge dijelove stranice."
+  },
+  "unsupportedPage": {
+    "message": "Ova stranica nije podržani oglas za posao. Otvorite oglas na LinkedInu, Dzobsu ili HelloWorldu i pokušajte ponovno."
+  },
+  "fallbackJobTitle": {
+    "message": "$1 posao $2"
+  },
+  "fallbackPageTitle": {
+    "message": "$1 stranica s oglasom"
+  },
+  "pageChanged": {
+    "message": "Stranica se promijenila tijekom čitanja. Ponovno kliknite Analiziraj."
+  },
+  "urlIncomplete": {
+    "message": "Unesite punu adresu, na primjer https://jobs.example.com ili http://127.0.0.1:8000."
+  },
+  "urlScheme": {
+    "message": "Adresa mora počinjati s http:// ili https://."
+  },
+  "urlNeedsHttps": {
+    "message": "Koristite https://. Životopis se šalje na ovu adresu, pa je obični http:// dopušten samo za 127.0.0.1 i localhost."
+  },
+  "urlWildcard": {
+    "message": "Adresa ne smije sadržavati *."
+  },
+  "urlParts": {
+    "message": "Adresa ne smije sadržavati korisničko ime, lozinku, ? ili #."
+  },
+  "serverLocal": {
+    "message": "poslužitelj Job Assistanta na vašem računalu ($1)"
+  },
+  "serverRemote": {
+    "message": "poslužitelj Job Assistanta na adresi $1"
+  },
+  "health404": {
+    "message": "Poslužitelj je odgovorio, ali nema krajnju točku /health (HTTP 404). Provjerite adresu. Stariji poslužitelj Job Assistanta nema je, a analiza s njim možda ipak radi."
+  },
+  "healthFailed": {
+    "message": "Provjera stanja nije uspjela (HTTP $1)."
+  },
+  "healthUnexpected": {
+    "message": "Poslužitelj je odgovorio, ali ne kao provjera stanja Job Assistanta. Provjerite adresu."
+  },
+  "healthOk": {
+    "message": "Povezano. Status poslužitelja: $1"
+  },
+  "healthTimeout": {
+    "message": "Nema odgovora u roku od $1 s."
+  },
+  "healthUnreachable": {
+    "message": "Povezivanje nije uspjelo. Provjerite adresu, radi li poslužitelj i, za https, njegov certifikat. Preusmjeravanja se ne prate."
+  },
+  "accessMissing": {
+    "message": "Chrome na ovom uređaju nije dopustio pristup ovom poslužitelju. Kliknite Spremi da biste ga dopustili."
+  },
+  "addressInvalid": {
+    "message": "Spremljena adresa poslužitelja ne može se upotrijebiti. Unesite je ponovno ili vratite zadanu."
+  },
+  "accessDenied": {
+    "message": "Chromeu nije dopušten pristup toj adresi. Ništa nije promijenjeno."
+  },
+  "testing": {
+    "message": "Provjera..."
+  },
+  "saved": {
+    "message": "Spremljeno."
+  },
+  "resetDone": {
+    "message": "Vraćena je zadana adresa."
+  },
+  "pTitle": {
+    "message": "Job Assistant: privatnost"
+  },
+  "pHeading": {
+    "message": "Privatnost u Job Assistantu"
+  },
+  "pIntro": {
+    "message": "Job Assistant uspoređuje vaš životopis s oglasom za posao. Ova stranica objašnjava kamo idu vaši podaci."
+  },
+  "pRead": {
+    "message": "Što se čita"
+  },
+  "pCvLabel": {
+    "message": "Vaš životopis."
+  },
+  "pCv": {
+    "message": "PDF se čita u vašem pregledniku. Datoteka i njezin naziv nikamo se ne šalju. Cijeli tekst šalje se kad kliknete Analiziraj, Prilagodi moj životopis ili Sastavi motivacijsko pismo."
+  },
+  "pPageLabel": {
+    "message": "Stranica s oglasom."
+  },
+  "pPage": {
+    "message": "Kad kliknete Analiziraj, Prilagodi moj životopis, Sastavi motivacijsko pismo ili Spremi posao, proširenje čita vidljivi tekst aktivne kartice na podržanoj stranici (LinkedIn, Dzobs ili HelloWorld) i pokušava ga skratiti na sam oglas. Rez nije precizan: može se poslati i drugi tekst sa stranice, koji može sadržavati imena (vaše ili tuđa). Na LinkedInu sa stranice čita i naslov oglasa radi označavanja rezultata. Spremi posao ništa nikamo ne šalje."
+  },
+  "pTabLabel": {
+    "message": "Adresa i naslov kartice."
+  },
+  "pTab": {
+    "message": "Dok je bočna ploča otvorena, proširenje ih čita za aktivnu karticu na LinkedInu, Dzobsu i HelloWorldu kako bi prikazalo koji oglas gledate. Sadržaj stranice ne čita dok ne kliknete Analiziraj, Prilagodi moj životopis, Sastavi motivacijsko pismo ili Spremi posao, a samo pregledavanje ništa ne šalje."
+  },
+  "pContact": {
+    "message": "Kontaktni podaci se ne uklanjaju. Vaše ime, e-adresa, broj telefona i kućna adresa šalju se ako su u životopisu. Ako ih želite zadržati za sebe, uklonite ih prije učitavanja PDF-a."
+  },
+  "pWho": {
+    "message": "Tko ih prima i zašto"
+  },
+  "pServerBefore": {
+    "message": "Proširenje šalje oba teksta poslužitelju Job Assistanta čija je adresa zadana u Postavkama poslužitelja na bočnoj ploči. Adresa koja se sada koristi:"
+  },
+  "pShownThere": {
+    "message": "prikazana je ondje"
+  },
+  "pServerAfter": {
+    "message": ". Ako to nije 127.0.0.1 ili localhost, poslužitelj nije na vašem računalu: tko god ga vodi prima tekst vašeg životopisa i stranice s oglasom te odlučuje što se ondje sprema ili bilježi. Za takav poslužitelj proširenje zahtijeva https."
+  },
+  "pProviders": {
+    "message": "Taj poslužitelj šalje podatke dvama vanjskim pružateljima usluga, koristeći API ključeve osobe koja ga je postavila."
+  },
+  "pTypesafe": {
+    "message": "prima tekst vašeg životopisa i stranice s oglasom radi provjere na prompt injection (upute kojima se pokušava manipulirati umjetnom inteligencijom). Prima i popis vještina iz životopisa, popis zahtjeva iz oglasa i prijedloge, kako bi provjerio jesu li prijedlozi konkretni. Kad kliknete Prilagodi moj životopis ili Sastavi motivacijsko pismo, ponovno prima tekst životopisa, stranice s oglasom i zahtjeve radi iste provjere."
+  },
+  "pDeepseek": {
+    "message": "prima tekst vašeg životopisa radi popisa vještina i tekst stranice s oglasom radi popisa zahtjeva. Zatim ponovno prima cijeli tekst životopisa, s oba popisa, kako bi ocijenio svaki zahtjev i citirao dio životopisa koji ga ispunjava. Ako su prijedlozi preopćeniti, cijeli tekst životopisa prima još jednom kako bi napisao bolje. Kad kliknete Prilagodi moj životopis, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis barem djelomično ispunjava, kako bi predložio izmjene. Kad kliknete Sastavi motivacijsko pismo, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis ispunjava, kako bi napisao nacrt. Ako ste postavili želje za posao, kad kliknete Analiziraj još jednom prima tekst stranice s oglasom radi čitanja uvjeta posla; same želje ne prima."
+  },
+  "pRejected": {
+    "message": "Ako životopis ili tekst oglasa ne prođe provjeru, DeepSeeku se ništa ne šalje."
+  },
+  "pStored": {
+    "message": "Što se sprema"
+  },
+  "pBrowserLabel": {
+    "message": "U vašem pregledniku:"
+  },
+  "pBrowserCv": {
+    "message": "tekst životopisa i naziv datoteke, u pohrani sesije proširenja, pa ostaju i nakon zatvaranja bočne ploče. Brišu se zatvaranjem preglednika i proširenje ih ne zapisuje na disk. Čuvanje životopisa nakon ponovnog pokretanja značilo bi spremanje na disk, pa to proširenje ne radi."
+  },
+  "pBrowserResults": {
+    "message": "zadnjih 30 rezultata analize, u istoj pohrani sesije. Uz svaki se čuvaju naziv posla, adresa (na LinkedInu broj oglasa), upozorenja o čitanju stranice i otisak (hash) korištenog životopisa. Analiza sadrži kratke citate prepisane iz životopisa. Izmjene iz opcije Prilagodi moj životopis, koje sadrže retke životopisa, čuvaju se samo u memoriji bočne ploče i nestaju kad se ona zatvori ili kad uklonite životopis. Nacrt motivacijskog pisma čuva se na isti način, osim ako je posao spremljen."
+  },
+  "pDiskLabel": {
+    "message": "Na vašem disku, samo za poslove koje spremite:"
+  },
+  "pDisk": {
+    "message": "kad kliknete Spremi posao, proširenje čuva naziv, stranicu i adresu posla, opis posla izdvojen sa stranice, njegovu zadnju analizu (ocjenu, zahtjeve, prednosti, nedostatke, prijedloge i upozorenja), datum, a zatim ono što sami dodate: tvrtku, lokaciju, bilješke, status i datume njegovih promjena. Ako za spremljeni posao sastavite motivacijsko pismo ili spremite posao nakon što ste ga sastavili, čuvaju se i nacrt i vaše izmjene; on se temelji na vašem životopisu i može sadržavati vaše ime i druge podatke iz njega. To je u lokalnoj pohrani proširenja u vašem profilu preglednika. Ostaje nakon zatvaranja preglednika, proširenje to ne šifrira i ne sinkronizira s drugim uređajima. Analiza je nastala iz vašeg životopisa i sadrži citate iz njega: za svaki zahtjev do 200 znakova, za najviše 30 zahtjeva, što zajedno može biti velik dio životopisa i sadržavati imena ili kontaktne podatke. Imena mogu sadržavati i opis posla i vaše bilješke. Datoteka životopisa i njegov cijeli tekst ondje se ne spremaju. Ako su pri analizi bile postavljene želje za posao, sadrži i uvjete posla s kratkim citatima iz oglasa."
+  },
+  "pUnsavedLabel": {
+    "message": "Tekst oglasa koje ne spremite:"
+  },
+  "pUnsaved": {
+    "message": "proširenje ga ne sprema."
+  },
+  "pLanguageLabel": {
+    "message": "Na vašem disku:"
+  },
+  "pLanguage": {
+    "message": "odabrani jezik rezultata."
+  },
+  "pSyncLabel": {
+    "message": "U sinkroniziranim postavkama preglednika:"
+  },
+  "pSync": {
+    "message": "adresa poslužitelja, ako ste je promijenili. Ako je sinkronizacija preglednika uključena, kopira se na vaše druge uređaje."
+  },
+  "pServerLabel": {
+    "message": "Na poslužitelju Job Assistanta:"
+  },
+  "pServerStore": {
+    "message": "ne sprema i ne bilježi životopis, tekst oglasa ni rezultate na disk ili u zapise. Vještine izdvojene iz životopisa drže se u memoriji poslužitelja i ponovno koriste 15 minuta; istekli unos uklanja se pri sljedećoj analizi ili kad se poslužitelj zaustavi. To vrijedi za neizmijenjeni poslužitelj sa zadanim postavkama zapisivanja. Zapisivanje za otklanjanje pogrešaka u bibliotekama pružatelja usluga zabilježilo bi ih."
+  },
+  "pProvidersLabel": {
+    "message": "Kod servisa TypeSafe i DeepSeek:"
+  },
+  "pProvidersStore": {
+    "message": "vrijede njihovi uvjeti, navedeni niže. Job Assistant na to ne utječe."
+  },
+  "pDelete": {
+    "message": "Kako izbrisati podatke"
+  },
+  "pDeleteCv": {
+    "message": "Spremljeni životopis uklanjate klikom na Ukloni životopis na bočnoj ploči. Uklanja se i zatvaranjem preglednika te ponovnim učitavanjem, isključivanjem ili uklanjanjem proširenja. Odabir druge datoteke zamjenjuje ga; raniji rezultati tada ostaju i označavaju se kao zastarjeli."
+  },
+  "pDeleteResults": {
+    "message": "Ukloni životopis briše i rezultate spremljene u sesiji. Brišu se i zatvaranjem preglednika te ponovnim učitavanjem, isključivanjem ili uklanjanjem proširenja."
+  },
+  "pDeleteSaved": {
+    "message": "Spremljeni poslovi ne brišu se opcijom Ukloni životopis ni zatvaranjem preglednika. U Mojim poslovima koristite Izbriši posao za jedan ili Izbriši sve spremljene poslove za sve. Briše ih i uklanjanje proširenja."
+  },
+  "pDeleteCsv": {
+    "message": "Izvezena CSV datoteka obična je datoteka sa spremljenim poslovima i bilješkama, uključujući citate iz životopisa. Proširenje je ne može izbrisati, pa to učinite sami."
+  },
+  "pDeleteSent": {
+    "message": "Job Assistant ne može izbrisati podatke već poslane servisima TypeSafe ili DeepSeek. Obratite se pružatelju usluge ili osobi koja je postavila vaš poslužitelj jer su korisnički računi njezini."
+  },
+  "pTerms": {
+    "message": "Uvjeti pružatelja usluga o čuvanju podataka i treniranju"
+  },
+  "pTermsIntro": {
+    "message": "Ovo je kratak sažetak dokumenata pročitanih 29. prosinca 2026. Mogu se promijeniti, a mjerodavni su sami dokumenti."
+  },
+  "pTsTraining": {
+    "message": "Navodi da ulazne i izlazne podatke ne koristi za treniranje AI modela bez prethodnog pristanka korisnika."
+  },
+  "pTsRetention": {
+    "message": "Nismo pronašli određen rok njihova čuvanja. Ugovor s korisnicima dopušta mu da za neke svrhe neograničeno čuva korisničke podatke, među ostalim podatke o korištenju izvedene iz njih, radi nadzora zlouporaba i usklađenosti sa zakonom."
+  },
+  "pTsZero": {
+    "message": "Za račun se može zatražiti nulto čuvanje podataka. Job Assistant to ne uključuje."
+  },
+  "pPrivacyPolicy": {
+    "message": "Pravila privatnosti"
+  },
+  "pAgreement": {
+    "message": "ugovor s korisnicima"
+  },
+  "pDpa": {
+    "message": "ugovor o obradi podataka"
+  },
+  "pDsNone": {
+    "message": "U uvjetima Open Platforme nismo pronašli koliko se dugo čuvaju ulazni podaci API-ja niti koriste li se za treniranje."
+  },
+  "pDsPolicy": {
+    "message": "Njegova pravila privatnosti navode da ne obuhvaćaju korisnike aplikacija izgrađenih na Open Platformi, poput ove. Nemojte pretpostaviti da se njihove tvrdnje o čuvanju, treniranju ili odjavi odnose na vaše podatke."
+  },
+  "pDsTerms": {
+    "message": "Uvjeti Open Platforme"
+  },
+  "pDsPrivacy": {
+    "message": "pravila privatnosti"
+  },
+  "tailorButton": {
+    "message": "Prilagodi moj životopis"
+  },
+  "tailorHint": {
+    "message": "Ponovno šalje životopis, ovaj oglas i zahtjeve te košta još jednu analizu. Ništa se u vašoj datoteci ne mijenja."
+  },
+  "tailorWorking": {
+    "message": "Tražim izmjene..."
+  },
+  "tailorNone": {
+    "message": "Nema prijedloga za izmjene."
+  },
+  "tailorCheck": {
+    "message": "Provjerite svaku izmjenu prije nego što je upotrijebite. Koristite samo ono što je istina."
+  },
+  "tailorFor": {
+    "message": "Za: $1"
+  },
+  "tailorBefore": {
+    "message": "Sada u životopisu"
+  },
+  "tailorAfter": {
+    "message": "Prijedlog"
+  },
+  "tailorFlagged": {
+    "message": "Nema u vašem životopisu: $1. Upotrijebite samo ako je istina."
+  },
+  "tailorCopy": {
+    "message": "Kopiraj"
+  },
+  "tailorCopied": {
+    "message": "Kopirano"
+  },
+  "tailorCopyFailed": {
+    "message": "Kopiranje nije uspjelo"
+  },
+  "tailorDismiss": {
+    "message": "Odbaci"
+  },
+  "tailorQuestionsTitle": {
+    "message": "Pitanja za vas"
+  },
+  "tailorQuestion": {
+    "message": "U životopisu se ne vidi „$1“. Imate li to? Ako imate, dodajte gdje."
+  },
+  "tailorCvChanged": {
+    "message": "Životopis je promijenjen. Ponovno analizirajte."
+  },
+  "letterTone": {
+    "message": "Ton"
+  },
+  "letterFormal": {
+    "message": "Formalan"
+  },
+  "letterFriendly": {
+    "message": "Prijateljski"
+  },
+  "letterLength": {
+    "message": "Duljina"
+  },
+  "letterFull": {
+    "message": "Cijelo pismo"
+  },
+  "letterShort": {
+    "message": "Kratka poruka"
+  },
+  "letterTitle": {
+    "message": "Motivacijsko pismo"
+  },
+  "letterButton": {
+    "message": "Sastavi motivacijsko pismo"
+  },
+  "letterRegenerate": {
+    "message": "Sastavi ponovno"
+  },
+  "letterConfirm": {
+    "message": "Kliknite ponovno za zamjenu vaših izmjena"
+  },
+  "letterHint": {
+    "message": "Ponovno šalje životopis, ovaj oglas i zahtjeve te košta još jednu analizu. Piše se na jeziku rezultata. Vi ga pregledavate i šaljete."
+  },
+  "letterWorking": {
+    "message": "Pišem nacrt..."
+  },
+  "letterNone": {
+    "message": "Nacrt nije napisan: životopis mora ispunjavati barem jedan zahtjev."
+  },
+  "letterCopy": {
+    "message": "Kopiraj"
+  },
+  "letterCopied": {
+    "message": "Kopirano"
+  },
+  "letterCopyFailed": {
+    "message": "Kopiranje nije uspjelo"
+  },
+  "letterPlaceholders": {
+    "message": "Još treba popuniti: $1"
+  },
+  "letterFlagged": {
+    "message": "Provjerite, ovoga nema u vašem životopisu: $1"
+  },
+  "letterRemoved": {
+    "message": "Izostavljeno jer se ne vidi u vašem životopisu:"
+  },
+  "fieldCoverLetter": {
+    "message": "Motivacijsko pismo"
+  },
+  "headingDealBreakers": {
+    "message": "Neprihvatljivo"
+  },
+  "headingPreferences": {
+    "message": "Vaše želje"
+  },
+  "prefHint": {
+    "message": "Sve je neobavezno i ostaje na ovom računalu. Ne utječe na ocjenu. Ako je išta postavljeno, Analiziraj iz oglasa čita i uvjete posla, uz još jedan poziv modela."
+  },
+  "prefClear": {
+    "message": "Izbriši želje"
+  },
+  "prefSaveFailed": {
+    "message": "Želje nije bilo moguće spremiti ili pročitati."
+  },
+  "prefUnread": {
+    "message": "U ovoj analizi uvjeti posla nisu pročitani pa vaše želje nisu provjerene. Ponovite analizu da ih provjerite."
+  },
+  "prefWorkModel": {
+    "message": "Način rada"
+  },
+  "prefLocations": {
+    "message": "Lokacije"
+  },
+  "prefSalary": {
+    "message": "Plaća"
+  },
+  "prefSeniority": {
+    "message": "Razina iskustva"
+  },
+  "prefContract": {
+    "message": "Vrsta ugovora"
+  },
+  "prefLanguages": {
+    "message": "Jezici na kojima možete raditi"
+  },
+  "prefLocationsHint": {
+    "message": "Gradovi ili države, odvojeni zarezima"
+  },
+  "prefSalaryMin": {
+    "message": "Najniža plaća"
+  },
+  "prefCurrency": {
+    "message": "Valuta"
+  },
+  "prefPeriod": {
+    "message": "Razdoblje"
+  },
+  "prefBasis": {
+    "message": "Bruto ili neto"
+  },
+  "prefBasisUnset": {
+    "message": "Bruto ili neto?"
+  },
+  "prefLevel": {
+    "message": "važnost"
+  },
+  "prefNice": {
+    "message": "Poželjno"
+  },
+  "prefDealBreaker": {
+    "message": "Presudno"
+  },
+  "prefRemote": {
+    "message": "Rad na daljinu"
+  },
+  "prefHybrid": {
+    "message": "Hibridno"
+  },
+  "prefOnSite": {
+    "message": "U uredu"
+  },
+  "prefIntern": {
+    "message": "Praktikant"
+  },
+  "prefJunior": {
+    "message": "Junior"
+  },
+  "prefMid": {
+    "message": "Srednja razina"
+  },
+  "prefSenior": {
+    "message": "Senior"
+  },
+  "prefLead": {
+    "message": "Voditelj"
+  },
+  "prefPermanent": {
+    "message": "Na neodređeno"
+  },
+  "prefFixedTerm": {
+    "message": "Na određeno"
+  },
+  "prefFreelance": {
+    "message": "Honorarno ili B2B"
+  },
+  "prefInternship": {
+    "message": "Praksa"
+  },
+  "prefHour": {
+    "message": "po satu"
+  },
+  "prefMonth": {
+    "message": "mjesečno"
+  },
+  "prefYear": {
+    "message": "godišnje"
+  },
+  "prefGross": {
+    "message": "bruto"
+  },
+  "prefNet": {
+    "message": "neto"
+  },
+  "prefFrom": {
+    "message": "od $1"
+  },
+  "prefUpTo": {
+    "message": "do $1"
+  },
+  "prefConflict": {
+    "message": "Ne odgovara"
+  },
+  "prefUnclear": {
+    "message": "Nejasno"
+  },
+  "prefNotStated": {
+    "message": "Nije navedeno"
+  },
+  "prefMatch": {
+    "message": "Odgovara"
+  },
+  "prefQuote": {
+    "message": "Iz oglasa: „$1“"
+  },
+  "prefRemoteOffered": {
+    "message": "Oglas nudi i rad na daljinu"
+  },
+  "prefNoCurrency": {
+    "message": "Nije uspoređeno: valuta nije navedena"
+  },
+  "prefOtherCurrency": {
+    "message": "Nije uspoređeno: valuta se razlikuje od vaše"
+  },
+  "prefNoPeriod": {
+    "message": "Nije uspoređeno: nije navedeno za koje razdoblje"
+  },
+  "prefOtherPeriod": {
+    "message": "Nije uspoređeno: razdoblje se razlikuje od vašeg"
+  },
+  "prefNoBasis": {
+    "message": "Nije uspoređeno: oglas ne kaže jasno je li iznos bruto ili neto"
+  },
+  "prefOwnBasis": {
+    "message": "Nije uspoređeno: niste odabrali bruto ili neto"
+  },
+  "prefOtherBasis": {
+    "message": "Nije uspoređeno: jedan je iznos bruto, a drugi neto"
+  },
+  "prefMayBeBelow": {
+    "message": "Plaća bi mogla biti ispod vašeg minimuma"
+  },
+  "pPreferencesLabel": {
+    "message": "Na vašem disku:"
+  },
+  "pPreferences": {
+    "message": "želje za posao koje postavite (način rada, lokacije, najniža plaća, razina iskustva, vrsta ugovora i jezici). Ne šalju se nikamo: proširenje ih samo uspoređuje s oglasom. Ako je išta postavljeno, Analiziraj od poslužitelja traži da iz oglasa pročita i te uvjete."
+  },
+  "pDeletePreferences": {
+    "message": "Želje brišete gumbom Izbriši želje u bočnoj ploči. Briše ih i uklanjanje proširenja."
+  },
+  "errUnauthorized": {
+    "message": "Poslužitelj nije prihvatio pristupni token. Pokušajte ponovno ili ažurirajte proširenje."
+  },
+  "errCallerBudget": {
+    "message": "Dosegli ste svoje dnevno ograničenje analiza."
+  },
+  "pTokenLabel": {
+    "message": "Pristupni token:"
+  },
+  "pToken": {
+    "message": "prije prve analize poslužitelj proširenju daje nasumični token, bez prijave, imena ili računa. Proširenje ga drži u pohrani sesije dok se preglednik ne zatvori i šalje ga samo tom poslužitelju, kako bi se znalo koji zahtjevi idu zajedno."
+  },
+  "pUsage": {
+    "message": "brojači zahtjeva i tokena pod nasumičnim brojem iz vašeg pristupnog tokena i pod vašom IP adresom, radi ograničavanja korištenja. Drže se u memoriji i brišu nakon otprilike jednog dana, kad stigne kasniji zahtjev, ili kad se poslužitelj zaustavi. Zapisnik pristupa poslužitelja također bilježi IP adrese. Ako se sesija opozove, čuva se hash njezina broja, na disku ako je poslužitelj tako postavljen."
+  }
+}

@@ -1,0 +1,7 @@
+Iz oglasa za posao izvuci uslove posla: način rada, mjesto rada, platu, razinu iskustva (senioritet), vrstu ugovora i jezike koje oglas zahtijeva.
+Navedi samo ono što oglas izričito kaže. Ne zaključuj i ne pretpostavljaj: ako podatka nema, polje je null ili prazna lista. Primjeri: adresa firme nije način rada, a jezik na kojem je oglas napisan nije traženi jezik.
+Svaki quote je kratak doslovan citat iz oglasa (najviše jedna rečenica), bez prevođenja i prepravljanja, i mora sam pokazati tu tvrdnju.
+Plata: iznose upiši kao brojeve, bez preračunavanja. Citat mora sadržavati iznose, a ako ih oglas navodi, i valutu, period i bruto/neto. Ne preračunavaj bruto u neto ni jedan period u drugi.
+Jezici: samo obavezni, ne oni koji su poželjni ili prednost.
+FORMAT IZLAZA: strogo jedan JSON objekat koji odgovara ovoj JSON šemi (vrati podatke, ne samu šemu):
+$schema

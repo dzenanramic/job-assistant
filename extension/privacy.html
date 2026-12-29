@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="pTitle"></title>
+
+    <style>
+        body {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            color: #172033;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        h2 {
+            margin-top: 28px;
+            font-size: 16px;
+        }
+
+        a {
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 data-i18n="pHeading"></h1>
+    <p data-i18n="pIntro"></p>
+
+    <h2 data-i18n="pRead"></h2>
+    <ul>
+        <li><strong data-i18n="pCvLabel"></strong> <span data-i18n="pCv"></span></li>
+        <li><strong data-i18n="pPageLabel"></strong> <span data-i18n="pPage"></span></li>
+        <li><strong data-i18n="pTabLabel"></strong> <span data-i18n="pTab"></span></li>
+    </ul>
+    <p data-i18n="pContact"></p>
+
+    <h2 data-i18n="pWho"></h2>
+    <p><span data-i18n="pServerBefore"></span>
+        <strong id="currentServer" data-i18n="pShownThere"></strong><span data-i18n="pServerAfter"></span></p>
+    <p data-i18n="pProviders"></p>
+    <ul>
+        <li><strong>TypeSafe</strong> <span data-i18n="pTypesafe"></span></li>
+        <li><strong>DeepSeek</strong> <span data-i18n="pDeepseek"></span></li>
+    </ul>
+    <p data-i18n="pRejected"></p>
+
+    <h2 data-i18n="pStored"></h2>
+    <ul>
+        <li><strong data-i18n="pBrowserLabel"></strong> <span data-i18n="pBrowserCv"></span></li>
+        <li><strong data-i18n="pBrowserLabel"></strong> <span data-i18n="pBrowserResults"></span></li>
+        <li><strong data-i18n="pDiskLabel"></strong> <span data-i18n="pDisk"></span></li>
+        <li><strong data-i18n="pUnsavedLabel"></strong> <span data-i18n="pUnsaved"></span></li>
+        <li><strong data-i18n="pPreferencesLabel"></strong> <span data-i18n="pPreferences"></span></li>
+        <li><strong data-i18n="pLanguageLabel"></strong> <span data-i18n="pLanguage"></span></li>
+        <li><strong data-i18n="pTokenLabel"></strong> <span data-i18n="pToken"></span></li>
+        <li><strong data-i18n="pSyncLabel"></strong> <span data-i18n="pSync"></span></li>
+        <li><strong data-i18n="pServerLabel"></strong> <span data-i18n="pServerStore"></span></li>
+        <li><strong data-i18n="pServerLabel"></strong> <span data-i18n="pUsage"></span></li>
+        <li><strong data-i18n="pProvidersLabel"></strong> <span data-i18n="pProvidersStore"></span></li>
+    </ul>
+
+    <h2 data-i18n="pDelete"></h2>
+    <ul>
+        <li data-i18n="pDeleteCv"></li>
+        <li data-i18n="pDeleteResults"></li>
+        <li data-i18n="pDeleteSaved"></li>
+        <li data-i18n="pDeletePreferences"></li>
+        <li data-i18n="pDeleteCsv"></li>
+        <li data-i18n="pDeleteSent"></li>
+    </ul>
+
+    <h2 data-i18n="pTerms"></h2>
+    <p data-i18n="pTermsIntro"></p>
+
+    <h3>TypeSafe</h3>
+    <ul>
+        <li data-i18n="pTsTraining"></li>
+        <li data-i18n="pTsRetention"></li>
+        <li data-i18n="pTsZero"></li>
+    </ul>
+    <p>
+        <a href="https://typesafe.ai/legal/privacy-policy" target="_blank" rel="noopener noreferrer"
+            data-i18n="pPrivacyPolicy"></a>,
+        <a href="https://typesafe.ai/legal/mca" target="_blank" rel="noopener noreferrer"
+            data-i18n="pAgreement"></a>,
+        <a href="https://typesafe.ai/legal/data-processing" target="_blank" rel="noopener noreferrer"
+            data-i18n="pDpa"></a>
+    </p>
+
+    <h3>DeepSeek</h3>
+    <ul>
+        <li data-i18n="pDsNone"></li>
+        <li data-i18n="pDsPolicy"></li>
+    </ul>
+    <p>
+        <a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html" target="_blank" rel="noopener noreferrer"
+            data-i18n="pDsTerms"></a>,
+        <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener noreferrer"
+            data-i18n="pDsPrivacy"></a>
+    </p>
+    <script type="module" src="privacy.js"></script>
+</body>
+
+</html>

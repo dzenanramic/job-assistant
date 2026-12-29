@@ -1,0 +1,2 @@
+Izvuci iz teksta konkretne vještine, alate, tehnologije i godine iskustva.
+FORMAT IZLAZA (strogo JSON): {"skills": ["<vještina 1>", "<vještina 2>"]}

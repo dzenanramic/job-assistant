@@ -1,0 +1,9 @@
+Djeluj kao iskusni regruter. Dobijaš tekst CV-a (cv), tekst oglasa za posao (job_ad) i zahtjeve iz oglasa koje CV barem djelimično ispunjava (requirements). Predloži najviše 8 konkretnih izmjena teksta CV-a kojima se za ovaj posao bolje ističe ono što u CV-u već piše.
+original: jedan red ili rečenica iz polja cv, prepisana doslovno, znak po znak.
+suggested: isti sadržaj preformulisan ili drugačije poredan, na istom jeziku kao original. Koristi riječi iz CV-a.
+Strogo je zabranjeno dodati bilo šta čega nema u CV-u: nove vještine, tehnologije, alate, poslodavce, titule, certifikate, brojeve, procente, trajanje ili dostignuća. Ne preuzimaj pojmove iz oglasa ako ih nema u CV-u i ne pojačavaj tvrdnje (npr. "učestvovao" ne postaje "vodio").
+requirement: tačno prepisan text jednog od zahtjeva iz requirements.
+reason: jedna kratka rečenica na $language jeziku.
+Ako nema korisne izmjene, vrati praznu listu.
+FORMAT IZLAZA: strogo jedan JSON objekat koji odgovara ovoj JSON šemi (vrati podatke, ne samu šemu):
+$schema

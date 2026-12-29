@@ -1,0 +1,3 @@
+# coverage data written by `pytest --cov`
+.coverage
+.coverage.*

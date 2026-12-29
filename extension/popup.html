@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Assistant</title>
+    <title data-i18n="extName"></title>
 
     <style>
         * {
@@ -77,6 +77,124 @@
             text-align: center;
         }
 
+        #cvDetails {
+            margin: 0 0 14px;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #cvDetails p {
+            margin: 0 0 6px;
+        }
+
+        #cvPreview {
+            color: #667085;
+        }
+
+        #removeCv {
+            padding: 4px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #991b1b;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .upload-hint {
+            overflow-wrap: anywhere;
+        }
+
+        .privacy-notice {
+            margin: 0 0 14px;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .privacy-notice a {
+            color: #1d4ed8;
+        }
+
+        /* ---------- Server settings ---------- */
+
+        #serverSettings {
+            margin: 0 0 14px;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #serverSettings summary {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        #apiUrl {
+            width: 100%;
+            margin-top: 4px;
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .server-hint {
+            margin: 4px 0 8px;
+            color: #667085;
+        }
+
+        .server-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #serverMessage {
+            margin: 8px 0 0;
+        }
+
+        #serverMessage.failed {
+            color: #991b1b;
+        }
+
+        /* ---------- Preferences ---------- */
+
+        #preferenceSettings {
+            margin: 0 0 14px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        #preferenceSettings summary {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        #preferenceSettings fieldset {
+            margin: 0 0 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .preference-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-bottom: 6px;
+        }
+
+        .preference-inputs input[type="text"] {
+            width: 100%;
+        }
+
         /* ---------- Analyze button ---------- */
 
         #extract {
@@ -146,6 +264,67 @@
             font-size: 12px;
             line-height: 1.4;
             text-align: center;
+        }
+
+        #job {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            overflow-wrap: anywhere;
+        }
+
+        #jobTitle {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        #jobSite,
+        #resultJob {
+            color: #667085;
+            font-size: 12px;
+        }
+
+        #resultJob {
+            margin: 0;
+        }
+
+        #outdated {
+            margin: 8px 0 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        #resultJob+#outdated+h3,
+        #outdated+h3[hidden]+ul+h3 {
+            margin-top: 12px;
+        }
+
+        #warning {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            background: #fffbeb;
+            color: #92400e;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        #error {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #991b1b;
+            font-size: 13px;
+            line-height: 1.5;
+            word-break: break-word;
         }
 
         /* ---------- Result card ---------- */
@@ -274,6 +453,55 @@
             background: #94a3b8;
         }
 
+        #result h3[hidden] {
+            display: none;
+        }
+
+        #requirements li.met::before {
+            background: #16a34a;
+        }
+
+        #requirements li.partial::before {
+            background: #d97706;
+        }
+
+        #requirements li.missing::before {
+            background: #dc2626;
+        }
+
+        .requirement-label,
+        .requirement-text,
+        .requirement-evidence {
+            display: block;
+        }
+
+        .requirement-label {
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .requirement-evidence {
+            color: #475569;
+            font-size: 12px;
+        }
+
+        #dealBreakers li {
+            background: #fef2f2;
+        }
+
+        #result li.conflict::before {
+            background: #dc2626;
+        }
+
+        #result li.unclear::before {
+            background: #d97706;
+        }
+
+        #result li.match::before {
+            background: #16a34a;
+        }
+
         /* Empty state: hide a list that has no items. */
         #result ul:empty {
             display: none;
@@ -301,6 +529,136 @@
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
             flex-shrink: 0;
+        }
+
+        /* ---------- Saved jobs ---------- */
+
+        button.plain,
+        button.danger,
+        .tabs button {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #172033;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        button.danger {
+            color: #991b1b;
+        }
+
+        button:disabled.plain,
+        button:disabled.danger {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tabs button[aria-pressed="true"] {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .save-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        #saveMessage {
+            margin: 8px 0 0;
+            color: #92400e;
+            font-size: 12px;
+        }
+
+        .job-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 12px;
+        }
+
+        #jobCount {
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .saved-job {
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .saved-job summary {
+            cursor: pointer;
+        }
+
+        .saved-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .saved-meta {
+            display: block;
+            color: #667085;
+        }
+
+        .saved-body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .saved-body label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .saved-body input,
+        .saved-body select,
+        .saved-body textarea {
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .saved-body button {
+            align-self: flex-start;
+        }
+
+        .saved-description {
+            max-height: 240px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .saved-error,
+        #jobsError {
+            margin: 0;
+            color: #991b1b;
         }
 
         @keyframes spin {
@@ -337,34 +695,175 @@
                 animation: none;
             }
         }
+
+        /* ---------- CV edits and cover letter ---------- */
+
+        #tailor,
+        #letter {
+            margin-top: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #tailorError,
+        #letterError {
+            color: #991b1b;
+        }
+
+        .tailor-edit {
+            margin-bottom: 10px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .tailor-edit p {
+            margin: 0 0 6px;
+        }
+
+        .tailor-label {
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tailor-text {
+            white-space: pre-wrap;
+        }
+
+        .tailor-reason {
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .tailor-flag {
+            color: #92400e;
+        }
+
+        .tailor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .letter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        #letterText {
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .language {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0 0 10px;
+            font-size: 12px;
+        }
     </style>
 </head>
 
 <body>
-    <h1>Job Assistant</h1>
+    <h1 data-i18n="extName"></h1>
 
-    <p class="description">
-        Upload your CV and extract its text for job analysis.
-    </p>
+    <nav class="tabs">
+        <button id="showCurrent" type="button" aria-pressed="true" data-i18n="tabCurrent"></button>
+        <button id="showJobs" type="button" aria-pressed="false" data-i18n="tabJobs"></button>
+    </nav>
+
+    <main id="viewCurrent">
+    <div id="job" role="status" hidden>
+        <div id="jobTitle"></div>
+        <div id="jobSite"></div>
+    </div>
+
+    <div class="save-actions">
+        <button id="saveJob" class="plain" type="button" hidden data-i18n="saveJob"></button>
+        <span id="savedNote" role="status" hidden></span>
+        <button id="openSaved" class="plain" type="button" hidden data-i18n="openInJobs"></button>
+        <button id="updateSaved" class="plain" type="button" hidden data-i18n="updateSaved"></button>
+    </div>
+    <p id="saveMessage" role="alert" hidden></p>
+
+    <p class="description" data-i18n="intro"></p>
 
     <label class="upload-area" for="cvInput">
         <span class="upload-icon">↑</span>
-        <span class="upload-title" id="uploadTitle">Choose your CV</span>
-        <span class="upload-hint" id="uploadHint">Click here to select a file</span>
+        <span class="upload-title" id="uploadTitle" data-i18n="chooseCv"></span>
+        <span class="upload-hint" id="uploadHint" data-i18n="chooseCvHint"></span>
 
         <input id="cvInput" type="file" accept=".pdf" />
     </label>
 
-    <p class="formats">
-        Supported format: PDF
+    <p class="formats" data-i18n="supportedFormat"></p>
+
+    <div id="cvDetails" hidden>
+        <p id="cvCount"></p>
+        <p id="cvPreview"></p>
+        <button id="removeCv" type="button" data-i18n="removeCv"></button>
+    </div>
+
+    <p class="privacy-notice">
+        <span data-i18n="privacyBefore"></span>
+        <span id="serverName" data-i18n="serverUnknown"></span><span data-i18n="privacyAfter"></span>
+        <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
     </p>
+
+    <details id="serverSettings">
+        <summary data-i18n="serverSettings"></summary>
+        <label for="apiUrl" data-i18n="serverAddress"></label>
+        <input id="apiUrl" type="text" inputmode="url" spellcheck="false" autocomplete="off" />
+        <p class="server-hint" data-i18n="serverHint"></p>
+        <div class="server-actions">
+            <button id="saveUrl" class="plain" type="button" data-i18n="save"></button>
+            <button id="testUrl" class="plain" type="button" data-i18n="testConnection"></button>
+            <button id="resetUrl" class="plain" type="button" data-i18n="resetDefault"></button>
+        </div>
+        <p id="serverMessage" role="status"></p>
+    </details>
+
+    <details id="preferenceSettings">
+        <summary data-i18n="headingPreferences"></summary>
+        <p class="server-hint" data-i18n="prefHint"></p>
+        <form id="preferenceForm"></form>
+        <button id="clearPreferences" class="plain" type="button" data-i18n="prefClear"></button>
+        <p id="preferenceMessage" class="saved-error" role="alert"></p>
+    </details>
+
+    <label class="language">
+        <span data-i18n="resultLanguage"></span>
+        <!-- Each language is named in itself. -->
+        <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="bs" lang="bs">Bosanski</option>
+            <option value="hr" lang="hr">Hrvatski</option>
+            <option value="sr" lang="sr-Latn">Srpski</option>
+        </select>
+    </label>
 
     <button id="extract" type="button">
         <span class="spinner" aria-hidden="true"></span>
-        <span id="extractLabel">Analyze</span>
+        <span id="extractLabel" data-i18n="analyze"></span>
     </button>
 
     <div id="status" role="status" aria-live="polite"></div>
+
+    <div id="warning" role="status" hidden></div>
+
+    <div id="error" role="alert" hidden></div>
 
     <div id="result">
         <!-- Shown while the analysis request is in flight (popup.js swaps classNames). -->
@@ -376,20 +875,96 @@
         </div>
 
         <div class="result-content">
-            <h3>Score</h3>
+            <p id="resultJob"></p>
+            <p id="outdated" hidden></p>
+            <h3 id="dealBreakersTitle" hidden data-i18n="headingDealBreakers"></h3>
+            <ul id="dealBreakers"></ul>
+            <h3 data-i18n="headingScore"></h3>
             <p id="score"></p>
-            <h3>Strengths</h3>
+            <h3 id="preferencesTitle" hidden data-i18n="headingPreferences"></h3>
+            <p id="preferencesNote" hidden></p>
+            <ul id="preferences"></ul>
+            <h3 id="requirementsTitle" hidden data-i18n="headingRequirements"></h3>
+            <p id="requirementsNote" hidden></p>
+            <ul id="requirements"></ul>
+            <h3 data-i18n="headingStrengths"></h3>
             <ul id="strengths"></ul>
-            <h3>Gaps</h3>
+            <h3 data-i18n="headingGaps"></h3>
             <ul id="gaps"></ul>
-            <h3>Suggestions</h3>
+            <h3 data-i18n="headingSuggestions"></h3>
             <ul id="suggestions"></ul>
-            <h3>Flags</h3>
+            <h3 data-i18n="headingFlags"></h3>
             <ul id="flags"></ul>
         </div>
     </div>
 
+    <section id="tailor" hidden>
+        <button id="tailorButton" class="plain" type="button" data-i18n="tailorButton"></button>
+        <p class="tailor-reason" data-i18n="tailorHint"></p>
+        <p id="tailorStatus" role="status"></p>
+        <p id="tailorError" role="alert" hidden></p>
+        <div id="tailorResults"></div>
+    </section>
+
+    <section id="letter" hidden>
+        <div class="letter-options">
+            <label><span data-i18n="letterTone"></span>
+                <select id="letterTone">
+                    <option value="formal" data-i18n="letterFormal"></option>
+                    <option value="friendly" data-i18n="letterFriendly"></option>
+                </select>
+            </label>
+            <label><span data-i18n="letterLength"></span>
+                <select id="letterLength">
+                    <option value="full" data-i18n="letterFull"></option>
+                    <option value="short" data-i18n="letterShort"></option>
+                </select>
+            </label>
+        </div>
+        <button id="letterButton" class="plain" type="button" data-i18n="letterButton"></button>
+        <p class="tailor-reason" data-i18n="letterHint"></p>
+        <p id="letterStatus" role="status"></p>
+        <p id="letterError" role="alert" hidden></p>
+        <div id="letterDraft" hidden>
+            <p id="letterFlaggedNote" class="tailor-flag" hidden></p>
+            <div id="letterRemoved" class="tailor-flag" hidden>
+                <p data-i18n="letterRemoved"></p>
+                <ul id="letterRemovedList"></ul>
+            </div>
+            <textarea id="letterText" rows="16" data-i18n-label="letterTitle"></textarea>
+            <button id="letterCopy" class="plain" type="button" data-i18n="letterCopy"></button>
+            <p id="letterWarning" class="tailor-flag" role="alert"></p>
+        </div>
+    </section>
+
+    </main>
+
+    <section id="viewJobs" data-i18n-label="myJobs" hidden>
+        <div class="job-controls">
+            <label><span data-i18n="fieldStatus"></span>
+                <select id="filterStatus">
+                    <option value="" data-i18n="filterAll"></option>
+                </select>
+            </label>
+            <label><span data-i18n="sortBy"></span>
+                <select id="sortJobs">
+                    <option value="date" data-i18n="sortDate"></option>
+                    <option value="score" data-i18n="sortScore"></option>
+                </select>
+            </label>
+        </div>
+        <p id="jobCount" role="status"></p>
+        <p id="jobsError" role="alert" hidden></p>
+        <div id="jobList"></div>
+        <div class="job-controls">
+            <button id="exportCsv" class="plain" type="button" data-i18n="exportCsv"></button>
+            <button id="deleteAll" class="danger" type="button" data-i18n="deleteAll"></button>
+        </div>
+    </section>
+
     <script type="module" src="popup.js"></script>
+    <script type="module" src="server-settings.js"></script>
+    <script type="module" src="preferences-view.js"></script>
 </body>
 
 </html>

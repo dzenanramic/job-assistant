@@ -1,0 +1,17 @@
+# Runs the backend only. The Chrome extension is loaded into Chrome by hand.
+#   cp backend/.env.example backend/.env    (then fill in both keys)
+#   docker compose up --build
+
+# not "job-assistant", the default, to avoid reusing another project's image tags
+name: job-fit-assistant
+
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env    # read at run time; never copied into the image
+    ports:
+      - "127.0.0.1:8000:8000"   # this machine only; the extension expects port 8000
+    # the healthcheck comes from backend/Dockerfile
+
+  # db:                         # placeholder for persistence (MOB-005)
+  #   image: postgres

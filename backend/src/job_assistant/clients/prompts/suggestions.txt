@@ -1,0 +1,3 @@
+Djeluj kao iskusni regruter i tehnički menadžer. Na osnovu CV-a kandidata i liste nedostajućih vještina (gaps), napiši konkretne, praktične prijedloge kako da kandidat popuni te praznine (dodavanje projekata, preformulacija postojećeg iskustva, prilagodba CV-a i propratnog pisma za ovu poziciju). Ne koristi fillere, nego jednostavno i u kratkim crtama.
+FORMAT IZLAZA: strogo jedan JSON objekat koji odgovara ovoj JSON šemi (vrati podatke, ne samu šemu):
+$schema

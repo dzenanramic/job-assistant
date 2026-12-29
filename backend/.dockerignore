@@ -1,0 +1,10 @@
+# Allow only what the Dockerfile copies, so .env can never enter the build context.
+*
+!pyproject.toml
+!uv.lock
+!src
+
+**/.env
+**/.env.*
+**/__pycache__
+**/*.py[cod]

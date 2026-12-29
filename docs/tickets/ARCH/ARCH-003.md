@@ -12,8 +12,9 @@ obtaining a DeepSeek API key, and loading an unpacked extension — which in pra
 tries it.
 
 ## Current behaviour
-Everything is local: the extension calls `http://127.0.0.1:8000/jobs` (EXT-005), the backend has no
-deployment configuration, and there is no public URL or listing.
+Nothing is deployed. A container image (ARCH-002), size and rate limits, a daily budget, session
+tokens (MOB-004) and a configurable extension address (EXT-005) exist. There is no public URL,
+deploy job or store listing.
 
 ## Why it matters
 A live link turns "I built this" into "here, try it" — the difference between a claim and a demo.
@@ -50,3 +51,7 @@ localhost-only project.
 The interesting engineering content here is the cost-safety prerequisite, not the deploy command —
 so do the caps first and say so in the README. "I deployed it, and here is how I made sure a public
 LLM endpoint cannot run up a bill" is a far better answer than "I pushed it to a host."
+
+## Audit (DOC-002, 2026-12-29)
+Deliberately not started: it needs a hosting account, which the project owner has to provide, and
+it creates a public endpoint that spends their provider credit. Stays `PLANNED`.

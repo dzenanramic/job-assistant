@@ -4,7 +4,7 @@
 **Epic:** ARCH — Architecture & delivery
 **Affects:** `backend/`
 **Priority:** P1
-**Status:** `PLANNED`
+**Status:** `DONE`
 
 ## Summary
 The backend package mixes layer-based and feature-based layout, the package root is ambiguous, and
@@ -75,14 +75,23 @@ also makes the interfaces obvious, which matters as the project grows toward a s
   and untrack the currently committed `.pyc` files.
 
 ## Acceptance criteria
-- [ ] `pyproject.toml` describes the real project, not a scaffold.
-- [ ] `uv sync && uv run uvicorn job_assistant.main:app` works from `backend/` with no `PYTHONPATH`.
-- [ ] Importing any module requires no environment variables (BE-007).
-- [ ] `create_app()` exists and is used by the tests.
-- [ ] No `.pyc`, `.venv`, or `__pycache__` path is tracked in git.
-- [ ] `ruff check` and `ruff format --check` pass.
-- [ ] Each module has a single clear responsibility, stated in a one-line docstring.
+- [x] `pyproject.toml` describes the real project, not a scaffold.
+- [x] `uv sync && uv run uvicorn job_assistant.main:app` works from `backend/` with no `PYTHONPATH`.
+- [x] Importing any module requires no environment variables (BE-007).
+- [x] `create_app()` exists and is used by the tests.
+- [x] No `.pyc`, `.venv`, or `__pycache__` path is tracked in git.
+- [x] `ruff check` and `ruff format --check` pass.
+- [x] Each module has a single clear responsibility, stated in a one-line docstring.
 
 ## Notes
 Do this **after** BE-001 fixes the imports and once QA-001 has enough tests to refactor safely.
 Restructuring first means fixing the same import paths twice.
+
+## Implementation notes
+- "Current behaviour" above was out of date; most of the scope was already in place. This pass added
+  the project description and readme field, the missing module docstrings, and `__init__.py` files
+  for `clients/`, `services/` and `schemas/`.
+- No `[project.scripts]` entry (optional in the scope).
+- `ai_response` (the DeepSeek call chain, including the suggestion check) stays in
+  `clients/deepseek_client.py`. Moving it to `services/` would be a further refactor.
+- The guard client is `clients/jev_client.py`, and `schemas/schemas.py` keeps its name.
