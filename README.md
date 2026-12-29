@@ -65,11 +65,7 @@ To use Docker instead, see [Run with Docker](backend/README.md#run-with-docker).
 3. Choose your CV: a PDF with selectable text, at most 5 MB and 60,000 characters.
 4. Click **Analyze**.
 
-### Using another backend address
-
-The extension calls `http://127.0.0.1:8000` by default. To change it, open **Server settings** in
-the side panel. A server that is not on `127.0.0.1` or `localhost` must use `https`.
-**Test connection** calls `GET /health` on that server, which sends no user data and costs nothing.
+The extension calls `http://127.0.0.1:8000` and no other address.
 
 ## Configuration
 

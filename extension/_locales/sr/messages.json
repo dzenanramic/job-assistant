@@ -12,7 +12,7 @@
     "message": "Otvori Job Assistant"
   },
   "tabCurrent": {
-    "message": "Trenutni oglas"
+    "message": "Ovaj oglas"
   },
   "tabJobs": {
     "message": "Moji poslovi"
@@ -27,49 +27,19 @@
     "message": "Ažuriraj sačuvanu analizu"
   },
   "intro": {
-    "message": "Učitajte CV kako bi se iz njega izdvojio tekst za analizu oglasa."
+    "message": "Dodajte CV i vidite koliko odgovarate"
   },
   "chooseCv": {
-    "message": "Izaberite CV"
-  },
-  "chooseCvHint": {
-    "message": "Kliknite ovde da izaberete datoteku"
-  },
-  "supportedFormat": {
-    "message": "Podržani format: PDF"
+    "message": "Izaberite CV (PDF)"
   },
   "removeCv": {
     "message": "Ukloni CV"
   },
-  "privacyBefore": {
-    "message": "CV se čita u vašem pregledaču. Kada kliknete na Analiziraj, Prilagodi moj CV ili Sastavi propratno pismo, njegov tekst i tekst stranice sa oglasom šalju se na:"
-  },
-  "privacyAfter": {
-    "message": ". Taj server ih prosleđuje servisima TypeSafe i DeepSeek. Sačuvaj posao čuva kopiju oglasa i analize, uključujući kratke citate iz CV-ja, i nacrt propratnog pisma za taj posao, na disku ovog računara dok je ne obrišete u Mojim poslovima."
-  },
   "privacyLink": {
-    "message": "Detalji o privatnosti"
-  },
-  "serverUnknown": {
-    "message": "server Job Assistanta zadat u Podešavanjima servera"
-  },
-  "serverSettings": {
-    "message": "Podešavanja servera"
-  },
-  "serverAddress": {
-    "message": "Adresa servera"
-  },
-  "serverHint": {
-    "message": "Koristite https://, ili http:// za 127.0.0.1 i localhost. CV se šalje na ovu adresu."
+    "message": "Privatnost"
   },
   "save": {
     "message": "Sačuvaj"
-  },
-  "testConnection": {
-    "message": "Proveri vezu"
-  },
-  "resetDefault": {
-    "message": "Vrati podrazumevano"
   },
   "resultLanguage": {
     "message": "Jezik rezultata"
@@ -78,7 +48,7 @@
     "message": "Analiziraj"
   },
   "analyzing": {
-    "message": "Analiziranje..."
+    "message": "Analiziranje"
   },
   "headingScore": {
     "message": "Ocena"
@@ -87,13 +57,13 @@
     "message": "Zahtevi"
   },
   "headingStrengths": {
-    "message": "Prednosti"
+    "message": "Šta se poklapa"
   },
   "headingGaps": {
-    "message": "Nedostaci"
+    "message": "Šta nedostaje"
   },
   "headingSuggestions": {
-    "message": "Predlozi"
+    "message": "Šta promeniti"
   },
   "headingFlags": {
     "message": "Upozorenja"
@@ -125,35 +95,26 @@
   "noJobPage": {
     "message": "Nije otvorena podržana stranica sa oglasom"
   },
-  "readyToAnalyze": {
-    "message": "Spremno za analizu ovog oglasa."
-  },
   "savedStatus": {
-    "message": "Sačuvan posao. Status: $1"
+    "message": "Status: $1"
   },
   "outdated": {
-    "message": "Zastarelo: napravljeno sa drugim CV-jem od trenutno učitanog. Kliknite na Analiziraj za ažuriranje."
-  },
-  "cvAdded": {
-    "message": "CV dodat ✓"
-  },
-  "cvReplaceHint": {
-    "message": "$1 (kliknite za zamenu)"
+    "message": "Napravljeno sa drugim CV-jem. Analizirajte ponovo"
   },
   "cvCount": {
-    "message": "Izdvojeno znakova: $1. Počinje ovako:"
+    "message": "Pročitano znakova: $1. Počinje ovako:"
   },
   "readingCv": {
-    "message": "Čitanje CV-ja..."
+    "message": "Čitanje CV-ja"
   },
   "addCvFirst": {
     "message": "Pre analize dodajte CV (PDF)."
   },
   "extracting": {
-    "message": "Izdvajanje teksta stranice..."
+    "message": "Čitanje oglasa"
   },
   "analyzingJob": {
-    "message": "Upoređivanje CV-ja sa oglasom..."
+    "message": "Poredim. Do jednog minuta"
   },
   "errorPrefix": {
     "message": "Greška: $1"
@@ -162,13 +123,13 @@
     "message": "Posao nije bilo moguće sačuvati. Pokušajte ponovo."
   },
   "savedWithoutDescription": {
-    "message": "Sačuvano bez kopije opisa posla jer ga nije bilo moguće pročitati sa ove stranice."
+    "message": "Sačuvano bez opisa posla"
   },
   "removeFailed": {
     "message": "Sačuvani CV ili rezultate nije bilo moguće ukloniti. Zatvorite pregledač da biste ih obrisali."
   },
   "reqNone": {
-    "message": "U oglasu nisu pronađeni jasni zahtevi, pa nema šta da se oceni. Proverite da li je otvoren ceo oglas pa ponovite analizu."
+    "message": "Nema zahteva. Da li je ceo oglas otvoren?"
   },
   "reqMet": {
     "message": "Ispunjeno"
@@ -192,7 +153,7 @@
     "message": "Bez ocene"
   },
   "flagPromptInjection": {
-    "message": "Mogući pokušaj manipulacije analizom (prompt injection)"
+    "message": "Moguć prompt injection"
   },
   "statusSaved": {
     "message": "Sačuvano"
@@ -228,16 +189,10 @@
     "message": "Kliknite ponovo za brisanje"
   },
   "noAnalysis": {
-    "message": "Nema sačuvane analize."
+    "message": "Još nije analizirano"
   },
   "noDescription": {
     "message": "Kopija opisa posla nije sačuvana."
-  },
-  "scoreLine": {
-    "message": "Ocena: $1"
-  },
-  "scoreNone": {
-    "message": "nema"
   },
   "fieldTitle": {
     "message": "Naziv"
@@ -263,26 +218,17 @@
   "historyLine": {
     "message": "$1: $2"
   },
-  "analysisSummary": {
-    "message": "Analiza"
-  },
   "jobDescription": {
     "message": "Opis posla"
   },
   "untitledJob": {
     "message": "Posao bez naziva"
   },
-  "metaScore": {
-    "message": "Ocena $1"
-  },
-  "metaSaved": {
-    "message": "Sačuvano $1"
-  },
   "noSavedJobs": {
-    "message": "Još nema sačuvanih poslova. Otvorite oglas i kliknite na Sačuvaj posao."
+    "message": "Još nema sačuvanih poslova"
   },
   "jobCount": {
-    "message": "Prikazano sačuvanih poslova: $1 od $2."
+    "message": "Poslovi: $1 od $2"
   },
   "csvScore": {
     "message": "Ocena"
@@ -347,12 +293,6 @@
   "waitMoment": {
     "message": "Sačekajte trenutak i pokušajte ponovo."
   },
-  "addressUnusable": {
-    "message": "Sačuvana adresa servera ne može da se upotrebi. Proverite je u Podešavanjima servera."
-  },
-  "accessNotAllowed": {
-    "message": "Chrome nije dozvolio pristup adresi $1. Otvorite Podešavanja servera i kliknite na Sačuvaj."
-  },
   "apiTimeout": {
     "message": "Analiza je istekla posle $1 s. Pokušajte ponovo."
   },
@@ -390,13 +330,13 @@
     "message": "Pronađeno je previše teksta za jedan oglas. Otvorite oglas na posebnoj stranici i pokušajte ponovo."
   },
   "layoutWarning": {
-    "message": "Uobičajeni izgled stranice ($1) nije prepoznat, pa rezultat može biti manje tačan."
+    "message": "Nepoznat izgled ($1). Proverite rezultat"
   },
   "longWarning": {
-    "message": "Izdvojeni tekst je neuobičajeno dug za oglas i možda uključuje i druge delove stranice."
+    "message": "Dugačak tekst, možda više od oglasa"
   },
   "unsupportedPage": {
-    "message": "Ova stranica nije podržan oglas za posao. Otvorite oglas na LinkedInu, Dzobsu ili HelloWorldu i pokušajte ponovo."
+    "message": "Otvorite oglas na LinkedInu, Dzobsu ili HelloWorldu"
   },
   "fallbackJobTitle": {
     "message": "$1 posao $2"
@@ -407,62 +347,8 @@
   "pageChanged": {
     "message": "Stranica se promenila tokom čitanja. Ponovo kliknite na Analiziraj."
   },
-  "urlIncomplete": {
-    "message": "Unesite punu adresu, na primer https://jobs.example.com ili http://127.0.0.1:8000."
-  },
-  "urlScheme": {
-    "message": "Adresa mora da počinje sa http:// ili https://."
-  },
-  "urlNeedsHttps": {
-    "message": "Koristite https://. CV se šalje na ovu adresu, pa je običan http:// dozvoljen samo za 127.0.0.1 i localhost."
-  },
-  "urlWildcard": {
-    "message": "Adresa ne sme da sadrži *."
-  },
-  "urlParts": {
-    "message": "Adresa ne sme da sadrži korisničko ime, lozinku, ? ili #."
-  },
-  "serverLocal": {
-    "message": "server Job Assistanta na vašem računaru ($1)"
-  },
-  "serverRemote": {
-    "message": "server Job Assistanta na adresi $1"
-  },
-  "health404": {
-    "message": "Server je odgovorio, ali nema putanju /health (HTTP 404). Proverite adresu. Stariji server Job Assistanta je nema, a analiza sa njim možda ipak radi."
-  },
-  "healthFailed": {
-    "message": "Provera stanja nije uspela (HTTP $1)."
-  },
-  "healthUnexpected": {
-    "message": "Server je odgovorio, ali ne kao provera stanja Job Assistanta. Proverite adresu."
-  },
-  "healthOk": {
-    "message": "Povezano. Status servera: $1"
-  },
-  "healthTimeout": {
-    "message": "Nema odgovora u roku od $1 s."
-  },
-  "healthUnreachable": {
-    "message": "Povezivanje nije uspelo. Proverite adresu, da li server radi i, za https, njegov sertifikat. Preusmeravanja se ne prate."
-  },
-  "accessMissing": {
-    "message": "Chrome na ovom uređaju nije dozvolio pristup ovom serveru. Kliknite na Sačuvaj da biste ga dozvolili."
-  },
-  "addressInvalid": {
-    "message": "Sačuvana adresa servera ne može da se upotrebi. Unesite je ponovo ili vratite podrazumevanu."
-  },
-  "accessDenied": {
-    "message": "Chromeu nije dozvoljen pristup toj adresi. Ništa nije promenjeno."
-  },
-  "testing": {
-    "message": "Provera..."
-  },
   "saved": {
     "message": "Sačuvano."
-  },
-  "resetDone": {
-    "message": "Vraćena je podrazumevana adresa."
   },
   "pTitle": {
     "message": "Job Assistant: privatnost"
@@ -500,17 +386,8 @@
   "pWho": {
     "message": "Ko ih prima i zašto"
   },
-  "pServerBefore": {
-    "message": "Ekstenzija šalje oba teksta serveru Job Assistanta čija je adresa zadata u Podešavanjima servera na bočnom panelu. Adresa koja se sada koristi:"
-  },
-  "pShownThere": {
-    "message": "prikazana je tamo"
-  },
-  "pServerAfter": {
-    "message": ". Ako to nije 127.0.0.1 ili localhost, server nije na vašem računaru: ko god ga vodi prima tekst vašeg CV-ja i stranice sa oglasom i odlučuje šta se tamo čuva ili beleži. Za takav server ekstenzija zahteva https."
-  },
   "pProviders": {
-    "message": "Taj server šalje podatke dvama spoljnim pružaocima usluga, koristeći API ključeve osobe koja ga je postavila."
+    "message": "Taj server šalje podatke ovim spoljnim pružaocima usluga, koristeći API ključeve osobe koja ga je postavila."
   },
   "pTypesafe": {
     "message": "prima tekst vašeg CV-ja i stranice sa oglasom radi provere na prompt injection (uputstva kojima se pokušava manipulisati veštačkom inteligencijom). Prima i spisak veština iz CV-ja, spisak zahteva iz oglasa i predloge, kako bi proverio da li su predlozi konkretni. Kada kliknete na Prilagodi moj CV ili Sastavi propratno pismo, ponovo prima tekst CV-ja, stranice sa oglasom i zahteve radi iste provere."
@@ -550,12 +427,6 @@
   },
   "pLanguage": {
     "message": "izabrani jezik rezultata."
-  },
-  "pSyncLabel": {
-    "message": "U sinhronizovanim podešavanjima pregledača:"
-  },
-  "pSync": {
-    "message": "adresa servera, ako ste je promenili. Ako je sinhronizacija pregledača uključena, kopira se na vaše druge uređaje."
   },
   "pServerLabel": {
     "message": "Na serveru Job Assistanta:"
@@ -626,17 +497,14 @@
   "tailorButton": {
     "message": "Prilagodi moj CV"
   },
-  "tailorHint": {
-    "message": "Ponovo šalje CV, ovaj oglas i zahteve i košta još jednu analizu. Ništa se u vašoj datoteci ne menja."
-  },
   "tailorWorking": {
-    "message": "Tražim izmene..."
+    "message": "Traženje izmena"
   },
   "tailorNone": {
     "message": "Nema predloga za izmene."
   },
   "tailorCheck": {
-    "message": "Proverite svaku izmenu pre nego što je upotrebite. Koristite samo ono što je istina."
+    "message": "Koristite samo ono što je istina"
   },
   "tailorFor": {
     "message": "Za: $1"
@@ -701,11 +569,8 @@
   "letterConfirm": {
     "message": "Kliknite ponovo da zamenite svoje izmene"
   },
-  "letterHint": {
-    "message": "Ponovo šalje CV, ovaj oglas i zahteve i košta još jednu analizu. Piše se na jeziku rezultata. Vi ga pregledate i šaljete."
-  },
   "letterWorking": {
-    "message": "Pišem nacrt..."
+    "message": "Pisanje nacrta"
   },
   "letterNone": {
     "message": "Nacrt nije napisan: CV mora da ispunjava bar jedan zahtev."
@@ -726,181 +591,10 @@
     "message": "Proverite, ovoga nema u vašem CV-ju: $1"
   },
   "letterRemoved": {
-    "message": "Izostavljeno jer se ne vidi u vašem CV-ju:"
+    "message": "Izostavljeno, nije u CV-u:"
   },
   "fieldCoverLetter": {
     "message": "Propratno pismo"
-  },
-  "headingDealBreakers": {
-    "message": "Neprihvatljivo"
-  },
-  "headingPreferences": {
-    "message": "Vaše želje"
-  },
-  "prefHint": {
-    "message": "Sve je neobavezno i ostaje na ovom računaru. Ne utiče na ocenu. Ako je išta podešeno, Analiziraj iz oglasa čita i uslove posla, uz još jedan poziv modela."
-  },
-  "prefClear": {
-    "message": "Obriši želje"
-  },
-  "prefSaveFailed": {
-    "message": "Želje nije bilo moguće sačuvati ili pročitati."
-  },
-  "prefUnread": {
-    "message": "U ovoj analizi uslovi posla nisu pročitani pa vaše želje nisu proverene. Ponovite analizu da ih proverite."
-  },
-  "prefWorkModel": {
-    "message": "Način rada"
-  },
-  "prefLocations": {
-    "message": "Lokacije"
-  },
-  "prefSalary": {
-    "message": "Plata"
-  },
-  "prefSeniority": {
-    "message": "Nivo iskustva"
-  },
-  "prefContract": {
-    "message": "Vrsta ugovora"
-  },
-  "prefLanguages": {
-    "message": "Jezici na kojima možete da radite"
-  },
-  "prefLocationsHint": {
-    "message": "Gradovi ili države, odvojeni zarezima"
-  },
-  "prefSalaryMin": {
-    "message": "Najniža plata"
-  },
-  "prefCurrency": {
-    "message": "Valuta"
-  },
-  "prefPeriod": {
-    "message": "Period"
-  },
-  "prefBasis": {
-    "message": "Bruto ili neto"
-  },
-  "prefBasisUnset": {
-    "message": "Bruto ili neto?"
-  },
-  "prefLevel": {
-    "message": "važnost"
-  },
-  "prefNice": {
-    "message": "Poželjno"
-  },
-  "prefDealBreaker": {
-    "message": "Presudno"
-  },
-  "prefRemote": {
-    "message": "Rad na daljinu"
-  },
-  "prefHybrid": {
-    "message": "Hibridno"
-  },
-  "prefOnSite": {
-    "message": "U kancelariji"
-  },
-  "prefIntern": {
-    "message": "Praktikant"
-  },
-  "prefJunior": {
-    "message": "Junior"
-  },
-  "prefMid": {
-    "message": "Srednji nivo"
-  },
-  "prefSenior": {
-    "message": "Senior"
-  },
-  "prefLead": {
-    "message": "Vođa"
-  },
-  "prefPermanent": {
-    "message": "Na neodređeno"
-  },
-  "prefFixedTerm": {
-    "message": "Na određeno"
-  },
-  "prefFreelance": {
-    "message": "Honorarno ili B2B"
-  },
-  "prefInternship": {
-    "message": "Praksa"
-  },
-  "prefHour": {
-    "message": "po satu"
-  },
-  "prefMonth": {
-    "message": "mesečno"
-  },
-  "prefYear": {
-    "message": "godišnje"
-  },
-  "prefGross": {
-    "message": "bruto"
-  },
-  "prefNet": {
-    "message": "neto"
-  },
-  "prefFrom": {
-    "message": "od $1"
-  },
-  "prefUpTo": {
-    "message": "do $1"
-  },
-  "prefConflict": {
-    "message": "Ne odgovara"
-  },
-  "prefUnclear": {
-    "message": "Nejasno"
-  },
-  "prefNotStated": {
-    "message": "Nije navedeno"
-  },
-  "prefMatch": {
-    "message": "Odgovara"
-  },
-  "prefQuote": {
-    "message": "Iz oglasa: „$1“"
-  },
-  "prefRemoteOffered": {
-    "message": "Oglas nudi i rad na daljinu"
-  },
-  "prefNoCurrency": {
-    "message": "Nije upoređeno: valuta nije navedena"
-  },
-  "prefOtherCurrency": {
-    "message": "Nije upoređeno: valuta se razlikuje od vaše"
-  },
-  "prefNoPeriod": {
-    "message": "Nije upoređeno: nije navedeno za koji period"
-  },
-  "prefOtherPeriod": {
-    "message": "Nije upoređeno: period se razlikuje od vašeg"
-  },
-  "prefNoBasis": {
-    "message": "Nije upoređeno: oglas ne kaže jasno da li je iznos bruto ili neto"
-  },
-  "prefOwnBasis": {
-    "message": "Nije upoređeno: niste izabrali bruto ili neto"
-  },
-  "prefOtherBasis": {
-    "message": "Nije upoređeno: jedan iznos je bruto, a drugi neto"
-  },
-  "prefMayBeBelow": {
-    "message": "Plata bi mogla biti ispod vašeg minimuma"
-  },
-  "pPreferencesLabel": {
-    "message": "Na vašem disku:"
-  },
-  "pPreferences": {
-    "message": "želje za posao koje podesite (način rada, lokacije, najniža plata, nivo iskustva, vrsta ugovora i jezici). Ne šalju se nikuda: ekstenzija ih sama upoređuje sa oglasom. Ako je išta podešeno, Analiziraj od servera traži da iz oglasa pročita i te uslove."
-  },
-  "pDeletePreferences": {
-    "message": "Želje brišete dugmetom Obriši želje u bočnoj tabli. Briše ih i uklanjanje ekstenzije."
   },
   "errUnauthorized": {
     "message": "Server nije prihvatio pristupni token. Pokušajte ponovo ili ažurirajte ekstenziju."
@@ -912,9 +606,168 @@
     "message": "Pristupni token:"
   },
   "pToken": {
-    "message": "pre prve analize server ekstenziji daje nasumični token, bez prijave, imena ili naloga. Ekstenzija ga drži u skladištu sesije dok se pregledač ne zatvori i šalje ga samo tom serveru, da bi se znalo koji zahtevi idu zajedno."
+    "message": "kada se bočni panel prvi put otvori, server ekstenziji daje nasumični token, bez prijave, imena ili naloga. Ekstenzija ga drži u skladištu sesije dok se pregledač ne zatvori i šalje ga samo tom serveru, da bi se znalo koji zahtevi idu zajedno. Panel njime pita server za vaš plan; taj zahtev ne sadrži ništa o vašem CV-ju ni stranici."
   },
   "pUsage": {
     "message": "brojači zahteva i tokena pod nasumičnim brojem iz vašeg pristupnog tokena i pod vašom IP adresom, radi ograničavanja korišćenja. Drže se u memoriji i brišu posle otprilike jednog dana, kada stigne kasniji zahtev, ili kada se server zaustavi. Pristupni log servera takođe beleži IP adrese. Ako se sesija opozove, čuva se heš njenog broja, na disku ako je server tako podešen."
+  },
+  "pServer": {
+    "message": "Proširenje šalje oba teksta Job Assistant serveru na vašem računaru, na adresi 127.0.0.1:8000."
+  },
+  "replaceCv": {
+    "message": "Zameni"
+  },
+  "checkCv": {
+    "message": "Proveri tekst"
+  },
+  "privacyNotice": {
+    "message": "Šalje se TypeSafeu i DeepSeeku."
+  },
+  "saveHint": {
+    "message": "Sačuvano na ovom računaru"
+  },
+  "analyzeAgain": {
+    "message": "Analiziraj ponovo"
+  },
+  "scoreScale": {
+    "message": "od 100"
+  },
+  "countMust": {
+    "message": "Obavezno: $1 od $2"
+  },
+  "countNice": {
+    "message": "Poželjno: $1 od $2"
+  },
+  "missingInCv": {
+    "message": "Još ništa"
+  },
+  "noQuote": {
+    "message": "Nema odgovarajućeg reda"
+  },
+  "tailorTitle": {
+    "message": "Izmene CV-ja"
+  },
+  "jobDetails": {
+    "message": "Detalji"
+  },
+  "tabPlan": {
+    "message": "Plan"
+  },
+  "planFree": {
+    "message": "Besplatni plan"
+  },
+  "planPass": {
+    "message": "Propusnica za 30 dana"
+  },
+  "planOfferPrice": {
+    "message": "Propusnica za 30 dana: $1"
+  },
+  "planLine": {
+    "message": "Preostalo besplatnih analiza ove nedelje: $1 od $2"
+  },
+  "planLeft": {
+    "message": "preostalo $1 od $2"
+  },
+  "planAnalyses": {
+    "message": "Analize"
+  },
+  "planEdits": {
+    "message": "Izmene CV-ja"
+  },
+  "planLetters": {
+    "message": "Propratna pisma"
+  },
+  "planResets": {
+    "message": "Brojanje kreće ispočetka: $1"
+  },
+  "planUntil": {
+    "message": "Važi do: $1"
+  },
+  "planEnded": {
+    "message": "Propusnica je istekla. Plan je besplatan"
+  },
+  "planSee": {
+    "message": "Pogledaj propusnicu"
+  },
+  "planOfferAnalyses": {
+    "message": "Broj analiza mesečno: $1"
+  },
+  "planOfferEdits": {
+    "message": "Izmene CV-ja za svaki oglas"
+  },
+  "planOfferLetters": {
+    "message": "Nacrti propratnih pisama"
+  },
+  "planOfferTerms": {
+    "message": "Plaćate jednom, ne obnavlja se. Dobijate ključ."
+  },
+  "planBuy": {
+    "message": "Kupi propusnicu"
+  },
+  "planKey": {
+    "message": "Ključ propusnice"
+  },
+  "planUse": {
+    "message": "Upotrebi ključ"
+  },
+  "planRemove": {
+    "message": "Ukloni ključ iz ovog pregledača"
+  },
+  "planKeyRefused": {
+    "message": "Ključ ne važi ili je istekao"
+  },
+  "passOfferTitle": {
+    "message": "Izmene CV-ja i propratno pismo"
+  },
+  "passOfferText": {
+    "message": "Potrebna je propusnica"
+  },
+  "errFreeLimit": {
+    "message": "Besplatne analize za ovu nedelju su potrošene. Uzmite propusnicu ili sačekajte ponedeljak."
+  },
+  "errFreeNetworkLimit": {
+    "message": "Besplatne analize za vašu mrežu za ovu nedelju su potrošene. Uzmite propusnicu ili sačekajte ponedeljak."
+  },
+  "errProRequired": {
+    "message": "Za izmene CV-ja i propratna pisma potrebna je propusnica."
+  },
+  "errProLimit": {
+    "message": "Dostigli ste mesečno ograničenje svoje propusnice."
+  },
+  "errLicenseCheck": {
+    "message": "Vašu propusnicu trenutno nije moguće proveriti. Pokušajte ponovo uskoro."
+  },
+  "pPlanLabel": {
+    "message": "Samo ako server naplaćuje analize:"
+  },
+  "pPlanDisk": {
+    "message": "ekstenzija na vašem disku drži nasumični broj koji sama napravi, radi brojanja besplatnih analiza, i ključ propusnice ako ga unesete. Oboje šalje samo Job Assistant serveru. Ukloni ključ iz ovog pregledača, u kartici Plan, briše ključ; uklanjanje ekstenzije briše oboje."
+  },
+  "pPlanServer": {
+    "message": "server na disku drži broj analiza, izmena CV-ja i propratnih pisama iskorišćenih u nedelji ili mesecu. Brojevi se čuvaju pod heševima sa ključem napravljenim od tog nasumičnog broja (ili broja iz vašeg pristupnog tokena), vaše mrežne adrese i ključa propusnice, a ne pod samim vrednostima. Završeni period se briše kada se zabeleži sledeće korišćenje."
+  },
+  "pPolar": {
+    "message": "prodaje propusnicu, ako server naplaćuje analize. Plaćate na njegovoj stranici, prema njegovim uslovima, i on prima ono što tamo unesete. Server mu šalje ključ propusnice radi provere, a nikada vaš CV ni oglas."
+  },
+  "reqPartly": {
+    "message": "Delimično"
+  },
+  "theyAsk": {
+    "message": "Traže"
+  },
+  "youHave": {
+    "message": "Imate"
+  },
+  "tipsOne": {
+    "message": "1 savet"
+  },
+  "tipsMany": {
+    "message": "Saveti: $1"
+  },
+  "mustHaves": {
+    "message": "Obavezni uslovi"
+  },
+  "niceCount": {
+    "message": "Poželjno ($1)"
   }
 }

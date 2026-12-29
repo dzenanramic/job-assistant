@@ -32,11 +32,6 @@ const showError = (id, message) => {
 const describe = (error) =>
   error instanceof ApiError ? error.message : "Something went wrong. Please try again.";
 
-/** @param {"empty" | "loading" | "result"} state */
-const showState = (state) => {
-  for (const id of ["empty", "loading", "result"]) byId(id).hidden = id !== state;
-};
-
 /** @param {boolean} busy */
 const setBusy = (busy) => {
   fields.disabled = busy;
@@ -66,13 +61,13 @@ const fetchJob = async () => {
   }
 
   setBusy(true);
-  byId("jobStatus").textContent = "Reading the page…";
+  byId("jobStatus").textContent = "Reading the page";
   try {
     fetched = await api.fetchJob(url);
     job.value = fetched.text;
     const name = [fetched.title, fetched.company].filter(Boolean).join(", ");
     byId("jobStatus").textContent =
-      `${name ? `Got: ${name}. ` : "Got the ad. "}Read the text below over before you press Analyze.`;
+      `${name ? `Got: ${name}. ` : "Got the ad. "}Check the text.`;
   } catch (error) {
     byId("jobStatus").textContent = "";
     showError("jobError", describe(error));
@@ -99,7 +94,7 @@ const jobField = (text) => {
 
 byId("cvRemove").addEventListener("click", () => {
   forgetCv();
-  byId("cvStatus").textContent = "CV removed.";
+  byId("cvStatus").textContent = "CV removed";
   cv.focus();
 });
 
@@ -114,16 +109,16 @@ cvFile.addEventListener("change", async () => {
   if (file.size > MAX_FILE_BYTES) return showError("cvError", "The file is too large: the limit is 5 MB.");
 
   setBusy(true);
-  byId("cvStatus").textContent = `Reading ${file.name}…`;
+  byId("cvStatus").textContent = `Reading ${file.name}`;
   try {
     const uploaded = await api.uploadCv(file);
     cvId = uploaded.cv_id;
     cv.value = "";
-    byId("cvSummary").textContent = `${file.name}: ${uploaded.chars.toLocaleString("en")} characters read.`;
+    byId("cvSummary").textContent = `${file.name}: ${uploaded.chars.toLocaleString("en")} characters read`;
     byId("cvPreview").textContent = `Starts with: ${uploaded.text.slice(0, 200)}`;
     byId("cvUploaded").hidden = false;
     byId("cvPaste").hidden = true;
-    byId("cvStatus").textContent = "CV read. Check that the start looks right.";
+    byId("cvStatus").textContent = "Check the start of the text";
   } catch (error) {
     byId("cvStatus").textContent = "";
     showError("cvError", describe(error));
@@ -131,6 +126,76 @@ cvFile.addEventListener("change", async () => {
     setBusy(false);
   }
 });
+
+const passKey = /** @type {HTMLInputElement} */ (byId("passKey"));
+
+/** @param {import("./api.js").PlanResponse | null} plan */
+const showPlan = (plan) => {
+  const analyses = plan?.allowances?.analysis;
+  byId("plan").hidden = !plan || plan.plan === "unlimited" || !analyses;
+  if (!plan || !analyses) return;
+  const pro = plan.plan === "pro";
+  const resets = new Date(plan.resets_on ?? "").toLocaleDateString("en", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+  byId("planTitle").textContent = pro ? "30-day pass" : "Free plan";
+  byId("planText").textContent =
+    `${analyses.remaining} of ${analyses.limit} analyses left this ${pro ? "month" : "week"}. ` +
+    `They start again on ${resets}.` +
+    (pro ? "" : ` A 30-day pass${plan.price ? ` for ${plan.price}` : ""} gives you ` +
+      `${plan.pass_uses} a month. You pay once and it does not renew.`);
+  byId("planOffer").hidden = pro;
+  // one segment per analysis, or one bar when there are many
+  const parts = analyses.limit <= 10 ? analyses.limit : 1;
+  byId("planMeter").replaceChildren(
+    ...Array.from({ length: parts }, (_, part) => {
+      const segment = document.createElement("span");
+      const fill = document.createElement("i");
+      const share = (analyses.remaining * parts) / (analyses.limit || 1) - part;
+      fill.style.width = `${Math.round(Math.min(Math.max(share, 0), 1) * 100)}%`;
+      segment.append(fill);
+      return segment;
+    }),
+  );
+  // an address from the server, so nothing but a web page may be linked
+  const url = plan.checkout_url ?? "";
+  if (/^https:\/\//.test(url)) /** @type {HTMLAnchorElement} */ (byId("planBuy")).href = url;
+};
+
+// The server decides at every request, so a failure here only leaves the display as it is.
+const refreshPlan = () => api.plan().then(showPlan, () => {});
+
+const usePass = async () => {
+  const key = passKey.value.trim();
+  showError("planError", "");
+  if (!key) return passKey.focus();
+  setBusy(true);
+  api.usePass(key);
+  try {
+    const plan = await api.plan();
+    if (plan?.license !== "valid") {
+      api.usePass("");
+      return showError("planError", "This key is not valid. Check that you copied all of it and that the pass has not ended.");
+    }
+    passKey.value = "";
+    showPlan(plan);
+  } catch (error) {
+    api.usePass("");
+    showError("planError", describe(error));
+  } finally {
+    setBusy(false);
+  }
+};
+byId("usePass").addEventListener("click", usePass);
+passKey.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  usePass();
+});
+refreshPlan();
 
 byId("form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -148,10 +213,10 @@ byId("form").addEventListener("submit", async (event) => {
   }
 
   setBusy(true);
-  byId("analyze").textContent = "Analyzing…";
-  byId("status").textContent = "Analyzing. This can take a minute.";
-  showState("loading");
-  byId("loading").scrollIntoView({ block: "nearest" });
+  byId("spinner").hidden = false;
+  byId("analyzeLabel").textContent = "Analyzing";
+  byId("status").textContent = "Comparing. Up to a minute";
+  byId("result").hidden = true;
   try {
     const result = await api.analyze({
       job: jobField(text),
@@ -159,11 +224,10 @@ byId("form").addEventListener("submit", async (event) => {
       language: /** @type {"en" | "bs" | "hr" | "sr"} */ (language.value),
     });
     renderResult(result);
-    showState("result");
-    byId("status").textContent = "Analysis ready.";
-    byId("results").scrollIntoView();
+    byId("result").hidden = false;
+    byId("status").textContent = "Analysis ready";
+    byId("result").scrollIntoView();
   } catch (error) {
-    showState("empty");
     byId("status").textContent = "";
     if (error instanceof ApiError && error.code === "CV_NOT_FOUND") {
       cvId = null;
@@ -176,6 +240,8 @@ byId("form").addEventListener("submit", async (event) => {
     byId("error").scrollIntoView({ block: "nearest" });
   } finally {
     setBusy(false);
-    byId("analyze").textContent = "Analyze";
+    byId("spinner").hidden = true;
+    byId("analyzeLabel").textContent = "Analyze";
+    refreshPlan();
   }
 });

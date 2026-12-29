@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from typing import Annotated, Literal
+from uuid import UUID
 from pydantic import (
     Field,
     SecretStr,
@@ -145,6 +146,52 @@ class AuthSettings(BaseSettings):
         return self
 
 
+class BillingSettings(BaseSettings):
+    """The free allowance and the paid pass (PAY-001). Off by default: whoever runs the
+    server for themselves already pays the providers."""
+
+    model_config = SettingsConfigDict(
+        env_file=BASE_DIR / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        env_ignore_empty=True,  # an empty value counts as unset
+        hide_input_in_errors=True,  # the same file holds the API keys
+    )
+    billing_enabled: bool = False
+    # the SQLite file with the monthly counts; it must outlive a restart
+    usage_db_file: str | None = None
+    free_analyses_per_week: int = Field(default=5, ge=0)
+    # For all free callers of one network together: an install id is easily replaced.
+    # Higher, so that people who share an address get their own.
+    free_analyses_per_network_per_week: int = Field(default=20, ge=0)
+    # of each paid feature, per license key: bounds what a shared key can cost
+    pro_uses_per_month: int = Field(default=100, ge=1)
+    # Shown before the checkout, e.g. "€7". Polar charges what is set there.
+    pro_price: str = Field(default="", max_length=20)
+    # Public ids, not secrets. The benefit is the license key benefit of the pass.
+    polar_organization_id: UUID | None = None
+    polar_benefit_id: UUID | None = None
+    polar_api_url: Literal["https://api.polar.sh", "https://sandbox-api.polar.sh"] = (
+        "https://api.polar.sh"
+    )
+    # clients open it, so nothing but https
+    checkout_url: str | None = Field(default=None, pattern=r"^https://[^\s]+$")
+
+    @model_validator(mode="after")
+    def billing_needs_its_settings(self):
+        if self.billing_enabled:
+            required = (
+                "usage_db_file",
+                "polar_organization_id",
+                "polar_benefit_id",
+                "checkout_url",
+            )
+            missing = [name.upper() for name in required if getattr(self, name) is None]
+            if missing:
+                raise ValueError(f"BILLING_ENABLED also needs {', '.join(missing)}")
+        return self
+
+
 class LogSettings(BaseSettings):
     """Logging is set up at startup, without API keys."""
 
@@ -173,6 +220,10 @@ def get_limit_settings() -> LimitSettings:
 
 def get_auth_settings() -> AuthSettings:
     return AuthSettings()
+
+
+def get_billing_settings() -> BillingSettings:
+    return BillingSettings()
 
 
 def get_cors_settings() -> CorsSettings:

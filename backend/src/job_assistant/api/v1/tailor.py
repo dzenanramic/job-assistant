@@ -6,9 +6,11 @@ from ...clients.deepseek_client import propose_edits
 from ...clients.jev_client import looks_like_injection
 from ...config import get_limit_settings
 from ...schemas.schemas import TailorRequest, TailorResponse
+from ...services.plans import Access, use
 from ...services.tailor import TailorService
 from ..auth import require_caller
 from ..openapi import TAILOR_RESPONSES
+from .plan import get_access
 
 router = APIRouter()
 
@@ -36,11 +38,14 @@ def get_tailor_service() -> TailorService:
     ),
 )
 def tailor_cv(
-    payload: TailorRequest, service: TailorService = Depends(get_tailor_service)
+    payload: TailorRequest,
+    service: TailorService = Depends(get_tailor_service),
+    access: Access = Depends(get_access),
 ):
-    return service.tailor(
-        job_desc=payload.text,
-        cv=payload.cv_text,
-        requirements=payload.requirements,
-        language=payload.language,
-    )
+    with use(access, "tailor"):
+        return service.tailor(
+            job_desc=payload.text,
+            cv=payload.cv_text,
+            requirements=payload.requirements,
+            language=payload.language,
+        )

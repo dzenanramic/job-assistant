@@ -1,5 +1,6 @@
 import { t } from "./i18n.js";
-import { getApiUrl, hasAccess } from "./server.js";
+import { DEFAULT_API_URL } from "./config.js";
+import { ensureInstallId, planHeaders } from "./plan.js";
 
 // Analysis chains several model calls, so this is deliberately generous.
 const TIMEOUT_MS = 120_000;
@@ -60,6 +61,11 @@ const ERROR_KEYS = {
   INTERNAL_ERROR: "errInternal",
   UNAUTHORIZED: "errUnauthorized",
   CALLER_BUDGET_REACHED: "errCallerBudget",
+  FREE_LIMIT_REACHED: "errFreeLimit",
+  FREE_NETWORK_LIMIT_REACHED: "errFreeNetworkLimit",
+  PRO_REQUIRED: "errProRequired",
+  PRO_LIMIT_REACHED: "errProLimit",
+  LICENSE_CHECK_UNAVAILABLE: "errLicenseCheck",
 };
 
 // Retry-After is either a number of seconds or an HTTP date.
@@ -97,31 +103,20 @@ const isAnalysis = (body) =>
   typeof body?.score === "number" &&
   ["strengths", "gaps", "suggestions"].every((key) => Array.isArray(body[key]));
 
-// The saved server, only if the user has allowed access to it.
-const serverUrl = async () => {
-  let url;
-  let allowed;
-  try {
-    url = await getApiUrl();
-    allowed = await hasAccess(url);
-  } catch {
-    throw new ApiError(t("addressUnusable"));
-  }
-  if (!allowed) {
-    throw new ApiError(t("accessNotAllowed", url));
-  }
-  return url;
-};
-
-// One POST, given up after `timeoutMs`.
-const post = async (url, path, { headers, body }, timeoutMs) => {
+// One request, given up after `timeoutMs`.
+const request = async (
+  url,
+  path,
+  { method = "POST", headers, body },
+  timeoutMs,
+) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(`${url}${path}`, {
-      method: "POST",
-      // A redirect could pass the CV on to a server the user didn't choose.
+      method,
+      // A redirect could pass the CV on to another server.
       redirect: "error",
       headers,
       body,
@@ -148,7 +143,7 @@ const sessionToken = async (url, timeoutMs, refused) => {
     saved?.url === url && saved.token !== refused ? saved : undefined;
   if (usable && Date.now() < usable.renewAt) return usable.token;
 
-  const { response, body } = await post(
+  const { response, body } = await request(
     url,
     "/api/v1/session",
     { headers: usable ? { Authorization: `Bearer ${usable.token}` } : {} },
@@ -165,18 +160,22 @@ const sessionToken = async (url, timeoutMs, refused) => {
   return body.token;
 };
 
-const postJson = async (path, payload, isExpected, timeoutMs) => {
-  const url = await serverUrl();
+// Without a payload it is a GET. `license` is a pass key that is not saved yet.
+const callApi = async (path, payload, isExpected, timeoutMs, license) => {
+  const url = DEFAULT_API_URL;
+  const plan = await planHeaders(license);
   const send = (token) =>
-    post(
+    request(
       url,
       path,
       {
+        method: payload ? "POST" : "GET",
         headers: {
-          "Content-Type": "application/json",
+          ...plan,
+          ...(payload && { "Content-Type": "application/json" }),
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(payload),
+        body: payload && JSON.stringify(payload),
       },
       timeoutMs,
     );
@@ -202,13 +201,13 @@ const postJson = async (path, payload, isExpected, timeoutMs) => {
 export const sendTextToApi = (
   text,
   cvText,
-  { language, jobFacts, timeoutMs = TIMEOUT_MS } = {},
+  { language, timeoutMs = TIMEOUT_MS } = {},
 ) =>
   // without a language, none is sent and the backend uses English
-  postJson(
+  callApi(
     "/jobs/",
     // undefined is left out of the body
-    { text, cvText, language, job_facts: jobFacts || undefined },
+    { text, cvText, language },
     isAnalysis,
     timeoutMs,
   );
@@ -240,7 +239,7 @@ export const tailorCv = (
   requirements,
   { language, timeoutMs = TIMEOUT_MS } = {},
 ) =>
-  postJson(
+  callApi(
     "/jobs/tailor",
     {
       text,
@@ -265,7 +264,7 @@ export const draftLetter = (
   requirements,
   { language, tone, length, timeoutMs = TIMEOUT_MS } = {},
 ) =>
-  postJson(
+  callApi(
     "/jobs/cover-letter",
     {
       text,
@@ -278,3 +277,25 @@ export const draftLetter = (
     isLetter,
     timeoutMs,
   );
+
+const PLAN_TIMEOUT_MS = 15_000;
+
+const isPlan = (body) =>
+  ["unlimited", "free", "pro"].includes(body?.plan) &&
+  !!body.allowances &&
+  (body.plan === "unlimited" || typeof body.resets_on === "string");
+
+// What can still be used. `license` tries a pass key without saving it.
+// null from a server that is too old to have plans.
+export const getPlan = async (license) => {
+  const load = () =>
+    callApi("/api/v1/plan", undefined, isPlan, PLAN_TIMEOUT_MS, license);
+  try {
+    const plan = await load();
+    // Now it is known to count, so ask again as this installation.
+    return plan.plan === "free" && (await ensureInstallId()) ? await load() : plan;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+};

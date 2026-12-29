@@ -1,0 +1,610 @@
+html {
+  /* the result must not shift the panel when the scrollbar appears */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.view {
+  flex: 1;
+  padding: 16px 16px 24px;
+}
+
+h3 {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.small,
+.meta {
+  text-wrap: pretty;
+}
+
+.small {
+  color: var(--text-2);
+}
+
+.meta {
+  color: var(--text-3);
+}
+
+.small:empty,
+.meta:empty {
+  display: none;
+}
+
+label > span:first-child {
+  color: var(--text-3);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+.tabs button {
+  /* equal shares of the width: halves, or thirds with Plan */
+  flex: 1;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--text-3);
+}
+
+.tabs button:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--action);
+  color: var(--text);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- The job on screen ---------- */
+
+#jobTitle {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title-row > #job {
+  flex: 1;
+  min-width: 0;
+}
+
+/* an icon alone: its name is in the label and the tooltip */
+#saveJob {
+  flex: none;
+  width: 24px;
+  min-height: 24px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.job-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.job-line .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.job-line .actions button {
+  margin-right: -4px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--control);
+  text-underline-offset: 3px;
+}
+
+#saveHint {
+  margin-top: 4px;
+}
+
+#viewCurrent > .notice {
+  margin-top: 16px;
+}
+
+/* ---------- First run ---------- */
+
+/* In the middle of the empty panel, so that it is the first thing seen. */
+#example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 32px 20px;
+  border: 2px dashed var(--action);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+#example svg {
+  color: var(--action);
+}
+
+#example h3 {
+  font-size: 18px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+#chooseCv {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* ---------- CV and language ---------- */
+
+#setup {
+  margin-top: 24px;
+}
+
+.cv-box {
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.cv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.cv-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.cv-row svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+.cv-row #cvName {
+  /* the buttons move to the next line when they leave too little for the name */
+  flex: 1 1 96px;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cv-box details {
+  padding: 0 12px;
+}
+
+.cv-box details p {
+  margin-bottom: 12px;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.language .select {
+  width: 144px;
+}
+
+/* ---------- Result ---------- */
+
+#result {
+  margin-top: 24px;
+}
+
+#result.enter {
+  animation: enter 250ms var(--ease);
+}
+
+/* The previous result, while a new one is made. */
+#result.busy {
+  opacity: 0.5;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- CV edits and cover letter ---------- */
+
+.tool {
+  margin-top: 28px;
+}
+
+.tool .small,
+.tool .notice {
+  margin-top: 4px;
+}
+
+#letterDraft > .notice + .notice,
+#tailorResults > .small {
+  margin-top: 12px;
+}
+
+.tool > button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.tool [role="status"]:not(:empty) {
+  margin-top: 8px;
+}
+
+.tailor-edit {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.tailor-edit .meta {
+  margin: 12px 0 4px;
+}
+
+.tailor-edit .tailor-for {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.tailor-text {
+  white-space: pre-wrap;
+}
+
+.tailor-edit .small {
+  margin-top: 8px;
+}
+
+/* A word of a suggestion that the CV does not contain. */
+.unproven {
+  text-decoration: underline dotted 2px var(--warn);
+  text-underline-offset: 3px;
+}
+
+.tailor-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tailor-actions button.text {
+  min-height: 36px;
+  padding: 4px 12px;
+}
+
+#tips .tips > summary {
+  padding: 0 4px 0 0;
+}
+
+#tailorResults h3 {
+  margin: 24px 0 8px;
+}
+
+.letter-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.letter-options .select {
+  margin-top: 4px;
+}
+
+#letterDraft {
+  margin-top: 16px;
+}
+
+#letterText {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+#letterRemovedList {
+  margin-top: 4px;
+}
+
+/* ---------- Action bar ---------- */
+
+.action {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+
+.action.bare {
+  border-top: 0;
+}
+
+.action > :not(:last-child):not(.sr-only) {
+  margin-bottom: 12px;
+}
+
+.action > .primary {
+  width: 100%;
+  min-height: 40px;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-row #extract {
+  flex: none;
+  min-height: 40px;
+}
+
+.action-row #extract.wide {
+  flex: 1;
+}
+
+#setupToggle {
+  flex: 1;
+  gap: 4px;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 36px;
+  margin-left: -5px;
+}
+
+#setupToggle::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+#setupToggle[aria-expanded="true"]::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+#setupToggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- My jobs ---------- */
+
+.job-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#jobCount {
+  margin: 12px 0 0;
+}
+
+#jobList {
+  margin-top: 16px;
+}
+
+#viewJobs.empty #jobCount {
+  margin: 32px 0 0;
+  color: var(--text-2);
+  font-size: 18px;
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+.saved-job {
+  /* clear of the tabs when scrolled to */
+  scroll-margin-top: 45px;
+}
+
+.saved-job + .saved-job {
+  margin-top: 8px;
+}
+
+.saved-job > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.saved-job > summary::after {
+  display: none;
+}
+
+.saved-job > summary:hover {
+  background: var(--raised);
+}
+
+.saved-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.saved-score {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: right;
+}
+
+.saved-company {
+  grid-column: 1;
+  color: var(--text-2);
+}
+
+.saved-status {
+  grid-column: 2;
+  color: var(--text-2);
+  text-align: right;
+}
+
+.saved-score.none {
+  color: var(--text-3);
+}
+
+.saved-body {
+  padding: 12px 0 20px;
+}
+
+.saved-body label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.saved-body label > :last-child {
+  margin-top: 4px;
+}
+
+.saved-body > .analysis {
+  margin: 24px 0 16px;
+}
+
+.details-body {
+  padding-top: 8px;
+}
+
+.details-body h3 {
+  margin: 16px 0 4px;
+}
+
+.saved-link {
+  display: inline-block;
+  margin: 0 0 4px;
+}
+
+.saved-description {
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.details-body > button {
+  margin-top: 16px;
+}
+
+.list-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.list-actions .text,
+.details-body > button {
+  margin-left: -5px;
+}
+
+/* ---------- Plan ---------- */
+
+.plan-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plan-row .text {
+  flex: none;
+  margin-right: -4px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--control);
+  text-underline-offset: 3px;
+}
+
+#planStatus,
+#planUsage,
+#planOffer .points,
+#planKey {
+  margin-top: 8px;
+}
+
+#planError {
+  margin-top: 12px;
+}
+
+.plan-row + .meter,
+#planLineMeter {
+  margin-top: 8px;
+}
+
+#planRemove {
+  margin: 16px 0 0 -4px;
+}
+
+#planUsage {
+  display: grid;
+  gap: 8px;
+}
+
+#planUsage li + li {
+  margin-top: 0;
+}
+
+#planOffer {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+}

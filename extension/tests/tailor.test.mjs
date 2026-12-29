@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { tailorCv } from "../api.js";
 import { createTailor } from "../tailor.js";
-import { signedIn } from "./signed-in.mjs";
+import { emptyLocal, signedIn } from "./signed-in.mjs";
 
 // Minimal DOM stand-in. Any use of innerHTML fails the test.
 const fakeElement = (tag) => ({
@@ -145,7 +145,7 @@ test("the request carries no CV quotes and follows no redirect", async (t) => {
   t.after(() => (globalThis.fetch = realFetch));
   globalThis.chrome = {
     ...globalThis.chrome,
-    storage: { session: signedIn, sync: { get: async () => ({}) } },
+    storage: { local: emptyLocal, session: signedIn, sync: { get: async () => ({}) } },
     permissions: { contains: async () => true },
   };
   let request;
@@ -169,4 +169,21 @@ test("the request carries no CV quotes and follows no redirect", async (t) => {
   assert.deepEqual(sent.requirements, [
     { text: "x".repeat(500), importance: "must_have", status: "met" },
   ]);
+});
+
+test("words the CV does not contain are marked in the suggestion", async () => {
+  const { elements, tailor } = setup();
+  const edit = {
+    ...response().edits[0],
+    suggested: "Built C++ and Docker services, not Dockerfiles",
+    flagged: ["C++", "Docker"],
+  };
+  tailor.show({ key: "a", run: async () => ({ edits: [edit], missing: [] }) });
+
+  await elements.button.click();
+
+  const marked = all(elements.list).filter((n) => n.className === "unproven");
+  assert.deepEqual(marked.map((n) => n.textContent), ["C++", "Docker"]);
+  const text = marked[0].parent.children.map((n) => n.textContent).join("");
+  assert.equal(text, edit.suggested);
 });

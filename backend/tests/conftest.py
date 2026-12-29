@@ -18,6 +18,7 @@ for settings_class in (
     config.LimitSettings,
     config.LogSettings,
     config.AuthSettings,
+    config.BillingSettings,
 ):
     settings_class.model_config["env_file"] = None
 
@@ -36,6 +37,8 @@ os.environ["SESSION_RATE_LIMIT_PER_DAY"] = "100000"
 os.environ["CALLER_DAILY_TOKEN_BUDGET"] = "1000000000"
 os.environ.pop("TOKEN_SIGNING_KEY", None)
 os.environ.pop("REVOKED_TOKENS_FILE", None)
+for name in config.BillingSettings.model_fields:
+    os.environ.pop(name.upper(), None)
 os.environ["LOG_LEVEL"] = "INFO"
 
 

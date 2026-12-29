@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
+import { emptyLocal } from "./signed-in.mjs";
 import { sendTextToApi } from "../api.js";
 
 const SERVER = "http://127.0.0.1:8000";
@@ -33,6 +34,7 @@ beforeEach(() => {
   issued = 0;
   globalThis.chrome = {
     storage: {
+      local: emptyLocal,
       sync: { get: async () => ({}) },
       session: {
         get: async (key) => structuredClone({ [key]: stored[key] }),

@@ -6,28 +6,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="pTitle"></title>
 
+    <link rel="stylesheet" href="tokens.css" />
     <style>
         body {
             max-width: 640px;
             margin: 0 auto;
-            padding: 24px 20px;
-            color: #172033;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            line-height: 1.6;
+            padding: 48px 20px 96px;
+            font-size: 15px;
+            line-height: 24px;
         }
 
         h1 {
-            font-size: 22px;
+            margin-bottom: 16px;
+            font-size: 32px;
+            letter-spacing: -0.01em;
+            line-height: 40px;
         }
 
         h2 {
-            margin-top: 28px;
-            font-size: 16px;
+            margin: 48px 0 12px;
+            font-size: 20px;
+            line-height: 28px;
+        }
+
+        h3 {
+            margin: 24px 0 8px;
+            font-size: 15px;
+        }
+
+        p,
+        li {
+            color: var(--text-2);
+        }
+
+        p + p,
+        p + ul,
+        ul + p {
+            margin-top: 12px;
+        }
+
+        li {
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 500;
         }
 
         a {
-            color: #1d4ed8;
+            color: var(--text);
         }
     </style>
 </head>
@@ -45,12 +74,12 @@
     <p data-i18n="pContact"></p>
 
     <h2 data-i18n="pWho"></h2>
-    <p><span data-i18n="pServerBefore"></span>
-        <strong id="currentServer" data-i18n="pShownThere"></strong><span data-i18n="pServerAfter"></span></p>
+    <p data-i18n="pServer"></p>
     <p data-i18n="pProviders"></p>
     <ul>
         <li><strong>TypeSafe</strong> <span data-i18n="pTypesafe"></span></li>
         <li><strong>DeepSeek</strong> <span data-i18n="pDeepseek"></span></li>
+        <li><strong>Polar</strong> <span data-i18n="pPolar"></span></li>
     </ul>
     <p data-i18n="pRejected"></p>
 
@@ -60,12 +89,12 @@
         <li><strong data-i18n="pBrowserLabel"></strong> <span data-i18n="pBrowserResults"></span></li>
         <li><strong data-i18n="pDiskLabel"></strong> <span data-i18n="pDisk"></span></li>
         <li><strong data-i18n="pUnsavedLabel"></strong> <span data-i18n="pUnsaved"></span></li>
-        <li><strong data-i18n="pPreferencesLabel"></strong> <span data-i18n="pPreferences"></span></li>
         <li><strong data-i18n="pLanguageLabel"></strong> <span data-i18n="pLanguage"></span></li>
         <li><strong data-i18n="pTokenLabel"></strong> <span data-i18n="pToken"></span></li>
-        <li><strong data-i18n="pSyncLabel"></strong> <span data-i18n="pSync"></span></li>
         <li><strong data-i18n="pServerLabel"></strong> <span data-i18n="pServerStore"></span></li>
         <li><strong data-i18n="pServerLabel"></strong> <span data-i18n="pUsage"></span></li>
+        <li><strong data-i18n="pPlanLabel"></strong> <span data-i18n="pPlanDisk"></span></li>
+        <li><strong data-i18n="pPlanLabel"></strong> <span data-i18n="pPlanServer"></span></li>
         <li><strong data-i18n="pProvidersLabel"></strong> <span data-i18n="pProvidersStore"></span></li>
     </ul>
 
@@ -74,7 +103,6 @@
         <li data-i18n="pDeleteCv"></li>
         <li data-i18n="pDeleteResults"></li>
         <li data-i18n="pDeleteSaved"></li>
-        <li data-i18n="pDeletePreferences"></li>
         <li data-i18n="pDeleteCsv"></li>
         <li data-i18n="pDeleteSent"></li>
     </ul>
@@ -108,7 +136,13 @@
         <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener noreferrer"
             data-i18n="pDsPrivacy"></a>
     </p>
-    <script type="module" src="privacy.js"></script>
+
+    <h3>Polar</h3>
+    <p>
+        <a href="https://polar.sh/legal/privacy-policy" target="_blank" rel="noopener noreferrer"
+            data-i18n="pPrivacyPolicy"></a>
+    </p>
+    <script type="module" src="localize.js"></script>
 </body>
 
 </html>

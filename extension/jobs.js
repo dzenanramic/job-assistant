@@ -88,8 +88,6 @@ const analysisFields = (result, now) =>
           gaps: result.gaps,
           suggestions: result.suggestions,
           flags: result.flags ?? [],
-          // the job's conditions, with quotes from the ad
-          ...(result.facts && { facts: result.facts }),
         },
         analyzedAt: now,
       }

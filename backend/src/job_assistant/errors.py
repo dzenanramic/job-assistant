@@ -59,6 +59,43 @@ class CallerBudgetError(DailyBudgetError):
     )
 
 
+class PlanLimitError(AppError):
+    """402: the plan does not cover this. Nothing was counted or paid for."""
+
+    status_code = 402
+
+
+class FreeLimitError(PlanLimitError):
+    code = "FREE_LIMIT_REACHED"
+    message = (
+        "You have used this week's free analyses. Get a pass, or wait until Monday."
+    )
+
+
+class FreeNetworkLimitError(PlanLimitError):
+    code = "FREE_NETWORK_LIMIT_REACHED"
+    message = (
+        "This week's free analyses for your network are used up. "
+        "Get a pass, or wait until Monday."
+    )
+
+
+class ProRequiredError(PlanLimitError):
+    code = "PRO_REQUIRED"
+    message = "CV edits and cover letters need a pass."
+
+
+class ProLimitError(PlanLimitError):
+    code = "PRO_LIMIT_REACHED"
+    message = "You have reached this month's limit of your pass."
+
+
+class LicenseCheckError(AppError):
+    status_code = 503
+    code = "LICENSE_CHECK_UNAVAILABLE"
+    message = "Your pass could not be checked right now. Please try again shortly."
+
+
 class UnauthorizedError(AppError):
     status_code = 401
     code = "UNAUTHORIZED"

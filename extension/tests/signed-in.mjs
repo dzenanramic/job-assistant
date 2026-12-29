@@ -5,3 +5,6 @@ export const signedIn = {
     session: { url: "http://127.0.0.1:8000", token: "test-token", renewAt: Infinity },
   }),
 };
+
+// chrome.storage.local with nothing in it: no pass and no install id.
+export const emptyLocal = { get: async () => ({}) };

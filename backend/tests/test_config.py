@@ -5,6 +5,7 @@ from job_assistant import config
 from job_assistant.clients import deepseek_client, jev_client
 from job_assistant.config import (
     AuthSettings,
+    BillingSettings,
     CorsSettings,
     LimitSettings,
     LogSettings,
@@ -26,6 +27,18 @@ def test_settings_fields_are_named_as_clients_expect_them():
         "token_signing_key",
         "revoked_tokens_file",
         "token_ttl_seconds",
+    }
+    assert set(BillingSettings.model_fields) == {
+        "billing_enabled",
+        "usage_db_file",
+        "free_analyses_per_week",
+        "free_analyses_per_network_per_week",
+        "pro_uses_per_month",
+        "pro_price",
+        "polar_organization_id",
+        "polar_benefit_id",
+        "polar_api_url",
+        "checkout_url",
     }
     assert set(LimitSettings.model_fields) == {
         "ip_rate_limit_per_minute",

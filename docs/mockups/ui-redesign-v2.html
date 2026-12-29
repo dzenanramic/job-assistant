@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Assistant: redesign v2 mockup</title>
+<style>
+@font-face { font-family: "Instrument Sans"; font-weight: 400 600; src: url("../../extension/fonts/instrument-sans-latin.woff2") format("woff2"); }
+
+body { margin: 0; padding: 24px; background: #d9dedc; font-family: "Instrument Sans", system-ui, sans-serif; color: #1b2a26; }
+body > h1 { margin: 0 0 4px; font-size: 18px; }
+body > p { margin: 0 0 24px; font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+figure { margin: 0; }
+figcaption { margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+
+.light { color-scheme: light; --page: #f3f6f5; --card: #fff; --ink: #1b2a26; --quiet: #51615c; --pine: #1f6652; --on-pine: #fff;
+  --yours: #e1f0ea; --on-yours: #1b5a48; --partly: #f4ecdc; --on-partly: #6f4e12; --missing: #fae8e3; --on-missing: #9c3a26;
+  --line: rgb(27 42 38 / 13%); --control: #7d8d88; }
+.dark { color-scheme: dark; --page: #131a18; --card: #1b2421; --ink: #e6eeeb; --quiet: #9db0aa; --pine: #7cc7ae; --on-pine: #10201b;
+  --yours: #1e3a31; --on-yours: #a6dcc8; --partly: #3a3020; --on-partly: #e2c48a; --missing: #44251e; --on-missing: #f0a897;
+  --line: rgb(230 238 235 / 13%); --control: #647872; }
+
+.panel { display: flex; flex-direction: column; width: 360px; height: 800px; background: var(--page); color: var(--ink);
+  font-size: 13px; line-height: 18px; overflow: hidden; }
+.full .panel { height: auto; }
+.panel * { box-sizing: border-box; }
+.scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; padding: 16px 16px 24px; }
+h2, h3, p { margin: 0; }
+h3 { font-size: 15px; line-height: 20px; font-weight: 600; }
+.quiet { color: var(--quiet); }
+
+nav { display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+nav button { min-height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--quiet); font-weight: 500; }
+nav button[aria-pressed="true"] { border-color: var(--pine); color: var(--ink); }
+
+button, .select, .field { font: inherit; color: var(--ink); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 4px 12px;
+  border: 1px solid var(--control); border-radius: 8px; background: var(--card); font-weight: 500; cursor: pointer; }
+button.primary { border-color: var(--pine); background: var(--pine); color: var(--on-pine); }
+button.text { border-color: transparent; background: none; padding: 0 4px; min-height: 24px; color: var(--quiet); }
+button.wide { width: 100%; }
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+.select, .field { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 6px 10px;
+  border: 1px solid var(--control); border-radius: 8px; background: var(--card); }
+.select::after { content: ""; width: 7px; height: 7px; margin: -3px 2px 0 8px; border: solid var(--quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+.title { display: flex; align-items: flex-start; gap: 12px; }
+.title h2 { flex: 1; font-size: 18px; line-height: 24px; font-weight: 600; }
+.score { margin-top: 16px; font-size: 40px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; }
+.bar { height: 8px; margin: 10px 0 6px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--pine); }
+
+section { margin-top: 28px; }
+section > h3 { margin-bottom: 8px; }
+
+.card { padding: 12px; border-radius: 12px; background: var(--card); }
+.card + .card { margin-top: 8px; }
+.card-head { display: flex; justify-content: space-between; gap: 8px; color: var(--quiet); }
+.label { flex: none; padding: 0 7px; border-radius: 8px; }
+.label.missing { background: var(--missing); color: var(--on-missing); }
+.label.partly { background: var(--partly); color: var(--on-partly); }
+.ask { margin-top: 2px; font-size: 15px; line-height: 20px; font-weight: 500; }
+.have-head { margin-top: 12px; color: var(--quiet); }
+.yours { display: block; margin-top: 4px; padding: 6px 10px; border-radius: 8px; background: var(--yours); color: var(--on-yours); }
+.more { margin-top: 8px; margin-left: -4px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { max-width: 100%; min-height: 28px; padding: 3px 9px; border: 1px solid transparent; border-radius: 8px; background: var(--yours); color: var(--on-yours); font-weight: 500; }
+.tag span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag svg { flex: none; }
+.tag[aria-expanded="true"] { border-color: var(--on-yours); }
+.tag-detail { margin-top: 8px; }
+
+.privacy { margin-bottom: 6px; color: var(--quiet); }
+.privacy a { color: inherit; text-underline-offset: 3px; }
+.tips { display: flex; justify-content: space-between; min-height: 36px; margin-top: 8px; align-items: center; color: var(--quiet); }
+.tip-list p { margin-top: 8px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+
+footer { padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+.action-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
+.job h3 { font-weight: 500; }
+.job .n { font-size: 18px; line-height: 20px; font-weight: 500; text-align: right; }
+.job .state { color: var(--quiet); text-align: right; }
+.open-job .field { min-height: 60px; align-items: flex-start; }
+.open-job label { display: block; margin-top: 12px; }
+.open-job label > span:first-child { display: block; margin-bottom: 4px; color: var(--quiet); }
+.details { display: flex; justify-content: space-between; margin-top: 20px; color: var(--quiet); }
+.links { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+</style>
+</head>
+<body>
+<h1>Redesign v2 mockup</h1>
+<p>Static. Only "Show 2 more", the tags and "3 tips" respond to clicks. Each panel is 360 × 800 and scrolls. Add <code>?full</code> to the address to see each one unrolled.</p>
+<div id="rows"></div>
+
+<script>
+const check = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+const gap = (status, ask, have, nice) => `
+  <div class="card">
+    <div class="card-head"><span>They ask${nice ? " · Nice to have" : ""}</span><span class="label ${status.toLowerCase()}">${status}</span></div>
+    <p class="ask">${ask}</p>
+    <p class="have-head">You have</p>
+    ${have ? `<span class="yours">${have}</span>` : "<p>Nothing yet</p>"}
+  </div>`;
+
+const tags = (items) => `<div class="tags">${items.map(([short, full, line]) =>
+  `<button class="tag" type="button" aria-expanded="false" data-full="${full}" data-line="${line}">${check}<span>${short}</span></button>`).join("")}</div>`;
+
+const MET = [
+  ["Python", "3+ years of Python", "Backend developer, Python, 2021 to now"],
+  ["PostgreSQL", "PostgreSQL in production", "Designed the PostgreSQL schema for billing"],
+  ["Docker", "Docker", "Containerised 6 services with Docker"],
+  ["English B2", "English B2 or better", "English C1, daily work with a UK team"],
+];
+
+const tabs = (on) => `<nav>${["This job", "My jobs"].map((name) =>
+  `<button type="button" aria-pressed="${name === on}">${name}</button>`).join("")}</nav>`;
+
+const result = `
+  <div class="score">67</div>
+  <div class="bar" role="img" aria-label="Score 67 of 100"><i style="width:67%"></i></div>
+  <p class="quiet">4 of 6 must-haves</p>
+
+  <section><h3>To fix</h3>
+    ${gap("Missing", "Kubernetes")}
+    ${gap("Partly", "CI/CD pipelines", "maintained GitLab jobs")}
+    ${gap("Missing", "Cloud experience (AWS or Azure)", "", true)}
+    <div class="extra" hidden style="margin-top:8px">
+      ${gap("Missing", "German A2", "", true)}
+      ${gap("Partly", "Writing automated tests", "added pytest tests for the billing module", true)}
+    </div>
+    <button class="text more" type="button">Show 2 more</button>
+  </section>
+
+  <section><h3>You have</h3>${tags(MET)}<div class="tag-detail" aria-live="polite"></div></section>`;
+
+const resultScreen = `${tabs("This job")}
+  <div class="scroll">
+    <div class="title"><h2>Senior Backend Developer</h2><button class="text" type="button">Save</button></div>
+    ${result}
+    <section><h3>CV edits</h3>
+      <p class="privacy">Sent to TypeSafe and DeepSeek. <a href="#">Privacy</a></p>
+      <button class="wide" type="button">Tailor my CV</button>
+      <button class="text wide tips" type="button" aria-expanded="false"><span>3 tips</span><span>+</span></button>
+      <div class="tip-list" hidden>
+        <p>Say which CI/CD steps you set up yourself, and how often they run.</p>
+        <p>Move your PostgreSQL work to the first lines of your latest job.</p>
+        <p>Add any Kubernetes work, even from a course, if you have done it.</p>
+      </div>
+    </section>
+    <section><h3>Cover letter</h3>
+      <div class="options"><span class="select">Formal</span><span class="select">Full letter</span></div>
+      <p class="privacy">Sent to TypeSafe and DeepSeek. <a href="#">Privacy</a></p>
+      <button class="wide" type="button">Draft cover letter</button>
+    </section>
+  </div>
+  <footer>
+    <p class="privacy">Sent to TypeSafe and DeepSeek. <a href="#">Privacy</a></p>
+    <div class="action-row"><button class="text" type="button">cv.pdf ⌄</button><button type="button">Analyze again</button></div>
+  </footer>`;
+
+const job = (title, score, company, state) => `
+  <div class="card job"><h3>${title}</h3><span class="n">${score}</span><span class="quiet">${company}</span><span class="state">${state}</span></div>`;
+
+const jobsScreen = `${tabs("My jobs")}
+  <div class="scroll">
+    <div class="filters"><span class="select">All</span><span class="select">Date saved</span></div>
+    ${job("Python Engineer", 67, "Mistral", "Interview")}
+    ${job("Senior Backend Developer", 81, "Infobip", "Applied")}
+    ${job("Full Stack Developer with a very long title that wraps onto a second line", 44, "Symphony", "Saved")}
+    ${job("Data Engineer", "–", "Atlantbh", "Rejected")}
+    <div class="links"><button type="button">Export CSV</button><button class="text" type="button" style="color:var(--on-missing)">Delete all saved jobs</button></div>
+  </div>`;
+
+const openScreen = `${tabs("My jobs")}
+  <div class="scroll open-job">
+    <div class="card job"><h3>Python Engineer</h3><span class="n">67</span><span class="quiet">Mistral</span><span class="state">Interview</span></div>
+    <label><span>Status</span><span class="select">Interview</span></label>
+    <label><span>Notes</span><span class="field">Call on Thursday at 10:00</span></label>
+    <section>${result}</section>
+    <button class="text wide details" type="button"><span>Details</span><span>+</span></button>
+  </div>`;
+
+const full = new URLSearchParams(location.search).has("full");
+document.body.classList.toggle("full", full);
+const screens = [["Result", resultScreen], ["My jobs", jobsScreen], ["Saved job, open", openScreen]];
+document.getElementById("rows").innerHTML = ["light", "dark"].map((theme) => `<div class="row">${screens.map(([name, html]) =>
+  `<figure><figcaption>${name}, ${theme}</figcaption><div class="panel ${theme}">${html}</div></figure>`).join("")}</div>`).join("");
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.classList.contains("more")) {
+    const extra = button.previousElementSibling;
+    extra.hidden = !extra.hidden;
+    button.textContent = extra.hidden ? "Show 2 more" : "Show less";
+  } else if (button.classList.contains("tips")) {
+    const list = button.nextElementSibling;
+    list.hidden = !list.hidden;
+    button.setAttribute("aria-expanded", !list.hidden);
+  } else if (button.classList.contains("tag")) {
+    const section = button.closest("section");
+    const open = button.getAttribute("aria-expanded") !== "true";
+    section.querySelectorAll(".tag").forEach((tag) => tag.setAttribute("aria-expanded", "false"));
+    button.setAttribute("aria-expanded", open);
+    section.querySelector(".tag-detail").innerHTML = open
+      ? `<div class="card"><p class="ask">${button.dataset.full}</p><span class="yours">${button.dataset.line}</span></div>` : "";
+  }
+});
+</script>
+</body>
+</html>

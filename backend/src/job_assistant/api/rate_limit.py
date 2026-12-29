@@ -22,6 +22,7 @@ COVER_LETTER_PATH = "/jobs/cover-letter"
 CV_UPLOAD_PATH = "/api/v1/cv"  # likewise for "/api/v1/cv/"
 JOB_URL_PATH = "/api/v1/analyze-url"
 SESSION_PATH = "/api/v1/session"
+PLAN_PATH = "/api/v1/plan"  # a GET, limited because a license key can be guessed at
 LIMITED_PATHS = (
     LIMITED_PATH,
     TAILOR_PATH,
@@ -77,10 +78,16 @@ class RateLimitMiddleware:
         self._next_sweep = 0.0
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] != "POST":
+        if scope["type"] != "http":
             return await self.app(scope, receive, send)
         path = canonical_path(scope["path"])
-        if path != SESSION_PATH and path not in LIMITED_PATHS:
+        if scope["method"] == "GET":
+            limited = path == PLAN_PATH
+        else:
+            limited = scope["method"] == "POST" and (
+                path == SESSION_PATH or path in LIMITED_PATHS
+            )
+        if not limited:
             return await self.app(scope, receive, send)
 
         client = scope.get("client")

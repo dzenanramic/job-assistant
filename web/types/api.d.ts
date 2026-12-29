@@ -12,7 +12,7 @@ export interface paths {
         put?: never;
         /**
          * Analyse a CV against a job ad
-         * @description Returns a score, the job's requirements with evidence from the CV, strengths, gaps and suggestions. The score is computed by the server from the requirements; it is 0 with an empty `requirements` list when the ad states none. With `job_facts`, `facts` holds the job's conditions, each with a quote from the ad. Each call that passes validation spends provider credit. Needs a session token. Requests and daily tokens are limited per session, with further limits per client IP and for the whole server.
+         * @description Returns a score, the job's requirements with evidence from the CV, strengths, gaps and suggestions. The score is computed by the server from the requirements; it is 0 with an empty `requirements` list when the ad states none. With `job_facts`, `facts` holds the job's conditions, each with a quote from the ad. Each call that passes validation spends provider credit. Needs a session token. Requests and daily tokens are limited per session, with further limits per client IP and for the whole server. A server that charges also has a weekly or monthly allowance; see `GET /api/v1/plan`.
          */
         post: operations["get_cv_score_api_v1_jobs__post"];
         delete?: never;
@@ -33,7 +33,7 @@ export interface paths {
         /**
          * Analyse a CV against a job ad
          * @deprecated
-         * @description Returns a score, the job's requirements with evidence from the CV, strengths, gaps and suggestions. The score is computed by the server from the requirements; it is 0 with an empty `requirements` list when the ad states none. With `job_facts`, `facts` holds the job's conditions, each with a quote from the ad. Each call that passes validation spends provider credit. Needs a session token. Requests and daily tokens are limited per session, with further limits per client IP and for the whole server.
+         * @description Returns a score, the job's requirements with evidence from the CV, strengths, gaps and suggestions. The score is computed by the server from the requirements; it is 0 with an empty `requirements` list when the ad states none. With `job_facts`, `facts` holds the job's conditions, each with a quote from the ad. Each call that passes validation spends provider credit. Needs a session token. Requests and daily tokens are limited per session, with further limits per client IP and for the whole server. A server that charges also has a weekly or monthly allowance; see `GET /api/v1/plan`.
          */
         post: operations["get_cv_score_jobs__post"];
         delete?: never;
@@ -185,6 +185,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What this caller can still use
+         * @description `unlimited` when the server does not charge. Otherwise `free`, or `pro` with the key of a paid pass in `X-License-Key`. Send the same `X-License-Key` and `X-Install-Id` headers here and with the paid requests.
+         */
+        get: operations["get_plan_api_v1_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/session": {
         parameters: {
             query?: never;
@@ -253,6 +273,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Allowance */
+        Allowance: {
+            /** Remaining */
+            remaining: number;
+            /** Limit */
+            limit: number;
+        };
         /**
          * AnalyzeRequest
          * @description Send the job ad as `text` or `job.description`, and the CV as `cv_text` or
@@ -572,6 +599,38 @@ export interface components {
              */
             quote: string;
         };
+        /** PlanResponse */
+        PlanResponse: {
+            /**
+             * Plan
+             * @enum {string}
+             */
+            plan: "unlimited" | "free" | "pro";
+            /**
+             * License
+             * @enum {string}
+             */
+            license: "none" | "valid" | "invalid";
+            /** Pass Ends */
+            pass_ends?: string | null;
+            /** Period */
+            period?: ("week" | "month") | null;
+            /**
+             * Allowances
+             * @default {}
+             */
+            allowances?: {
+                [key: string]: components["schemas"]["Allowance"];
+            };
+            /** Resets On */
+            resets_on?: string | null;
+            /** Checkout Url */
+            checkout_url?: string | null;
+            /** Price */
+            price?: string | null;
+            /** Pass Uses */
+            pass_uses?: number | null;
+        };
         /** Requirement */
         Requirement: {
             /**
@@ -766,7 +825,12 @@ export interface operations {
     get_cv_score_api_v1_jobs__post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -837,6 +901,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Unknown or expired id */
             404: {
                 headers: {
@@ -891,7 +964,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -914,7 +987,12 @@ export interface operations {
     get_cv_score_jobs__post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -985,6 +1063,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Unknown or expired id */
             404: {
                 headers: {
@@ -1039,7 +1126,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1062,7 +1149,12 @@ export interface operations {
     tailor_cv_api_v1_jobs_tailor_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1115,6 +1207,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description The body or the two texts together are too large */
             413: {
                 headers: {
@@ -1160,7 +1261,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1183,7 +1284,12 @@ export interface operations {
     tailor_cv_jobs_tailor_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1236,6 +1342,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description The body or the two texts together are too large */
             413: {
                 headers: {
@@ -1281,7 +1396,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1304,7 +1419,12 @@ export interface operations {
     draft_cover_letter_api_v1_jobs_cover_letter_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1341,6 +1461,15 @@ export interface operations {
             };
             /** @description No token, or one that is invalid, expired or revoked */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1393,7 +1522,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1416,7 +1545,12 @@ export interface operations {
     draft_cover_letter_jobs_cover_letter_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1453,6 +1587,15 @@ export interface operations {
             };
             /** @description No token, or one that is invalid, expired or revoked */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only on a server that charges: the plan does not cover this request */
+            402: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1505,7 +1648,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The daily budget is spent or a provider is unavailable */
+            /** @description The daily budget is spent, or a provider or the license check is unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1834,6 +1977,67 @@ export interface operations {
             };
             /** @description A provider timed out */
             504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_plan_api_v1_plan_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The key of a paid pass */
+                "X-License-Key"?: string;
+                /** @description A random UUID the client keeps, to count free analyses */
+                "X-Install-Id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanResponse"];
+                };
+            };
+            /** @description No token, or one that is invalid, expired or revoked */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The license key could not be checked */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

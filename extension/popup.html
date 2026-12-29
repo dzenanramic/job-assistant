@@ -5,966 +5,224 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="extName"></title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 20px;
-            background: #f8fafc;
-            color: #172033;
-            font-family: Arial, sans-serif;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .description {
-            margin: 8px 0 22px;
-            color: #667085;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .upload-area {
-            display: block;
-            padding: 24px 16px;
-            border: 1px dashed #cbd5e1;
-            border-radius: 8px;
-            background: #ffffff;
-            text-align: center;
-            cursor: pointer;
-        }
-
-        .upload-area:hover {
-            border-color: #2563eb;
-            background: #f8fbff;
-        }
-
-        .upload-icon {
-            display: block;
-            margin-bottom: 10px;
-            color: #2563eb;
-            font-size: 28px;
-        }
-
-        .upload-title {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .upload-hint {
-            display: block;
-            margin-top: 6px;
-            color: #667085;
-            font-size: 12px;
-        }
-
-        #cvInput {
-            display: none;
-        }
-
-        .formats {
-            margin: 10px 0 14px;
-            color: #667085;
-            font-size: 11px;
-            text-align: center;
-        }
-
-        #cvDetails {
-            margin: 0 0 14px;
-            padding: 12px 14px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #475569;
-            font-size: 12px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        #cvDetails p {
-            margin: 0 0 6px;
-        }
-
-        #cvPreview {
-            color: #667085;
-        }
-
-        #removeCv {
-            padding: 4px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            background: #ffffff;
-            color: #991b1b;
-            font-family: inherit;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .upload-hint {
-            overflow-wrap: anywhere;
-        }
-
-        .privacy-notice {
-            margin: 0 0 14px;
-            color: #475569;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .privacy-notice a {
-            color: #1d4ed8;
-        }
-
-        /* ---------- Server settings ---------- */
-
-        #serverSettings {
-            margin: 0 0 14px;
-            font-size: 12px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        #serverSettings summary {
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        #apiUrl {
-            width: 100%;
-            margin-top: 4px;
-            padding: 6px 8px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font: inherit;
-        }
-
-        .server-hint {
-            margin: 4px 0 8px;
-            color: #667085;
-        }
-
-        .server-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        #serverMessage {
-            margin: 8px 0 0;
-        }
-
-        #serverMessage.failed {
-            color: #991b1b;
-        }
-
-        /* ---------- Preferences ---------- */
-
-        #preferenceSettings {
-            margin: 0 0 14px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        #preferenceSettings summary {
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        #preferenceSettings fieldset {
-            margin: 0 0 8px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-        }
-
-        .preference-inputs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            margin-bottom: 6px;
-        }
-
-        .preference-inputs input[type="text"] {
-            width: 100%;
-        }
-
-        /* ---------- Analyze button ---------- */
-
-        #extract {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px 16px;
-            border: 0;
-            border-radius: 9px;
-            background: linear-gradient(180deg, #3b76f6 0%, #2563eb 100%);
-            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.35), 0 6px 16px -8px rgba(37, 99, 235, 0.7);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease;
-        }
-
-        #extract:hover:not(:disabled) {
-            filter: brightness(1.06);
-            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.4), 0 10px 22px -8px rgba(37, 99, 235, 0.75);
-            transform: translateY(-1px);
-        }
-
-        #extract:active:not(:disabled) {
-            transform: translateY(0);
-            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.35);
-        }
-
-        #extract:focus-visible {
-            outline: 2px solid #1d4ed8;
-            outline-offset: 2px;
-        }
-
-        /* Disabled = working (the handler only disables it while a request runs). */
-        #extract:disabled {
-            background: #93b4f7;
-            box-shadow: none;
-            cursor: progress;
-            transform: none;
-        }
-
-        /* Button spinner, shown only in the busy state. */
-        #extract .spinner {
-            display: none;
-            width: 14px;
-            height: 14px;
-            border-width: 2px;
-            border-color: rgba(255, 255, 255, 0.45);
-            border-top-color: #ffffff;
-        }
-
-        #extract:disabled .spinner {
-            display: block;
-        }
-
-        /* ---------- Status line ---------- */
-
-        #status {
-            min-height: 20px;
-            margin-top: 14px;
-            color: #667085;
-            font-size: 12px;
-            line-height: 1.4;
-            text-align: center;
-        }
-
-        #job {
-            margin-top: 12px;
-            padding: 10px 14px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: #ffffff;
-            overflow-wrap: anywhere;
-        }
-
-        #jobTitle {
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        #jobSite,
-        #resultJob {
-            color: #667085;
-            font-size: 12px;
-        }
-
-        #resultJob {
-            margin: 0;
-        }
-
-        #outdated {
-            margin: 8px 0 0;
-            padding: 8px 10px;
-            border-radius: 8px;
-            background: #fffbeb;
-            color: #92400e;
-        }
-
-        #resultJob+#outdated+h3,
-        #outdated+h3[hidden]+ul+h3 {
-            margin-top: 12px;
-        }
-
-        #warning {
-            margin-top: 18px;
-            padding: 12px 14px;
-            border: 1px solid #fde68a;
-            border-radius: 8px;
-            background: #fffbeb;
-            color: #92400e;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        #error {
-            margin-top: 18px;
-            padding: 12px 14px;
-            border: 1px solid #fecaca;
-            border-radius: 8px;
-            background: #fef2f2;
-            color: #991b1b;
-            font-size: 13px;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        /* ---------- Result card ---------- */
-
-        #result {
-            display: none;
-            margin-top: 18px;
-            padding: 16px;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            background: #ffffff;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18);
-            font-size: 13px;
-            line-height: 1.6;
-            word-break: break-word;
-        }
-
-        #result.show {
-            display: block;
-            animation: result-in 0.25s ease-out both;
-        }
-
-        #result.loading {
-            display: block;
-            border-color: #e2e8f0;
-        }
-
-        /* Loading skeleton (default state, swapped out once .show is set). */
-        .result-loading {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        #result.show .result-loading {
-            display: none;
-        }
-
-        .skeleton {
-            border-radius: 8px;
-            background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 37%, #eef2f7 63%);
-            background-size: 400% 100%;
-            animation: shimmer 1.4s ease-in-out infinite;
-        }
-
-        .skeleton-score {
-            width: 72px;
-            height: 30px;
-        }
-
-        .skeleton-line {
-            height: 32px;
-        }
-
-        .skeleton-line.short {
-            width: 70%;
-        }
-
-        #result.show .result-content {
-            display: block;
-        }
-
-        /* Result content is hidden until there is something to show. */
-        .result-content {
-            display: none;
-        }
-
-        #result h3 {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 0 10px;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        /* Small accent bar in front of each heading. */
-        #result h3::before {
-            content: "";
-            width: 3px;
-            height: 12px;
-            border-radius: 2px;
-            background: #2563eb;
-            flex-shrink: 0;
-        }
-
-        /* Separate stacked sections with a hairline rule. */
-        #result h3:not(:first-child) {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        #result ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        #result li {
-            position: relative;
-            margin-bottom: 8px;
-            padding: 9px 12px 9px 30px;
-            border-radius: 8px;
-            background: #f8fafc;
-            color: #1f2937;
-            text-wrap: pretty;
-        }
-
-        #result li:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Per-section accent dot on each list item. */
-        #result li::before {
-            content: "";
-            position: absolute;
-            top: 15px;
-            left: 12px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #94a3b8;
-        }
-
-        #result h3[hidden] {
-            display: none;
-        }
-
-        #requirements li.met::before {
-            background: #16a34a;
-        }
-
-        #requirements li.partial::before {
-            background: #d97706;
-        }
-
-        #requirements li.missing::before {
-            background: #dc2626;
-        }
-
-        .requirement-label,
-        .requirement-text,
-        .requirement-evidence {
-            display: block;
-        }
-
-        .requirement-label {
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .requirement-evidence {
-            color: #475569;
-            font-size: 12px;
-        }
-
-        #dealBreakers li {
-            background: #fef2f2;
-        }
-
-        #result li.conflict::before {
-            background: #dc2626;
-        }
-
-        #result li.unclear::before {
-            background: #d97706;
-        }
-
-        #result li.match::before {
-            background: #16a34a;
-        }
-
-        /* Empty state: hide a list that has no items. */
-        #result ul:empty {
-            display: none;
-        }
-
-        #score {
-            margin: 0;
-            font-size: 30px;
-            font-weight: 700;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            color: #1d4ed8;
-        }
-
-        /* Panel width is narrow: keep the column stack tidy. */
-        #result>*:last-child {
-            margin-bottom: 0;
-        }
-
-        .spinner {
-            width: 18px;
-            height: 18px;
-            border: 2px solid #cbd5e1;
-            border-top-color: #2563eb;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            flex-shrink: 0;
-        }
-
-        /* ---------- Saved jobs ---------- */
-
-        button.plain,
-        button.danger,
-        .tabs button {
-            padding: 6px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            background: #ffffff;
-            color: #172033;
-            font-family: inherit;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        button.danger {
-            color: #991b1b;
-        }
-
-        button:disabled.plain,
-        button:disabled.danger {
-            opacity: 0.5;
-            cursor: default;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .tabs button[aria-pressed="true"] {
-            border-color: #2563eb;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-weight: 600;
-        }
-
-        .save-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-            font-size: 12px;
-        }
-
-        #saveMessage {
-            margin: 8px 0 0;
-            color: #92400e;
-            font-size: 12px;
-        }
-
-        .job-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 14px;
-            font-size: 12px;
-        }
-
-        #jobCount {
-            color: #667085;
-            font-size: 12px;
-        }
-
-        .saved-job {
-            margin-bottom: 8px;
-            padding: 10px 12px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: #ffffff;
-            font-size: 12px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        .saved-job summary {
-            cursor: pointer;
-        }
-
-        .saved-title {
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .saved-meta {
-            display: block;
-            color: #667085;
-        }
-
-        .saved-body {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .saved-body label {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .saved-body input,
-        .saved-body select,
-        .saved-body textarea {
-            padding: 6px 8px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font: inherit;
-            resize: vertical;
-        }
-
-        .saved-body button {
-            align-self: flex-start;
-        }
-
-        .saved-description {
-            max-height: 240px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-        }
-
-        .saved-error,
-        #jobsError {
-            margin: 0;
-            color: #991b1b;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes shimmer {
-            to {
-                background-position: -200% 0;
-            }
-        }
-
-        @keyframes result-in {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            #result.show {
-                animation: none;
-            }
-
-            .skeleton {
-                animation: none;
-            }
-        }
-
-        /* ---------- CV edits and cover letter ---------- */
-
-        #tailor,
-        #letter {
-            margin-top: 18px;
-            font-size: 13px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        #tailorError,
-        #letterError {
-            color: #991b1b;
-        }
-
-        .tailor-edit {
-            margin-bottom: 10px;
-            padding: 10px 14px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: #ffffff;
-        }
-
-        .tailor-edit p {
-            margin: 0 0 6px;
-        }
-
-        .tailor-label {
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .tailor-text {
-            white-space: pre-wrap;
-        }
-
-        .tailor-reason {
-            color: #667085;
-            font-size: 12px;
-        }
-
-        .tailor-flag {
-            color: #92400e;
-        }
-
-        .tailor-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .letter-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px;
-            font-size: 12px;
-        }
-
-        #letterText {
-            width: 100%;
-            margin-bottom: 8px;
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font: inherit;
-            resize: vertical;
-        }
-
-        .language {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 0 0 10px;
-            font-size: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
 </head>
 
 <body>
-    <h1 data-i18n="extName"></h1>
+    <!-- Chrome shows the name above the panel. -->
+    <h1 class="sr-only" data-i18n="extName"></h1>
 
     <nav class="tabs">
         <button id="showCurrent" type="button" aria-pressed="true" data-i18n="tabCurrent"></button>
         <button id="showJobs" type="button" aria-pressed="false" data-i18n="tabJobs"></button>
+        <button id="showPlan" type="button" aria-pressed="false" hidden data-i18n="tabPlan"></button>
     </nav>
 
-    <main id="viewCurrent">
-    <div id="job" role="status" hidden>
-        <div id="jobTitle"></div>
-        <div id="jobSite"></div>
-    </div>
-
-    <div class="save-actions">
-        <button id="saveJob" class="plain" type="button" hidden data-i18n="saveJob"></button>
-        <span id="savedNote" role="status" hidden></span>
-        <button id="openSaved" class="plain" type="button" hidden data-i18n="openInJobs"></button>
-        <button id="updateSaved" class="plain" type="button" hidden data-i18n="updateSaved"></button>
-    </div>
-    <p id="saveMessage" role="alert" hidden></p>
-
-    <p class="description" data-i18n="intro"></p>
-
-    <label class="upload-area" for="cvInput">
-        <span class="upload-icon">↑</span>
-        <span class="upload-title" id="uploadTitle" data-i18n="chooseCv"></span>
-        <span class="upload-hint" id="uploadHint" data-i18n="chooseCvHint"></span>
-
-        <input id="cvInput" type="file" accept=".pdf" />
-    </label>
-
-    <p class="formats" data-i18n="supportedFormat"></p>
-
-    <div id="cvDetails" hidden>
-        <p id="cvCount"></p>
-        <p id="cvPreview"></p>
-        <button id="removeCv" type="button" data-i18n="removeCv"></button>
-    </div>
-
-    <p class="privacy-notice">
-        <span data-i18n="privacyBefore"></span>
-        <span id="serverName" data-i18n="serverUnknown"></span><span data-i18n="privacyAfter"></span>
-        <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
-    </p>
-
-    <details id="serverSettings">
-        <summary data-i18n="serverSettings"></summary>
-        <label for="apiUrl" data-i18n="serverAddress"></label>
-        <input id="apiUrl" type="text" inputmode="url" spellcheck="false" autocomplete="off" />
-        <p class="server-hint" data-i18n="serverHint"></p>
-        <div class="server-actions">
-            <button id="saveUrl" class="plain" type="button" data-i18n="save"></button>
-            <button id="testUrl" class="plain" type="button" data-i18n="testConnection"></button>
-            <button id="resetUrl" class="plain" type="button" data-i18n="resetDefault"></button>
-        </div>
-        <p id="serverMessage" role="status"></p>
-    </details>
-
-    <details id="preferenceSettings">
-        <summary data-i18n="headingPreferences"></summary>
-        <p class="server-hint" data-i18n="prefHint"></p>
-        <form id="preferenceForm"></form>
-        <button id="clearPreferences" class="plain" type="button" data-i18n="prefClear"></button>
-        <p id="preferenceMessage" class="saved-error" role="alert"></p>
-    </details>
-
-    <label class="language">
-        <span data-i18n="resultLanguage"></span>
-        <!-- Each language is named in itself. -->
-        <select id="language">
-            <option value="en" lang="en">English</option>
-            <option value="bs" lang="bs">Bosanski</option>
-            <option value="hr" lang="hr">Hrvatski</option>
-            <option value="sr" lang="sr-Latn">Srpski</option>
-        </select>
-    </label>
-
-    <button id="extract" type="button">
-        <span class="spinner" aria-hidden="true"></span>
-        <span id="extractLabel" data-i18n="analyze"></span>
-    </button>
-
-    <div id="status" role="status" aria-live="polite"></div>
-
-    <div id="warning" role="status" hidden></div>
-
-    <div id="error" role="alert" hidden></div>
-
-    <div id="result">
-        <!-- Shown while the analysis request is in flight (popup.js swaps classNames). -->
-        <div class="result-loading">
-            <div class="skeleton skeleton-score"></div>
-            <div class="skeleton skeleton-line"></div>
-            <div class="skeleton skeleton-line short"></div>
-            <div class="skeleton skeleton-line"></div>
-        </div>
-
-        <div class="result-content">
-            <p id="resultJob"></p>
-            <p id="outdated" hidden></p>
-            <h3 id="dealBreakersTitle" hidden data-i18n="headingDealBreakers"></h3>
-            <ul id="dealBreakers"></ul>
-            <h3 data-i18n="headingScore"></h3>
-            <p id="score"></p>
-            <h3 id="preferencesTitle" hidden data-i18n="headingPreferences"></h3>
-            <p id="preferencesNote" hidden></p>
-            <ul id="preferences"></ul>
-            <h3 id="requirementsTitle" hidden data-i18n="headingRequirements"></h3>
-            <p id="requirementsNote" hidden></p>
-            <ul id="requirements"></ul>
-            <h3 data-i18n="headingStrengths"></h3>
-            <ul id="strengths"></ul>
-            <h3 data-i18n="headingGaps"></h3>
-            <ul id="gaps"></ul>
-            <h3 data-i18n="headingSuggestions"></h3>
-            <ul id="suggestions"></ul>
-            <h3 data-i18n="headingFlags"></h3>
-            <ul id="flags"></ul>
-        </div>
-    </div>
-
-    <section id="tailor" hidden>
-        <button id="tailorButton" class="plain" type="button" data-i18n="tailorButton"></button>
-        <p class="tailor-reason" data-i18n="tailorHint"></p>
-        <p id="tailorStatus" role="status"></p>
-        <p id="tailorError" role="alert" hidden></p>
-        <div id="tailorResults"></div>
-    </section>
-
-    <section id="letter" hidden>
-        <div class="letter-options">
-            <label><span data-i18n="letterTone"></span>
-                <select id="letterTone">
-                    <option value="formal" data-i18n="letterFormal"></option>
-                    <option value="friendly" data-i18n="letterFriendly"></option>
-                </select>
-            </label>
-            <label><span data-i18n="letterLength"></span>
-                <select id="letterLength">
-                    <option value="full" data-i18n="letterFull"></option>
-                    <option value="short" data-i18n="letterShort"></option>
-                </select>
-            </label>
-        </div>
-        <button id="letterButton" class="plain" type="button" data-i18n="letterButton"></button>
-        <p class="tailor-reason" data-i18n="letterHint"></p>
-        <p id="letterStatus" role="status"></p>
-        <p id="letterError" role="alert" hidden></p>
-        <div id="letterDraft" hidden>
-            <p id="letterFlaggedNote" class="tailor-flag" hidden></p>
-            <div id="letterRemoved" class="tailor-flag" hidden>
-                <p data-i18n="letterRemoved"></p>
-                <ul id="letterRemovedList"></ul>
+    <main id="viewCurrent" class="view">
+        <div class="title-row">
+            <div id="job" role="status" hidden>
+                <div id="jobTitle"></div>
             </div>
-            <textarea id="letterText" rows="16" data-i18n-label="letterTitle"></textarea>
-            <button id="letterCopy" class="plain" type="button" data-i18n="letterCopy"></button>
-            <p id="letterWarning" class="tailor-flag" role="alert"></p>
+            <button id="saveJob" type="button" hidden data-i18n-label="saveJob">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+                </svg>
+            </button>
         </div>
-    </section>
+        <div class="job-line">
+            <span id="jobSite" class="small"></span>
+            <span id="savedNote" class="small" role="status" hidden></span>
+            <span class="actions">
+                <button id="updateSaved" class="text" type="button" hidden data-i18n="updateSaved"></button>
+                <button id="openSaved" class="text" type="button" hidden data-i18n="openInJobs"></button>
+            </span>
+        </div>
+        <p id="saveHint" class="meta" hidden data-i18n="saveHint"></p>
+        <p id="saveMessage" class="notice" role="alert" hidden></p>
+        <p id="outdated" class="notice" hidden></p>
+        <p id="warning" class="notice" role="status" hidden></p>
 
+        <!-- Until there is a CV. -->
+        <section id="example" hidden>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3-3 3 3" />
+            </svg>
+            <h3 data-i18n="intro"></h3>
+            <button id="chooseCv" class="primary" type="button" data-i18n="chooseCv"></button>
+        </section>
+
+        <section id="setup" hidden>
+            <div class="cv-box">
+                <div class="cv-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8" />
+                    </svg>
+                    <span id="cvName"></span>
+                    <span class="cv-actions">
+                        <button id="replaceCv" class="text" type="button" data-i18n="replaceCv"></button>
+                        <button id="removeCv" class="text" type="button" data-i18n="removeCv"></button>
+                    </span>
+                </div>
+                <details class="fold">
+                    <summary data-i18n="checkCv"></summary>
+                    <p id="cvCount" class="meta"></p>
+                    <p id="cvPreview" class="small"></p>
+                </details>
+            </div>
+
+            <label class="language">
+                <span data-i18n="resultLanguage"></span>
+                <!-- Each language is named in itself. -->
+                <span class="select"><select id="language">
+                    <option value="en" lang="en">English</option>
+                    <option value="bs" lang="bs">Bosanski</option>
+                    <option value="hr" lang="hr">Hrvatski</option>
+                    <option value="sr" lang="sr-Latn">Srpski</option>
+                </select></span>
+            </label>
+        </section>
+
+        <div id="result" class="analysis" hidden></div>
+
+        <section id="tailor" class="tool" hidden>
+            <h3 data-i18n="tailorTitle"></h3>
+            <p class="small">
+                <span data-i18n="privacyNotice"></span>
+                <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
+            </p>
+            <button id="tailorButton" type="button" data-i18n="tailorButton"></button>
+            <p id="tailorStatus" class="small" role="status"></p>
+            <p id="tailorError" class="notice error" role="alert" hidden></p>
+            <div id="tailorResults"></div>
+        </section>
+
+        <!-- The suggestions, under CV edits. -->
+        <div id="tips" class="analysis" hidden></div>
+
+        <!-- In place of CV edits and the cover letter, on the free plan. -->
+        <section id="passOffer" class="tool" hidden>
+            <h3 data-i18n="passOfferTitle"></h3>
+            <p class="small" data-i18n="passOfferText"></p>
+            <button id="passOfferButton" type="button" data-i18n="planSee"></button>
+        </section>
+
+        <section id="letter" class="tool" hidden>
+            <h3 data-i18n="letterTitle"></h3>
+            <p class="small">
+                <span data-i18n="privacyNotice"></span>
+                <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
+            </p>
+            <div class="letter-options">
+                <label><span data-i18n="letterTone"></span>
+                    <span class="select"><select id="letterTone">
+                        <option value="formal" data-i18n="letterFormal"></option>
+                        <option value="friendly" data-i18n="letterFriendly"></option>
+                    </select></span>
+                </label>
+                <label><span data-i18n="letterLength"></span>
+                    <span class="select"><select id="letterLength">
+                        <option value="full" data-i18n="letterFull"></option>
+                        <option value="short" data-i18n="letterShort"></option>
+                    </select></span>
+                </label>
+            </div>
+            <button id="letterButton" type="button" data-i18n="letterButton"></button>
+            <p id="letterStatus" class="small" role="status"></p>
+            <p id="letterError" class="notice error" role="alert" hidden></p>
+            <div id="letterDraft" hidden>
+                <p id="letterFlaggedNote" class="notice" hidden></p>
+                <div id="letterRemoved" class="notice" hidden>
+                    <p data-i18n="letterRemoved"></p>
+                    <ul id="letterRemovedList"></ul>
+                </div>
+                <textarea id="letterText" rows="16" data-i18n-label="letterTitle"></textarea>
+                <button id="letterCopy" type="button" data-i18n="letterCopy"></button>
+                <p id="letterWarning" class="small" role="alert"></p>
+            </div>
+        </section>
     </main>
 
-    <section id="viewJobs" data-i18n-label="myJobs" hidden>
-        <div class="job-controls">
-            <label><span data-i18n="fieldStatus"></span>
-                <select id="filterStatus">
+    <footer id="action" class="action">
+        <p id="error" class="notice error" role="alert" hidden></p>
+        <p id="status" class="small" role="status" aria-live="polite"></p>
+        <div id="planLine" class="small" hidden>
+            <div class="plan-row">
+                <span id="planLineText"></span>
+                <button id="planLineButton" class="text" type="button" data-i18n="planSee"></button>
+            </div>
+            <div id="planLineMeter"></div>
+        </div>
+        <p id="privacyNotice" class="small">
+            <span data-i18n="privacyNotice"></span>
+            <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
+        </p>
+        <div class="action-row">
+            <button id="setupToggle" class="text" type="button" aria-controls="setup" aria-expanded="false"
+                hidden><span id="setupSummary"></span></button>
+            <button id="extract" type="button" hidden>
+                <span id="extractSpinner" class="spinner" aria-hidden="true" hidden></span>
+                <span id="extractLabel"></span>
+            </button>
+        </div>
+        <input id="cvInput" type="file" accept=".pdf" hidden />
+    </footer>
+
+    <section id="viewJobs" class="view" data-i18n-label="myJobs" hidden>
+        <div id="jobControls" class="job-controls">
+            <label><span class="sr-only" data-i18n="fieldStatus"></span>
+                <span class="select"><select id="filterStatus">
                     <option value="" data-i18n="filterAll"></option>
-                </select>
+                </select></span>
             </label>
-            <label><span data-i18n="sortBy"></span>
-                <select id="sortJobs">
+            <label><span class="sr-only" data-i18n="sortBy"></span>
+                <span class="select"><select id="sortJobs">
                     <option value="date" data-i18n="sortDate"></option>
                     <option value="score" data-i18n="sortScore"></option>
-                </select>
+                </select></span>
             </label>
         </div>
-        <p id="jobCount" role="status"></p>
-        <p id="jobsError" role="alert" hidden></p>
+        <p id="jobCount" class="meta" role="status"></p>
+        <p id="jobsError" class="notice error" role="alert" hidden></p>
         <div id="jobList"></div>
-        <div class="job-controls">
-            <button id="exportCsv" class="plain" type="button" data-i18n="exportCsv"></button>
-            <button id="deleteAll" class="danger" type="button" data-i18n="deleteAll"></button>
+        <div id="listActions" class="list-actions">
+            <button id="exportCsv" type="button" data-i18n="exportCsv"></button>
+            <button id="deleteAll" class="text bad" type="button" data-i18n="deleteAll"></button>
         </div>
+    </section>
+
+    <section id="viewPlan" class="view" data-i18n-label="tabPlan" hidden>
+        <h3 id="planTitle"></h3>
+        <p id="planStatus" role="status" hidden></p>
+        <ul id="planUsage" class="points"></ul>
+
+        <div id="planOffer" class="tool">
+            <h3 id="planOfferTitle"></h3>
+            <ul class="points">
+                <li id="planOfferAnalyses"></li>
+                <li data-i18n="planOfferEdits"></li>
+                <li data-i18n="planOfferLetters"></li>
+            </ul>
+            <p class="small" data-i18n="planOfferTerms"></p>
+            <button id="planBuy" class="primary" type="button" data-i18n="planBuy"></button>
+        </div>
+
+        <form id="planForm" class="tool">
+            <label><span data-i18n="planKey"></span>
+                <input id="planKey" type="text" autocomplete="off" spellcheck="false" maxlength="128" />
+            </label>
+            <button id="planUse" type="submit" data-i18n="planUse"></button>
+        </form>
+        <p id="planError" class="notice error" role="alert" hidden></p>
+        <button id="planRemove" class="text bad" type="button" hidden data-i18n="planRemove"></button>
     </section>
 
     <script type="module" src="popup.js"></script>
-    <script type="module" src="server-settings.js"></script>
-    <script type="module" src="preferences-view.js"></script>
 </body>
 
 </html>

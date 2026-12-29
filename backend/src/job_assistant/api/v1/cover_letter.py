@@ -7,8 +7,10 @@ from ...clients.jev_client import looks_like_injection
 from ...config import get_limit_settings
 from ...schemas.schemas import CoverLetterRequest, CoverLetterResponse
 from ...services.cover_letter import CoverLetterService
+from ...services.plans import Access, use
 from ..auth import require_caller
 from ..openapi import COVER_LETTER_RESPONSES
+from .plan import get_access
 
 router = APIRouter()
 
@@ -40,12 +42,14 @@ def get_cover_letter_service() -> CoverLetterService:
 def draft_cover_letter(
     payload: CoverLetterRequest,
     service: CoverLetterService = Depends(get_cover_letter_service),
+    access: Access = Depends(get_access),
 ):
-    return service.draft(
-        job_desc=payload.text,
-        cv=payload.cv_text,
-        requirements=payload.requirements,
-        language=payload.language,
-        tone=payload.tone,
-        length=payload.length,
-    )
+    with use(access, "cover_letter"):
+        return service.draft(
+            job_desc=payload.text,
+            cv=payload.cv_text,
+            requirements=payload.requirements,
+            language=payload.language,
+            tone=payload.tone,
+            length=payload.length,
+        )

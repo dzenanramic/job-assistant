@@ -69,6 +69,15 @@ All settings come from environment variables, loaded from `backend/.env` by
 | `MAX_BODY_BYTES` | no | `1048576` | Largest request body; raise it along with `MAX_FIELD_CHARS` |
 | `MAX_FIELD_CHARS` | no | `60000` | Longest `text` or `cv_text`; the extension also trims to 60,000 |
 | `MAX_INPUT_TOKENS` | no | `60000` | Estimated tokens (0.6 per character) for both texts together |
+| `BILLING_ENABLED` | no | `false` | Turns on [plans and payment](#plans-and-payment) |
+| `USAGE_DB_FILE` | with billing | empty | SQLite file with the counts; must be writable and outlive restarts |
+| `POLAR_ORGANIZATION_ID` / `POLAR_BENEFIT_ID` | with billing | empty | Public ids of the Polar organization and of the pass's license key benefit |
+| `CHECKOUT_URL` | with billing | empty | The https checkout link that clients open |
+| `POLAR_API_URL` | no | `https://api.polar.sh` | Or `https://sandbox-api.polar.sh` for test payments |
+| `PRO_PRICE` | no | empty | Price shown before the checkout, for example `€7`; Polar charges what is set there |
+| `FREE_ANALYSES_PER_WEEK` | no | `5` | Per installation, per week from Monday (UTC) |
+| `FREE_ANALYSES_PER_NETWORK_PER_WEEK` | no | `20` | For all free users of one IP address (IPv6: /64) together |
+| `PRO_USES_PER_MONTH` | no | `100` | Per pass key and calendar month, for analyses, CV edits and cover letters each |
 | `LOG_LEVEL` | no | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, for the application's own logs |
 
 Copy [`.env.example`](.env.example) to `.env` and fill in both keys. `.env` is gitignored — never
@@ -195,6 +204,59 @@ otherwise bring revoked sessions back. Changing the key ends every session. In D
 be on a volume writable by user 10001. The file gains one line per revocation and is not trimmed.
 Revocations are read at start, so more than one process would not see each other's.
 
+### Plans and payment
+
+Off by default: on your own server you already pay the providers, so everything is unlimited and
+nothing below applies. With `BILLING_ENABLED=true`:
+
+| | Free | 30-day pass |
+|---|---|---|
+| Analyses | 5 a week | 100 a month |
+| CV edits, cover letters | no | 100 a month each |
+| Payment | | once, no renewal |
+
+Reading an ad from an address and uploading a CV stay free; they are rate limited as before.
+
+**How it works.** There are no accounts. [Polar](https://polar.sh) is the merchant of record: it
+takes the payment, handles sales tax and gives the buyer a license key. The client sends the key as
+`X-License-Key`, and the server asks Polar whether it is valid
+([`clients/polar_client.py`](src/job_assistant/clients/polar_client.py)). That needs no payment
+secret and no webhook. The answer is reused for an hour, so a refund takes effect within one. If
+Polar is down, a key that was valid goes on working for 24 hours, unless the server restarts. A key
+that is refused or has expired falls back to the free plan.
+
+**Counting** ([`services/plans.py`](src/job_assistant/services/plans.py)). A free analysis counts
+for the random UUID in `X-Install-Id` (or the session without one) *and* for the network. The first
+can be reset by reinstalling, or by reloading the web page, which keeps none; the second bounds that.
+People behind one address share the 20. A use is counted before the work starts, so parallel requests
+cannot exceed the limit, and given back if the work fails. The file holds HMACs made with
+`TOKEN_SIGNING_KEY`, never the key, UUID or address. Changing `TOKEN_SIGNING_KEY` resets the counts.
+
+`GET /api/v1/plan`, with the same headers, returns the plan, what is left and the checkout link.
+Refusals:
+
+| `code` | Status | When |
+|--------|--------|------|
+| `FREE_LIMIT_REACHED` / `FREE_NETWORK_LIMIT_REACHED` | `402` | The free analyses of this installation or network are used |
+| `PRO_REQUIRED` | `402` | CV edits or a cover letter without a pass |
+| `PRO_LIMIT_REACHED` | `402` | The pass's monthly limit is reached |
+| `LICENSE_CHECK_UNAVAILABLE` | `503` | Polar gave no usable answer |
+
+**Setting it up**
+
+1. In Polar (try its sandbox first), create a one-time product with a **License Keys** benefit that
+   expires after **30 days** (the clients say "30-day pass"). Do not limit activations: this server
+   does not activate keys. Polar reviews "resume tools" and AI content tools more closely before it
+   accepts them.
+2. Set the variables above, plus `TOKEN_SIGNING_KEY` and `REVOKED_TOKENS_FILE`. A missing one stops
+   the server at startup.
+3. In Docker, put `USAGE_DB_FILE` on a volume writable by user 10001.
+4. Behind a reverse proxy, run uvicorn with `--proxy-headers` and `--forwarded-allow-ips` set to the
+   proxy. Otherwise all users look like one network and share 20 free analyses a week.
+5. Raise `DAILY_TOKEN_BUDGET` with sales: it is one budget for everybody, so free users can use up
+   what paying users need. `CALLER_DAILY_TOKEN_BUDGET` also applies to paying users, and allows
+   roughly 20 analyses a day.
+
 ### `POST /jobs/`
 
 The current path is `POST /api/v1/jobs/`. `/jobs/`, which the extension uses, is a deprecated alias
@@ -292,7 +354,7 @@ salary, seniority, contract type and required languages. They are returned in `f
 quote from the ad; `null` or an empty list means "not stated". The code drops a fact whose quote is
 not in the ad, and a salary's currency, period or gross/net basis that its quote does not name
 ([`services/job_facts.py`](src/job_assistant/services/job_facts.py)). The server compares nothing
-and receives no preferences: the extension does both. `facts` is `null` when not asked for or when
+and receives no preferences. The extension does not currently ask for facts. `facts` is `null` when not asked for or when
 it could not be read; the analysis is returned either way. The score does not depend on it.
 
 ### `POST /jobs/tailor`
@@ -614,7 +676,7 @@ untrusted input. What is done about it:
 
 It answers `200` while the server runs. `status` is `degraded` when a provider key is missing.
 `configured` says only that a key is set, not that it works: no provider is called, so the check
-costs nothing. The extension's **Test connection** button and the Docker healthcheck use it.
+costs nothing. The Docker healthcheck uses it.
 
 ### `GET /stats`
 

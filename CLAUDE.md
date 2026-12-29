@@ -41,7 +41,7 @@ The extension has no bundler; load `extension/` through `chrome://extensions` â†
 
 1. `popup.js` parses the CV PDF in the browser (`cv.js`, `file-utils.js`, vendored pdf.js) and keeps the text in `chrome.storage.session`.
 2. On Analyze, `chrome-utils.js` reads the active tab and `text-utils.js` extracts the ad using the site's entry in `adapters.js`.
-3. `api.js` gets a session token from `POST /api/v1/session`, then POSTs `{ text, cvText }` to `/jobs/` on the configured server (default `http://127.0.0.1:8000`).
+3. `api.js` gets a session token from `POST /api/v1/session`, then POSTs `{ text, cvText }` to `/jobs/` on `http://127.0.0.1:8000` (`config.js`).
 4. `api/v1/analyze.py` checks the token and builds `AnalysisService` (`services/analyzer.py`) through the `get_analysis_service` dependency.
 5. The service checks input size and the token budget, then runs the TypeSafe injection guard (`clients/jev_client.py`) on the CV and the job ad. DeepSeek is not called unless both pass.
 6. `ai_response` (`clients/deepseek_client.py`) extracts CV skills and job requirements, compares them, and rewrites the suggestions if TypeSafe judges them too vague.
@@ -54,7 +54,8 @@ Tailoring, cover letters, CV upload (`/api/v1/cv`) and fetching an ad by URL (`/
 - **The guard fails closed:** `looks_like_injection` returns `True` for text to **reject** (probability above `INJECTION_THRESHOLD`). If TypeSafe gives no usable verdict, the request fails.
 - **The extension refuses redirects**, so client paths must match the routes exactly, including the trailing slash in `/jobs/`. Tests on each side stub the other and won't catch a mismatch.
 - **New endpoints that cost money** need the session token, rate limit, token budget, size limits and guard. Errors use `{"error": {"code", "message", "requestId"}}` (`errors.py`, `api/errors.py`).
-- **Never log CV text, job text, model output, URLs of fetched ads or tokens.** The privacy page promises this.
+- **Plans** (`services/plans.py`) are off unless `BILLING_ENABLED`. A new endpoint that costs model calls also needs `Depends(get_access)` and `with use(access, ...)`.
+- **Never log CV text, job text, model output, URLs of fetched ads, tokens, license keys or install ids.** The privacy page promises this.
 - **Changing what is sent or stored** means updating `extension/privacy.html` and the strings in `_locales/{en,hr,sr}`.
 - **Layering:** `clients/` talks to external providers, `services/` orchestrates, `api/` handles HTTP, and `config.py` is the only place that reads the environment.
 - **Settings and provider clients are built lazily**, so importing any module must work without API keys. Don't move them to module level.

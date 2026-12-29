@@ -1,107 +1,170 @@
 import { t } from "./i18n.js";
 import {
-  checkLabel,
-  checkPreferences,
-  checkQuotes,
-  checkText,
-  hasPreferences,
-  isDealBreakerConflict,
-} from "./preferences.js";
-import {
   NO_REQUIREMENTS,
-  evidenceLine,
   flagLabel,
-  orderRequirements,
-  requirementLabel,
+  cardStatusOf,
   scoreOf,
+  splitRequirements,
 } from "./requirements.js";
 
 // Model output is untrusted (its input includes the scraped job page), so it is
 // only ever written as text, never parsed as HTML.
-const renderList = (list, items) => {
-  list.replaceChildren(
-    ...items.map((item) => {
-      const li = list.ownerDocument.createElement("li");
-      li.textContent = item;
-      return li;
-    }),
-  );
+export const node = (doc, tag, className = "", text = "") => {
+  const element = doc.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
 };
 
-const renderRequirements = (list, items) => {
-  const line = (tag, className, text) => {
-    const node = list.ownerDocument.createElement(tag);
-    node.className = className;
-    node.textContent = text;
-    return node;
-  };
-  list.replaceChildren(
-    ...orderRequirements(items).map((item) => {
-      const li = line("li", item.status, "");
-      li.replaceChildren(
-        line("span", "requirement-label", requirementLabel(item)),
-        line("span", "requirement-text", item.text),
-        ...(item.evidence
-          ? [line("span", "requirement-evidence", evidenceLine(item))]
-          : []),
+const parent = (doc, tag, className, ...children) => {
+  const element = node(doc, tag, className);
+  element.append(...children);
+  return element;
+};
+
+// Only text the server has found in the CV is marked as yours.
+const evidenceNode = (doc, { status, evidence }) =>
+  evidence
+    ? parent(
+        doc,
+        "p",
+        "requirement-evidence",
+        node(doc, "mark", "", evidence),
+      )
+    : node(
+        doc,
+        "p",
+        "requirement-evidence",
+        t(status === "missing" ? "missingInCv" : "noQuote"),
       );
-      return li;
-    }),
+
+// One requirement: what the ad asks, and what the CV has, tinted by the status.
+const requirementCard = (doc, item) =>
+  parent(
+    doc,
+    "li",
+    `card requirement ${item.status}`,
+    parent(
+      doc,
+      "p",
+      "card-head",
+      node(doc, "span", "", t("theyAsk")),
+      node(doc, "span", "requirement-status", cardStatusOf(item)),
+    ),
+    node(doc, "p", "requirement-text", item.text),
+    node(doc, "p", "have-head", t("youHave")),
+    evidenceNode(doc, item),
   );
+
+const section = (doc, title, ...children) =>
+  parent(doc, "section", "", node(doc, "h3", "", title), ...children);
+
+const cards = (doc, items) =>
+  parent(doc, "ul", "cards", ...items.map((item) => requirementCard(doc, item)));
+
+// Every must-have as a card. Nice-to-haves are closed behind one row, unless the ad
+// states nothing else.
+const requirementNodes = (doc, requirements) => {
+  const { must, nice } = splitRequirements(requirements);
+  if (!must.length) return [section(doc, t("reqNice"), cards(doc, nice))];
+  return [
+    section(doc, t("mustHaves"), cards(doc, must)),
+    ...(nice.length
+      ? [
+          parent(
+            doc,
+            "details",
+            "fold nice",
+            node(doc, "summary", "", t("niceCount", nice.length)),
+            cards(doc, nice),
+          ),
+        ]
+      : []),
+  ];
 };
 
-export const renderResult = (elements, result) => {
-  const { requirements } = result;
-  elements.score.innerText = scoreOf(result) ?? t("noScore");
-  // Results from before requirements existed have no such section.
-  elements.requirementsTitle.hidden = !requirements;
-  elements.requirementsNote.hidden = requirements?.length !== 0;
-  elements.requirementsNote.textContent =
-    requirements?.length === 0 ? NO_REQUIREMENTS : "";
-  renderRequirements(elements.requirements, requirements ?? []);
-  renderList(elements.strengths, result.strengths);
-  renderList(elements.gaps, result.gaps);
-  renderList(elements.suggestions, result.suggestions);
-  renderList(elements.flags, (result.flags ?? []).map(flagLabel));
+const paragraphs = (doc, items) => items.map((item) => node(doc, "p", "", item));
+
+// The suggestions, closed behind one row. Empty when there are none.
+export const tipsNodes = (doc, suggestions) => {
+  if (!suggestions?.length) return [];
+  const count = suggestions.length;
+  return [
+    parent(
+      doc,
+      "details",
+      "fold tips",
+      node(
+        doc,
+        "summary",
+        "",
+        count === 1 ? t("tipsOne") : t("tipsMany", count),
+      ),
+      ...paragraphs(doc, suggestions),
+    ),
+  ];
 };
 
-// Quotes come from the job page, so they too are only written as text.
-const renderChecks = (list, checks) => {
-  const line = (className, text) => {
-    const node = list.ownerDocument.createElement("span");
-    node.className = className;
-    node.textContent = text;
-    return node;
-  };
-  list.replaceChildren(
-    ...checks.map((check) => {
-      const li = list.ownerDocument.createElement("li");
-      li.className = check.status;
-      li.replaceChildren(
-        line("requirement-label", checkLabel(check)),
-        line("requirement-text", checkText(check)),
-        ...checkQuotes(check).map((quote) =>
-          line("requirement-evidence", quote),
-        ),
-      );
-      return li;
-    }),
-  );
+const text = (doc, title, items) =>
+  items?.length ? [section(doc, title, ...paragraphs(doc, items))] : [];
+
+const scoreNodes = (doc, score, requirements) => {
+  const bar = parent(doc, "div", "bar", node(doc, "span"));
+  bar.firstChild.style.width = `${Math.min(Math.max(Number(score) || 0, 0), 100)}%`;
+  // the number above says the same
+  bar.setAttribute("aria-hidden", "true");
+
+  const must = requirements.filter((item) => item.importance === "must_have");
+  const counted = must.length ? must : requirements;
+  const met = counted.filter(({ status }) => status === "met").length;
+  return [
+    parent(
+      doc,
+      "p",
+      "score",
+      node(doc, "span", "sr-only", `${t("headingScore")} `),
+      node(doc, "strong", "", String(score)),
+      node(doc, "span", "sr-only", ` ${t("scoreScale")}`),
+    ),
+    bar,
+    ...(counted.length
+      ? [
+          node(
+            doc,
+            "p",
+            "counts",
+            t(must.length ? "countMust" : "countNice", met, counted.length),
+          ),
+        ]
+      : []),
+  ];
 };
 
-// Conflicting deal-breakers go above the score, the other preferences below it.
-export const renderPreferences = (elements, preferences, { facts }) => {
-  const wanted = hasPreferences(preferences);
-  const checks = wanted && facts ? checkPreferences(preferences, facts) : [];
-  const breakers = checks.filter(isDealBreakerConflict);
-  const others = checks.filter((check) => !isDealBreakerConflict(check));
-
-  elements.dealBreakersTitle.hidden = !breakers.length;
-  renderChecks(elements.dealBreakers, breakers);
-  // Without facts nothing is known, which is not the same as "not stated".
-  const unread = wanted && !facts;
-  elements.preferencesTitle.hidden = !unread && !others.length;
-  elements.preferencesNote.hidden = !unread;
-  elements.preferencesNote.textContent = unread ? t("prefUnread") : "";
-  renderChecks(elements.preferences, others);
+// Everything shown about one analysis, in the panel and in a saved job. Results from
+// before requirements existed have no `requirements`; an empty list means the ad
+// stated none. The panel places the tips itself, under CV edits.
+export const analysisNodes = (doc, result, { tips = true } = {}) => {
+  const requirements = result.requirements ?? [];
+  const score = scoreOf(result) ?? null;
+  return [
+    // First, as it is about how far to trust the rest.
+    ...(result.flags ?? []).map((flag) =>
+      node(doc, "p", "notice", flagLabel(flag)),
+    ),
+    ...(score === null
+      ? [node(doc, "h3", "", t("noScore"))]
+      : scoreNodes(doc, score, requirements)),
+    ...(result.requirements?.length === 0
+      ? [node(doc, "p", "small", NO_REQUIREMENTS)]
+      : []),
+    ...(requirements.length ? requirementNodes(doc, requirements) : []),
+    // With requirements these only repeat them. Without, there is nothing else.
+    ...(requirements.length
+      ? []
+      : [
+          ...text(doc, t("headingStrengths"), result.strengths),
+          ...text(doc, t("headingGaps"), result.gaps),
+        ]),
+    ...(tips ? tipsNodes(doc, result.suggestions) : []),
+  ];
 };

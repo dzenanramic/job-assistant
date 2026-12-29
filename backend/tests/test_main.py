@@ -86,6 +86,7 @@ def test_schema_has_metadata_descriptions_and_examples(schema):
         "Job analysis",
         "CV upload",
         "Session",
+        "Plan",
         "Service",
     ]
 

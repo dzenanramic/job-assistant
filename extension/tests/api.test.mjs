@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { ApiError, sendTextToApi } from "../api.js";
-import { signedIn } from "./signed-in.mjs";
+import { emptyLocal, signedIn } from "./signed-in.mjs";
 
 globalThis.chrome = {
-  storage: { session: signedIn, sync: { get: async () => ({}) } },
+  storage: { local: emptyLocal, session: signedIn, sync: { get: async () => ({}) } },
   permissions: { contains: async () => true },
 };
 

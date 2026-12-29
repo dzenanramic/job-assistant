@@ -1,13 +1,28 @@
 // The "Tailor my CV" section. Suggestions hold lines of the CV, so they are kept
 // in the panel's memory only and are gone when it closes.
 import { t } from "./i18n.js";
+import { node } from "./render.js";
 
-// Model output is untrusted, so it is only ever written as text.
-const node = (doc, tag, className, text = "") => {
-  const element = doc.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
+// The suggested text, with the words the CV does not contain underlined.
+const suggestion = (doc, { suggested, flagged }) => {
+  const words = flagged
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((word) => word.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&"));
+  const parts = words.length
+    ? suggested.split(
+        new RegExp(`(?<![\\p{L}\\p{N}])(${words.join("|")})(?![\\p{L}\\p{N}])`, "u"),
+      )
+    : [suggested];
+  if (parts.length === 1) return node(doc, "p", "tailor-text", suggested);
+  const text = node(doc, "p", "tailor-text");
+  // split() puts what the group matched at the odd positions
+  text.append(
+    ...parts.map((part, index) =>
+      node(doc, "span", index % 2 ? "unproven" : "", part),
+    ),
+  );
+  return text;
 };
 
 export const createTailor = ({
@@ -27,7 +42,7 @@ export const createTailor = ({
 
   const editCard = (result, edit) => {
     const card = node(doc, "div", "tailor-edit");
-    const copyButton = node(doc, "button", "plain", t("tailorCopy"));
+    const copyButton = node(doc, "button", "", t("tailorCopy"));
     copyButton.type = "button";
     copyButton.addEventListener("click", async () => {
       try {
@@ -38,7 +53,7 @@ export const createTailor = ({
         copyButton.textContent = t("tailorCopyFailed");
       }
     });
-    const dismiss = node(doc, "button", "plain", t("tailorDismiss"));
+    const dismiss = node(doc, "button", "text", t("tailorDismiss"));
     dismiss.type = "button";
     dismiss.addEventListener("click", () => {
       result.edits = result.edits.filter((other) => other !== edit);
@@ -47,20 +62,22 @@ export const createTailor = ({
     });
     const actions = node(doc, "div", "tailor-actions");
     actions.append(copyButton, dismiss);
+    const original = node(doc, "p", "tailor-text");
+    original.append(node(doc, "mark", "", edit.original));
 
     card.append(
-      node(doc, "p", "tailor-label", t("tailorFor", edit.requirement)),
-      node(doc, "p", "tailor-label", t("tailorBefore")),
-      node(doc, "p", "tailor-text", edit.original),
-      node(doc, "p", "tailor-label", t("tailorAfter")),
-      node(doc, "p", "tailor-text", edit.suggested),
-      node(doc, "p", "tailor-reason", edit.reason),
+      node(doc, "p", "meta tailor-for", t("tailorFor", edit.requirement)),
+      node(doc, "p", "meta", t("tailorBefore")),
+      original,
+      node(doc, "p", "meta", t("tailorAfter")),
+      suggestion(doc, edit),
+      node(doc, "p", "small", edit.reason),
       ...(edit.flagged.length
         ? [
             node(
               doc,
               "p",
-              "tailor-flag",
+              "small unproven-note",
               t("tailorFlagged", edit.flagged.join(", ")),
             ),
           ]
@@ -73,12 +90,12 @@ export const createTailor = ({
   const resultNodes = (result) => {
     const nodes = result.edits.length
       ? [
-          node(doc, "p", "tailor-reason", t("tailorCheck")),
+          node(doc, "p", "small", t("tailorCheck")),
           ...result.edits.map((edit) => editCard(result, edit)),
         ]
-      : [node(doc, "p", "tailor-reason", t("tailorNone"))];
+      : [node(doc, "p", "small", t("tailorNone"))];
     if (result.missing.length) {
-      const questions = node(doc, "ul", "");
+      const questions = node(doc, "ul", "points");
       questions.append(
         ...result.missing.map((item) =>
           node(doc, "li", "", t("tailorQuestion", item)),

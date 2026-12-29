@@ -40,6 +40,12 @@ The page gets an anonymous token from `POST /api/v1/session` on the first reques
 itself and keeps it in memory only, so a reload gets a new one. There is nothing to set up. An
 uploaded CV can be used only with the token's session.
 
+## Free plan and pass
+
+If the server charges ([details](../backend/README.md#plans-and-payment)), the page shows how many
+analyses are left, a link to buy a pass and a field for its key. The key is kept in memory only, so
+it has to be entered again after a reload.
+
 ## Your CV
 
 - Pasted text is sent to the backend when you press Analyze.

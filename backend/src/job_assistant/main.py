@@ -15,6 +15,7 @@ from .api.limits import BodySizeLimitMiddleware
 from .api.openapi import (
     ANALYSIS_TAG,
     CV_TAG,
+    PLAN_TAG,
     API_DESCRIPTION,
     API_TITLE,
     SERVICE_TAG,
@@ -34,6 +35,7 @@ from .api.security import SecurityHeadersMiddleware
 from .api.v1.analyze import router as analyze_router
 from .api.v1.cover_letter import router as cover_letter_router
 from .api.v1.job_url import router as job_url_router
+from .api.v1.plan import INSTALL_HEADER, LICENSE_HEADER, router as plan_router
 from .api.v1.tailor import router as tailor_router
 from .api.v1.cv import MAX_UPLOAD_BODY_BYTES, router as cv_router
 from .config import get_cors_settings, get_limit_settings, get_log_settings
@@ -106,7 +108,13 @@ def create_app() -> FastAPI:
         allow_origins=get_cors_settings().allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER],
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            REQUEST_ID_HEADER,
+            LICENSE_HEADER,
+            INSTALL_HEADER,
+        ],
         expose_headers=["Retry-After", REQUEST_ID_HEADER],
     )
 
@@ -125,6 +133,7 @@ def create_app() -> FastAPI:
         )
     app.include_router(cv_router, prefix=CV_UPLOAD_PATH, tags=[CV_TAG])
     app.include_router(job_url_router, prefix=API_V1_PREFIX, tags=[ANALYSIS_TAG])
+    app.include_router(plan_router, prefix=API_V1_PREFIX, tags=[PLAN_TAG])
     app.include_router(session_router, prefix=SESSION_PATH, tags=[SESSION_TAG])
     app.include_router(health_router, tags=[SERVICE_TAG])
     app.include_router(stats_router, tags=[SERVICE_TAG])

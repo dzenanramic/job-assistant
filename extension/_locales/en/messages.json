@@ -12,7 +12,7 @@
     "message": "Open Job Assistant"
   },
   "tabCurrent": {
-    "message": "Current job"
+    "message": "This job"
   },
   "tabJobs": {
     "message": "My jobs"
@@ -27,49 +27,19 @@
     "message": "Update saved analysis"
   },
   "intro": {
-    "message": "Upload your CV and extract its text for job analysis."
+    "message": "Add your CV to see your fit"
   },
   "chooseCv": {
-    "message": "Choose your CV"
-  },
-  "chooseCvHint": {
-    "message": "Click here to select a file"
-  },
-  "supportedFormat": {
-    "message": "Supported format: PDF"
+    "message": "Choose your CV (PDF)"
   },
   "removeCv": {
     "message": "Remove CV"
   },
-  "privacyBefore": {
-    "message": "Your CV is read in your browser. When you click Analyze, Tailor my CV or Draft cover letter, its text and the job page's text go to"
-  },
-  "privacyAfter": {
-    "message": ", which sends them to TypeSafe and DeepSeek. Save job keeps a copy of the ad and its analysis, including short quotes from your CV, and any cover letter draft for it, on this computer's disk until you delete it in My jobs."
-  },
   "privacyLink": {
-    "message": "Privacy details"
-  },
-  "serverUnknown": {
-    "message": "the Job Assistant server set in Server settings"
-  },
-  "serverSettings": {
-    "message": "Server settings"
-  },
-  "serverAddress": {
-    "message": "Server address"
-  },
-  "serverHint": {
-    "message": "Use https://, or http:// for 127.0.0.1 and localhost. Your CV is sent to this address."
+    "message": "Privacy"
   },
   "save": {
     "message": "Save"
-  },
-  "testConnection": {
-    "message": "Test connection"
-  },
-  "resetDefault": {
-    "message": "Reset to default"
   },
   "resultLanguage": {
     "message": "Result language"
@@ -78,7 +48,7 @@
     "message": "Analyze"
   },
   "analyzing": {
-    "message": "Analyzing..."
+    "message": "Analyzing"
   },
   "headingScore": {
     "message": "Score"
@@ -87,13 +57,13 @@
     "message": "Requirements"
   },
   "headingStrengths": {
-    "message": "Strengths"
+    "message": "What fits"
   },
   "headingGaps": {
-    "message": "Gaps"
+    "message": "What is missing"
   },
   "headingSuggestions": {
-    "message": "Suggestions"
+    "message": "What to change"
   },
   "headingFlags": {
     "message": "Flags"
@@ -125,35 +95,26 @@
   "noJobPage": {
     "message": "No supported job page open"
   },
-  "readyToAnalyze": {
-    "message": "Ready to analyze this job."
-  },
   "savedStatus": {
-    "message": "Saved job. Status: $1"
+    "message": "Status: $1"
   },
   "outdated": {
-    "message": "Outdated: made with a different CV than the one loaded now. Click Analyze to update it."
-  },
-  "cvAdded": {
-    "message": "CV added ✓"
-  },
-  "cvReplaceHint": {
-    "message": "$1 (click to replace)"
+    "message": "Made with a different CV. Analyze again"
   },
   "cvCount": {
-    "message": "$1 characters extracted. Starts with:"
+    "message": "$1 characters read. Starts with:"
   },
   "readingCv": {
-    "message": "Reading CV..."
+    "message": "Reading your CV"
   },
   "addCvFirst": {
     "message": "Add your CV (PDF) before analyzing."
   },
   "extracting": {
-    "message": "Extracting page text..."
+    "message": "Reading the ad"
   },
   "analyzingJob": {
-    "message": "Analyzing your CV against this job..."
+    "message": "Comparing. Up to a minute"
   },
   "errorPrefix": {
     "message": "Error: $1"
@@ -162,13 +123,13 @@
     "message": "This job could not be saved. Please try again."
   },
   "savedWithoutDescription": {
-    "message": "Saved without a copy of the job description, which could not be read from this page."
+    "message": "Saved without the job description"
   },
   "removeFailed": {
     "message": "The stored CV or results could not be removed. Close the browser to clear them."
   },
   "reqNone": {
-    "message": "No clear requirements were found in this job ad, so there is nothing to score. Check that the whole ad is open, then analyze again."
+    "message": "No requirements found. Is the whole ad open?"
   },
   "reqMet": {
     "message": "Met"
@@ -192,7 +153,7 @@
     "message": "No score"
   },
   "flagPromptInjection": {
-    "message": "Possible attempt to manipulate the analysis (prompt injection)"
+    "message": "Possible prompt injection"
   },
   "statusSaved": {
     "message": "Saved"
@@ -228,16 +189,10 @@
     "message": "Click again to delete"
   },
   "noAnalysis": {
-    "message": "No analysis saved."
+    "message": "Not analyzed yet"
   },
   "noDescription": {
     "message": "No copy of the job description was saved."
-  },
-  "scoreLine": {
-    "message": "Score: $1"
-  },
-  "scoreNone": {
-    "message": "none"
   },
   "fieldTitle": {
     "message": "Title"
@@ -263,26 +218,17 @@
   "historyLine": {
     "message": "$1: $2"
   },
-  "analysisSummary": {
-    "message": "Analysis"
-  },
   "jobDescription": {
     "message": "Job description"
   },
   "untitledJob": {
     "message": "Untitled job"
   },
-  "metaScore": {
-    "message": "Score $1"
-  },
-  "metaSaved": {
-    "message": "Saved $1"
-  },
   "noSavedJobs": {
-    "message": "No saved jobs yet. Open a job ad and click Save job."
+    "message": "No saved jobs yet"
   },
   "jobCount": {
-    "message": "Showing $1 of $2 saved jobs."
+    "message": "$1 of $2 jobs"
   },
   "csvScore": {
     "message": "Score"
@@ -347,12 +293,6 @@
   "waitMoment": {
     "message": "Please wait a moment and try again."
   },
-  "addressUnusable": {
-    "message": "The saved server address can't be used. Check it in Server settings."
-  },
-  "accessNotAllowed": {
-    "message": "Chrome hasn't allowed access to $1. Open Server settings and click Save."
-  },
   "apiTimeout": {
     "message": "The analysis timed out after $1 seconds. Please try again."
   },
@@ -390,13 +330,13 @@
     "message": "Found far too much text for a single job ad. Open the posting on its own page and try again."
   },
   "layoutWarning": {
-    "message": "The usual $1 page layout wasn't recognized, so the result may be less accurate."
+    "message": "Unfamiliar $1 layout. Check the result"
   },
   "longWarning": {
-    "message": "The extracted text is unusually long for a job ad and may include other parts of the page."
+    "message": "Long text, maybe more than the ad"
   },
   "unsupportedPage": {
-    "message": "This page isn't a supported job posting. Open a job ad on LinkedIn, Dzobs or HelloWorld and try again."
+    "message": "Open a job ad on LinkedIn, Dzobs or HelloWorld"
   },
   "fallbackJobTitle": {
     "message": "$1 job $2"
@@ -407,62 +347,8 @@
   "pageChanged": {
     "message": "The page changed while it was being read. Click Analyze again."
   },
-  "urlIncomplete": {
-    "message": "Enter a full address, for example https://jobs.example.com or http://127.0.0.1:8000."
-  },
-  "urlScheme": {
-    "message": "The address must start with http:// or https://."
-  },
-  "urlNeedsHttps": {
-    "message": "Use https://. Your CV is sent to this address, so plain http:// is allowed only for 127.0.0.1 and localhost."
-  },
-  "urlWildcard": {
-    "message": "The address can't contain *."
-  },
-  "urlParts": {
-    "message": "The address can't contain a user name, password, ? or #."
-  },
-  "serverLocal": {
-    "message": "the Job Assistant server on your computer ($1)"
-  },
-  "serverRemote": {
-    "message": "the Job Assistant server at $1"
-  },
-  "health404": {
-    "message": "A server answered, but it has no /health endpoint (HTTP 404). Check the address. An older Job Assistant server has none, and Analyze may still work with it."
-  },
-  "healthFailed": {
-    "message": "The health check failed (HTTP $1)."
-  },
-  "healthUnexpected": {
-    "message": "A server answered, but not like a Job Assistant health check. Check the address."
-  },
-  "healthOk": {
-    "message": "Connected. Server status: $1"
-  },
-  "healthTimeout": {
-    "message": "No answer within $1 seconds."
-  },
-  "healthUnreachable": {
-    "message": "Couldn't connect. Check the address, that the server is running and, for https, its certificate. Redirects are not followed."
-  },
-  "accessMissing": {
-    "message": "Chrome hasn't allowed access to this server on this device. Click Save to allow it."
-  },
-  "addressInvalid": {
-    "message": "The saved server address can't be used. Enter it again or reset it."
-  },
-  "accessDenied": {
-    "message": "Chrome was not allowed to access that address. Nothing changed."
-  },
-  "testing": {
-    "message": "Testing..."
-  },
   "saved": {
     "message": "Saved."
-  },
-  "resetDone": {
-    "message": "Reset to the default address."
   },
   "pTitle": {
     "message": "Job Assistant: privacy"
@@ -500,17 +386,8 @@
   "pWho": {
     "message": "Who receives it, and why"
   },
-  "pServerBefore": {
-    "message": "The extension sends both texts to the Job Assistant server whose address is set under Server settings in the side panel. The address in use now is"
-  },
-  "pShownThere": {
-    "message": "shown there"
-  },
-  "pServerAfter": {
-    "message": ". If it is not 127.0.0.1 or localhost, the server is not on your computer: whoever runs it receives your CV text and the job page text, and decides what is stored or logged there. The extension requires https for such a server."
-  },
   "pProviders": {
-    "message": "That server sends data to two outside providers, using the API keys of whoever set it up."
+    "message": "That server sends data to these outside providers, using the API keys of whoever set it up."
   },
   "pTypesafe": {
     "message": "receives your CV text and the job page text to check them for prompt injection (instructions meant to manipulate the AI). It also receives the skills listed from your CV, the requirements listed from the job ad and the suggestions, to check that the suggestions are specific. When you click Tailor my CV or Draft cover letter, it receives the CV text, the job page text and the requirements again, for the same injection check."
@@ -550,12 +427,6 @@
   },
   "pLanguage": {
     "message": "the result language you chose."
-  },
-  "pSyncLabel": {
-    "message": "In your browser's synced settings:"
-  },
-  "pSync": {
-    "message": "the server address, if you changed it. If browser sync is on, it is copied to your other devices."
   },
   "pServerLabel": {
     "message": "On the Job Assistant server:"
@@ -626,17 +497,14 @@
   "tailorButton": {
     "message": "Tailor my CV"
   },
-  "tailorHint": {
-    "message": "Sends your CV, this job ad and the requirements again, and costs another analysis. Nothing in your file is changed."
-  },
   "tailorWorking": {
-    "message": "Looking for edits..."
+    "message": "Looking for edits"
   },
   "tailorNone": {
     "message": "No edits to suggest."
   },
   "tailorCheck": {
-    "message": "Check each edit before you use it. Use only what is true."
+    "message": "Use only what is true"
   },
   "tailorFor": {
     "message": "For: $1"
@@ -701,11 +569,8 @@
   "letterConfirm": {
     "message": "Click again to replace your edits"
   },
-  "letterHint": {
-    "message": "Sends your CV, this job ad and the requirements again, and costs another analysis. Written in the result language. You review and send it yourself."
-  },
   "letterWorking": {
-    "message": "Writing a draft..."
+    "message": "Writing a draft"
   },
   "letterNone": {
     "message": "No draft could be written: your CV needs to meet at least one requirement."
@@ -726,181 +591,10 @@
     "message": "Check these, they are not in your CV: $1"
   },
   "letterRemoved": {
-    "message": "Left out because your CV doesn't show it:"
+    "message": "Left out, not in your CV:"
   },
   "fieldCoverLetter": {
     "message": "Cover letter"
-  },
-  "headingDealBreakers": {
-    "message": "Deal-breakers"
-  },
-  "headingPreferences": {
-    "message": "Your preferences"
-  },
-  "prefHint": {
-    "message": "All optional, and kept on this computer. They don't change the score. If any is set, Analyze also reads the job's conditions from the ad, with one more model call."
-  },
-  "prefClear": {
-    "message": "Clear preferences"
-  },
-  "prefSaveFailed": {
-    "message": "The preferences could not be saved or read."
-  },
-  "prefUnread": {
-    "message": "The job's conditions were not read in this analysis, so your preferences were not checked. Analyze again to check them."
-  },
-  "prefWorkModel": {
-    "message": "Work model"
-  },
-  "prefLocations": {
-    "message": "Locations"
-  },
-  "prefSalary": {
-    "message": "Salary"
-  },
-  "prefSeniority": {
-    "message": "Seniority"
-  },
-  "prefContract": {
-    "message": "Contract type"
-  },
-  "prefLanguages": {
-    "message": "Languages you can work in"
-  },
-  "prefLocationsHint": {
-    "message": "Cities or countries, separated by commas"
-  },
-  "prefSalaryMin": {
-    "message": "Minimum salary"
-  },
-  "prefCurrency": {
-    "message": "Currency"
-  },
-  "prefPeriod": {
-    "message": "Period"
-  },
-  "prefBasis": {
-    "message": "Gross or net"
-  },
-  "prefBasisUnset": {
-    "message": "Gross or net?"
-  },
-  "prefLevel": {
-    "message": "importance"
-  },
-  "prefNice": {
-    "message": "Nice to have"
-  },
-  "prefDealBreaker": {
-    "message": "Deal-breaker"
-  },
-  "prefRemote": {
-    "message": "Remote"
-  },
-  "prefHybrid": {
-    "message": "Hybrid"
-  },
-  "prefOnSite": {
-    "message": "On-site"
-  },
-  "prefIntern": {
-    "message": "Intern"
-  },
-  "prefJunior": {
-    "message": "Junior"
-  },
-  "prefMid": {
-    "message": "Mid-level"
-  },
-  "prefSenior": {
-    "message": "Senior"
-  },
-  "prefLead": {
-    "message": "Lead"
-  },
-  "prefPermanent": {
-    "message": "Permanent"
-  },
-  "prefFixedTerm": {
-    "message": "Fixed-term"
-  },
-  "prefFreelance": {
-    "message": "Freelance or B2B"
-  },
-  "prefInternship": {
-    "message": "Internship"
-  },
-  "prefHour": {
-    "message": "per hour"
-  },
-  "prefMonth": {
-    "message": "per month"
-  },
-  "prefYear": {
-    "message": "per year"
-  },
-  "prefGross": {
-    "message": "gross"
-  },
-  "prefNet": {
-    "message": "net"
-  },
-  "prefFrom": {
-    "message": "from $1"
-  },
-  "prefUpTo": {
-    "message": "up to $1"
-  },
-  "prefConflict": {
-    "message": "Conflict"
-  },
-  "prefUnclear": {
-    "message": "Unclear"
-  },
-  "prefNotStated": {
-    "message": "Not stated"
-  },
-  "prefMatch": {
-    "message": "Matches"
-  },
-  "prefQuote": {
-    "message": "From the ad: “$1”"
-  },
-  "prefRemoteOffered": {
-    "message": "The ad also offers remote work"
-  },
-  "prefNoCurrency": {
-    "message": "Not compared: the currency is not stated"
-  },
-  "prefOtherCurrency": {
-    "message": "Not compared: the currency is not yours"
-  },
-  "prefNoPeriod": {
-    "message": "Not compared: the pay period is not stated"
-  },
-  "prefOtherPeriod": {
-    "message": "Not compared: the pay period is not yours"
-  },
-  "prefNoBasis": {
-    "message": "Not compared: the ad does not clearly say gross or net"
-  },
-  "prefOwnBasis": {
-    "message": "Not compared: you have not chosen gross or net"
-  },
-  "prefOtherBasis": {
-    "message": "Not compared: one amount is gross and the other net"
-  },
-  "prefMayBeBelow": {
-    "message": "The pay may be below your minimum"
-  },
-  "pPreferencesLabel": {
-    "message": "On your disk:"
-  },
-  "pPreferences": {
-    "message": "the job preferences you set (work model, locations, minimum salary, seniority, contract type and languages). They are not sent anywhere: the extension compares them with the ad itself. If any is set, Analyze asks the server to also read those conditions from the job ad."
-  },
-  "pDeletePreferences": {
-    "message": "To delete your preferences, use Clear preferences in the side panel. Removing the extension also deletes them."
   },
   "errUnauthorized": {
     "message": "The server did not accept the access token. Please try again, or update the extension."
@@ -912,9 +606,168 @@
     "message": "Access token:"
   },
   "pToken": {
-    "message": "before your first analysis, the server gives the extension a random token, with no sign-up, name or account. The extension keeps it in session storage until the browser closes and sends it only to that server, to show which requests belong together."
+    "message": "when the side panel first opens, the server gives the extension a random token, with no sign-up, name or account. The extension keeps it in session storage until the browser closes and sends it only to that server, to show which requests belong together. The panel uses it to ask the server for your plan; that request holds nothing about your CV or the page."
   },
   "pUsage": {
     "message": "request and token counts under the random number in your access token and under your IP address, to limit use. They are held in memory, and dropped after about a day when a later request arrives, or when the server stops. The server’s access log also records IP addresses. If a session is revoked, a hash of its number is kept, on disk if the server is set up so."
+  },
+  "pServer": {
+    "message": "The extension sends both texts to the Job Assistant server on your computer, at 127.0.0.1:8000."
+  },
+  "replaceCv": {
+    "message": "Replace"
+  },
+  "checkCv": {
+    "message": "Check the text"
+  },
+  "privacyNotice": {
+    "message": "Sent to TypeSafe and DeepSeek."
+  },
+  "saveHint": {
+    "message": "Saved on this computer"
+  },
+  "analyzeAgain": {
+    "message": "Analyze again"
+  },
+  "scoreScale": {
+    "message": "of 100"
+  },
+  "countMust": {
+    "message": "$1 of $2 must-haves"
+  },
+  "countNice": {
+    "message": "$1 of $2 nice-to-haves"
+  },
+  "missingInCv": {
+    "message": "Nothing yet"
+  },
+  "noQuote": {
+    "message": "No matching line"
+  },
+  "tailorTitle": {
+    "message": "CV edits"
+  },
+  "jobDetails": {
+    "message": "Details"
+  },
+  "tabPlan": {
+    "message": "Plan"
+  },
+  "planFree": {
+    "message": "Free plan"
+  },
+  "planPass": {
+    "message": "30-day pass"
+  },
+  "planOfferPrice": {
+    "message": "30-day pass for $1"
+  },
+  "planLine": {
+    "message": "$1 of $2 free analyses left this week"
+  },
+  "planLeft": {
+    "message": "$1 of $2 left"
+  },
+  "planAnalyses": {
+    "message": "Analyses"
+  },
+  "planEdits": {
+    "message": "CV edits"
+  },
+  "planLetters": {
+    "message": "Cover letters"
+  },
+  "planResets": {
+    "message": "Counts start again on $1"
+  },
+  "planUntil": {
+    "message": "Active until $1"
+  },
+  "planEnded": {
+    "message": "Pass ended. You are on the free plan"
+  },
+  "planSee": {
+    "message": "See the pass"
+  },
+  "planOfferAnalyses": {
+    "message": "$1 analyses a month"
+  },
+  "planOfferEdits": {
+    "message": "CV edits for each job ad"
+  },
+  "planOfferLetters": {
+    "message": "Cover letter drafts"
+  },
+  "planOfferTerms": {
+    "message": "Pay once, does not renew. You get a key."
+  },
+  "planBuy": {
+    "message": "Buy the pass"
+  },
+  "planKey": {
+    "message": "Pass key"
+  },
+  "planUse": {
+    "message": "Use this key"
+  },
+  "planRemove": {
+    "message": "Remove the key from this browser"
+  },
+  "planKeyRefused": {
+    "message": "Key not valid, or the pass ended"
+  },
+  "passOfferTitle": {
+    "message": "CV edits and a cover letter"
+  },
+  "passOfferText": {
+    "message": "Needs a pass"
+  },
+  "errFreeLimit": {
+    "message": "This week's free analyses are used up. Get a pass, or wait until Monday."
+  },
+  "errFreeNetworkLimit": {
+    "message": "This week's free analyses for your network are used up. Get a pass, or wait until Monday."
+  },
+  "errProRequired": {
+    "message": "CV edits and cover letters need a pass."
+  },
+  "errProLimit": {
+    "message": "You have reached this month's limit of your pass."
+  },
+  "errLicenseCheck": {
+    "message": "Your pass could not be checked right now. Please try again shortly."
+  },
+  "pPlanLabel": {
+    "message": "Only if the server charges for analyses:"
+  },
+  "pPlanDisk": {
+    "message": "the extension keeps on your disk a random number it makes itself, used to count your free analyses, and your pass key if you enter one. It sends both only to the Job Assistant server. Remove the key from this browser, in Plan, deletes the key; removing the extension deletes both."
+  },
+  "pPlanServer": {
+    "message": "the server keeps on disk how many analyses, CV edits and cover letters were used in the week or month. The counts are stored under keyed hashes of that random number (or of the number in your access token), your network address and your pass key, not under the values themselves. A finished period is deleted when the next use is counted."
+  },
+  "pPolar": {
+    "message": "sells the pass, if the server charges. You pay on its own page, under its own terms, and it receives what you enter there. The server sends it your pass key to check that it is valid, and never your CV or a job ad."
+  },
+  "reqPartly": {
+    "message": "Partly"
+  },
+  "theyAsk": {
+    "message": "They ask"
+  },
+  "youHave": {
+    "message": "You have"
+  },
+  "tipsOne": {
+    "message": "1 tip"
+  },
+  "tipsMany": {
+    "message": "$1 tips"
+  },
+  "mustHaves": {
+    "message": "Must-haves"
+  },
+  "niceCount": {
+    "message": "Nice to have ($1)"
   }
 }

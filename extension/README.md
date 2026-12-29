@@ -15,8 +15,15 @@ Run from `extension/` with Node 24:
 | `npm run vendor`         | Refreshes `lib/` (see [lib/README.md](lib/README.md))  |
 | `npm run zip`            | Writes `../dist/job-assistant-<version>.zip`           |
 
-`npm run zip` needs the `zip` command. Set `JOB_ASSISTANT_API_URL` to package
-another default server; `node build.mjs <new folder>` does the same unzipped.
+`npm run zip` needs the `zip` command. `node build.mjs <new folder>` does the same unzipped.
+
+## Styles
+
+`tokens.css` holds the colors, controls and the look of an analysis; `popup.css` the panel's layout.
+`web/public/` has an identical copy of `tokens.css` and `fonts/`, so change both (a web test compares
+them). Green means "yours" (a line from your CV, a requirement you meet) or the next thing to press.
+The font is Instrument Sans, under the [SIL OFL](fonts/OFL.txt). The reasoning is in
+[docs/ui-redesign-v2.md](../docs/ui-redesign-v2.md).
 
 ## Access token
 
@@ -45,10 +52,3 @@ Two separate things:
 - **Result language** is chosen in the panel (`language.js`) and sent to the
   backend. Keep its list in step with `Language` in the backend's `schemas.py`.
 
-## Job preferences
-
-The panel's "Your preferences" form (`preferences-view.js`) is stored in
-`chrome.storage.local` and never sent. When anything is set, Analyze sends
-`job_facts: true`, and `preferences.js` compares the facts that come back with
-the preferences. The comparison is made when a result is shown, so changing a
-preference needs no new analysis, and it never touches the score.

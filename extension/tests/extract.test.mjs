@@ -96,7 +96,7 @@ test("too little or far too much text is not analyzed", () => {
 test("unusually long text is analyzed with a warning", () => {
   const long = "a".repeat(LONG_JOB_CHARS + 1);
   const result = prepare(`objavi oglas ${long} prijavi se`);
-  assert.match(result.warnings.join(" "), /unusually long/);
+  assert.match(result.warnings.join(" "), /Long text/);
 });
 
 test("host_permissions cover exactly the detected job hosts", () => {

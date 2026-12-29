@@ -127,3 +127,29 @@ test("a server that keeps refusing is reported, without a loop", async () => {
   await assert.rejects(api.analyze({}), { code: "UNAUTHORIZED" });
   assert.equal(calls.length, 4);
 });
+
+test("a pass key goes with the requests until it is taken back", async () => {
+  const plan = { plan: "free", license: "none", allowances: {} };
+  const seen = [];
+  const paying = createApi("http://server", async (url, options) => {
+    if (url.endsWith("/api/v1/session")) return session("t");
+    seen.push([url, options.method, options.headers["X-License-Key"]]);
+    return Response.json(plan);
+  });
+
+  paying.usePass("KEY");
+  assert.deepEqual(await paying.plan(), plan);
+  paying.usePass("");
+  await paying.plan();
+
+  assert.deepEqual(seen, [
+    ["http://server/api/v1/plan", "GET", "KEY"],
+    ["http://server/api/v1/plan", "GET", undefined],
+  ]);
+});
+
+test("a server without plans is not an error", async () => {
+  const { api } = fakeApi(Response.json({ detail: "Not Found" }, { status: 404 }));
+
+  assert.equal(await api.plan(), null);
+});

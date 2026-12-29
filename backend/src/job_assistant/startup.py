@@ -1,9 +1,13 @@
 """The startup check: refuse to serve with a bad configuration, and log the good one."""
 
+import sqlite3
+
 from pydantic import ValidationError
 
+from . import usage_store
 from .config import (
     get_auth_settings,
+    get_billing_settings,
     get_cors_settings,
     get_limit_settings,
     get_log_settings,
@@ -25,6 +29,7 @@ def active_configuration() -> dict:
         get_provider_settings,
         get_auth_settings,
         get_limit_settings,
+        get_billing_settings,
         get_cors_settings,
         get_log_settings,
     ):
@@ -49,6 +54,15 @@ def active_configuration() -> dict:
                 pass
         except OSError:
             invalid.append("REVOKED_TOKENS_FILE (cannot be written)")
+
+    if active.get("billing_enabled"):
+        # the counts are stored under hashes made with this key
+        if not active.get("token_signing_key"):
+            invalid.append("BILLING_ENABLED also needs TOKEN_SIGNING_KEY")
+        try:
+            usage_store.count("", "", "")
+        except sqlite3.Error:
+            invalid.append("USAGE_DB_FILE (cannot be opened)")
 
     problems = []
     if missing:

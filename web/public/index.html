@@ -6,95 +6,110 @@
   <!-- The backend. Change it here and in connect-src below; see web/README.md. -->
   <meta name="api-url" content="http://127.0.0.1:8000">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src http://127.0.0.1:8000; base-uri 'none'; form-action 'none'">
+    content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src http://127.0.0.1:8000; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Job Assistant</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%231f6652'/%3E%3Cpath d='M3 3h7v2H3zM3 11h8v2H3z' fill='%23fff'/%3E%3Crect x='2' y='6' width='12' height='4' rx='.8' fill='%23e1f0ea'/%3E%3Cpath d='M3 7h9v2H3z' fill='%231b5a48'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Job Assistant</h1>
-    <p class="hint">Paste a job ad and add your CV to see how well they match.</p>
+    <header>
+      <p class="name">Job Assistant</p>
+      <h1>See how your CV fits the job</h1>
+    </header>
 
     <form id="form" novalidate>
       <fieldset id="fields">
-        <label for="jobUrl">Job ad address (optional)</label>
-        <input id="jobUrl" type="url" autocomplete="off" inputmode="url" placeholder="https://">
-        <button id="fetchJob" type="button" class="secondary">Get the ad from this address</button>
-        <p id="jobStatus" class="hint" role="status"></p>
-        <p id="jobError" class="error" role="alert" hidden></p>
+        <div class="inputs">
+          <section aria-labelledby="jobTitle">
+            <h2 id="jobTitle">The job ad</h2>
+            <div class="with-button">
+              <input id="jobUrl" type="url" autocomplete="off" inputmode="url"
+                aria-label="Job ad address (optional)" placeholder="https://">
+              <button id="fetchJob" type="button">Get the ad</button>
+            </div>
+            <p id="jobStatus" class="hint" role="status"></p>
+            <p id="jobError" class="notice error" role="alert" hidden></p>
+            <textarea id="job" rows="8" autocomplete="off" aria-label="Job ad"
+              placeholder="Or paste the whole job description"></textarea>
+          </section>
 
-        <label for="job">Job ad</label>
-        <textarea id="job" rows="8" autocomplete="off" placeholder="Paste the whole job description"></textarea>
-
-        <label for="cv">Your CV</label>
-        <div id="cvPaste">
-          <textarea id="cv" rows="8" autocomplete="off" spellcheck="false" placeholder="Paste your CV as text"></textarea>
-          <label class="button secondary file">
-            Or upload a PDF or DOCX
-            <input id="cvFile" type="file"
-              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-          </label>
+          <section aria-labelledby="cvTitle">
+            <h2 id="cvTitle">Your CV</h2>
+            <div id="cvPaste" class="stack">
+              <label class="button file">
+                Upload a PDF or DOCX
+                <input id="cvFile" type="file"
+                  accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              </label>
+              <textarea id="cv" rows="8" autocomplete="off" spellcheck="false" aria-label="Your CV"
+                placeholder="Or paste your CV as text"></textarea>
+            </div>
+            <div id="cvUploaded" class="box" hidden>
+              <p id="cvSummary"></p>
+              <p id="cvPreview" class="hint"></p>
+              <button id="cvRemove" type="button">Remove CV</button>
+            </div>
+            <p id="cvStatus" class="hint" role="status"></p>
+            <p id="cvError" class="notice error" role="alert" hidden></p>
+          </section>
         </div>
-        <div id="cvUploaded" class="card" hidden>
-          <p id="cvSummary"></p>
-          <p id="cvPreview" class="hint"></p>
-          <button id="cvRemove" type="button" class="secondary">Remove CV</button>
+
+        <!-- Only while the server charges. -->
+        <section id="plan" aria-labelledby="planTitle" hidden>
+          <h2 id="planTitle"></h2>
+          <p id="planText" class="hint" role="status"></p>
+          <div id="planMeter" class="meter" aria-hidden="true"></div>
+          <div id="planOffer">
+            <a id="planBuy" class="button" target="_blank" rel="noopener noreferrer">Buy a pass</a>
+            <div class="with-button">
+              <input id="passKey" type="text" autocomplete="off" spellcheck="false" maxlength="128"
+                aria-label="Pass key" placeholder="Pass key">
+              <button id="usePass" type="button">Use this key</button>
+            </div>
+          </div>
+          <p id="planError" class="notice error" role="alert" hidden></p>
+        </section>
+
+        <div class="send">
+          <div class="hint privacy">
+            <p>Sent to TypeSafe and DeepSeek.</p>
+            <details class="fold">
+              <summary>Privacy</summary>
+              <p>
+              Your CV and the job ad are sent to the Job Assistant server, which sends them to TypeSafe
+              and DeepSeek. An uploaded file is read on the server, and its text is kept in the server's
+              memory for up to 1 hour; Remove CV deletes it sooner. To limit use, the server gives this
+              page a random access token, without sign-up, and counts requests under it and under your
+              IP address. If the server charges for analyses, it also stores how many were used this week or month
+              and checks a pass key with Polar, which sells the pass. This page stores nothing in your browser.
+              </p>
+            </details>
+          </div>
+          <div class="go">
+            <label for="language">Result language</label>
+            <span class="select"><select id="language">
+              <option value="en" lang="en">English</option>
+              <option value="bs" lang="bs">Bosanski</option>
+              <option value="hr" lang="hr">Hrvatski</option>
+              <option value="sr" lang="sr-Latn">Srpski</option>
+            </select></span>
+            <button id="analyze" type="submit" class="primary">
+              <span id="spinner" class="spinner" aria-hidden="true" hidden></span>
+              <span id="analyzeLabel">Analyze</span>
+            </button>
+          </div>
         </div>
-        <p id="cvStatus" class="hint" role="status"></p>
-        <p id="cvError" class="error" role="alert" hidden></p>
-
-        <label for="language">Result language</label>
-        <select id="language">
-          <option value="en" lang="en">English</option>
-          <option value="bs" lang="bs">Bosanski</option>
-          <option value="hr" lang="hr">Hrvatski</option>
-          <option value="sr" lang="sr-Latn">Srpski</option>
-        </select>
-
-        <p class="hint privacy">
-          Your CV and the job ad are sent to the Job Assistant server, which sends them to TypeSafe
-          and DeepSeek. An uploaded file is read on the server, and its text is kept in the server's
-          memory for up to 1 hour; Remove CV deletes it sooner. To limit use, the server gives this
-          page a random access token, without sign-up, and counts requests under it and under your
-          IP address. This page stores nothing in your browser.
-        </p>
-
-        <button id="analyze" type="submit">Analyze</button>
       </fieldset>
     </form>
 
     <p id="status" class="hint" role="status"></p>
-    <p id="error" class="error" role="alert" hidden></p>
+    <p id="error" class="notice error" role="alert" hidden></p>
 
-    <section id="results" aria-label="Result">
-      <p id="empty" class="card hint">No analysis yet. Your score, strengths, gaps and suggestions will appear here.</p>
-
-      <div id="loading" class="card" aria-hidden="true" hidden>
-        <div class="skeleton short"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-
-      <div id="result" class="card" hidden>
-        <h2>Score</h2>
-        <p id="score"></p>
-        <h2 id="requirementsTitle">Requirements</h2>
-        <p id="requirementsNote" class="hint"></p>
-        <ul id="requirements"></ul>
-        <h2>Strengths</h2>
-        <ul id="strengths"></ul>
-        <h2>Gaps</h2>
-        <ul id="gaps"></ul>
-        <h2>Suggestions</h2>
-        <ul id="suggestions"></ul>
-        <h2 id="flagsTitle">Flags</h2>
-        <ul id="flags"></ul>
-      </div>
-    </section>
+    <section id="result" aria-label="Result" hidden></section>
   </main>
 </body>
 </html>

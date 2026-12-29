@@ -14,19 +14,7 @@ import {
   statusLabel,
   updateJob,
 } from "./jobs.js";
-import {
-  NO_REQUIREMENTS,
-  flagLabel,
-  orderRequirements,
-  requirementLine,
-} from "./requirements.js";
-import {
-  PREFERENCES_KEY,
-  checkLine,
-  checkPreferences,
-  getPreferences,
-  isDealBreakerConflict,
-} from "./preferences.js";
+import { analysisNodes } from "./render.js";
 
 const SAVE_DELAY_MS = 400;
 const CONFIRM_MS = 5000;
@@ -38,12 +26,14 @@ const countLine = document.getElementById("jobCount");
 const listError = document.getElementById("jobsError");
 const exportButton = document.getElementById("exportCsv");
 const deleteAllButton = document.getElementById("deleteAll");
+const view = document.getElementById("viewJobs");
+const controls = document.getElementById("jobControls");
+const listActions = document.getElementById("listActions");
 
 // Items are kept between refreshes, so an open job, the cursor and text not yet
 // saved survive changes to the list.
 const items = new Map();
 let renderVersion = 0;
-let preferences;
 
 const element = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -55,7 +45,20 @@ const statusOption = (status) =>
   element("option", { value: status, textContent: statusLabel(status) });
 filterSelect.append(...STATUSES.map(statusOption));
 
-const date = (iso) => new Date(iso).toLocaleDateString(t("localeCode"));
+const date = (iso) =>
+  new Date(iso).toLocaleDateString(t("localeCode"), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+const fold = (title, content) =>
+  element(
+    "details",
+    { className: "fold" },
+    element("summary", { textContent: title }),
+    content,
+  );
 
 const showError = (target, message) => {
   target.textContent = message;
@@ -91,58 +94,23 @@ const confirmClick = (button, action) => {
   button.addEventListener("blur", reset);
 };
 
-const analysisSection = (title, entries = []) =>
-  entries.length
-    ? [
-        element("h4", { textContent: title }),
-        element(
-          "ul",
-          {},
-          ...entries.map((entry) => element("li", { textContent: entry })),
-        ),
-      ]
-    : [];
-
-// Nothing for a job saved before requirements existed.
-const requirementSection = (items) => {
-  if (!items) return [];
-  return items.length
-    ? analysisSection(
-        t("headingRequirements"),
-        orderRequirements(items).map(requirementLine),
-      )
-    : [element("p", { textContent: NO_REQUIREMENTS })];
-};
-
-// Nothing for a job analyzed without preferences. The check is made now, so it
-// follows the preferences as they are, not as they were when the job was saved.
-const preferenceSections = (facts) => {
-  const checks = facts && preferences ? checkPreferences(preferences, facts) : [];
-  return {
-    breakers: analysisSection(
-      t("headingDealBreakers"),
-      checks.filter(isDealBreakerConflict).map(checkLine),
-    ),
-    others: analysisSection(
-      t("headingPreferences"),
-      checks.filter((check) => !isDealBreakerConflict(check)).map(checkLine),
-    ),
-  };
-};
-
 const createItem = (key) => {
   const heading = element("span", { className: "saved-title" });
-  const meta = element("span", { className: "saved-meta" });
+  const company = element("span", { className: "saved-company" });
+  const status = element("span", { className: "saved-status" });
+  const score = element("span", { className: "saved-score" });
   const body = element("div", { className: "saved-body" });
   const root = element(
     "details",
     { className: "saved-job" },
-    element("summary", {}, heading, meta),
+    element("summary", {}, heading, score, company, status),
     body,
   );
   const item = { root, record: undefined };
   let fields;
   let parts;
+  // The analysis on screen, so that an open tag survives typing in the notes.
+  let drawn;
 
   const fill = () => {
     const { record } = item;
@@ -153,7 +121,8 @@ const createItem = (key) => {
       }
     }
     // Only jobs with a draft have the field.
-    fields.coverLetter.parentElement.hidden = record.coverLetter === undefined;
+    fields.coverLetter.closest("label").hidden =
+      record.coverLetter === undefined;
     parts.history.replaceChildren(
       ...record.history.map(({ status, at }) =>
         element("li", {
@@ -161,31 +130,23 @@ const createItem = (key) => {
         }),
       ),
     );
-    const { analysis, score, description } = record;
-    const { breakers, others } = preferenceSections(analysis?.facts);
-    parts.analysis.replaceChildren(
-      ...(analysis
-        ? [
-            ...breakers,
-            element("h4", {
-              textContent: t("scoreLine", score ?? t("scoreNone")),
-            }),
-            ...others,
-            ...requirementSection(analysis.requirements),
-            ...analysisSection(t("headingStrengths"), analysis.strengths),
-            ...analysisSection(t("headingGaps"), analysis.gaps),
-            ...analysisSection(t("headingSuggestions"), analysis.suggestions),
-            ...analysisSection(t("headingFlags"), analysis.flags?.map(flagLabel)),
-          ]
-        : [element("p", { textContent: t("noAnalysis") })]),
-    );
+    const { analysis, description } = record;
+    const next = JSON.stringify([analysis, record.score]);
+    if (next !== drawn) {
+      drawn = next;
+      parts.analysis.replaceChildren(
+        ...(analysis
+          ? analysisNodes(document, { ...analysis, score: record.score })
+          : [element("p", { textContent: t("noAnalysis") })]),
+      );
+    }
     parts.description.textContent =
       description || t("noDescription");
   };
 
   // The details are built on first opening, which keeps a long list quick.
   const build = () => {
-    const error = element("p", { className: "saved-error", hidden: true });
+    const error = element("p", { className: "notice error", hidden: true });
     error.setAttribute("role", "alert");
     fields = {
       status: element("select", {}, ...STATUSES.map(statusOption)),
@@ -228,9 +189,9 @@ const createItem = (key) => {
     }
 
     parts = {
-      history: element("ul"),
-      analysis: element("div"),
-      description: element("div", { className: "saved-description" }),
+      history: element("ul", { className: "small" }),
+      analysis: element("div", { className: "analysis" }),
+      description: element("div", { className: "saved-description small" }),
     };
 
     const link = [];
@@ -238,6 +199,7 @@ const createItem = (key) => {
     if (detectSite(item.record.url)) {
       link.push(
         element("a", {
+          className: "saved-link",
           href: item.record.url,
           target: "_blank",
           rel: "noopener noreferrer",
@@ -248,7 +210,7 @@ const createItem = (key) => {
 
     const remove = element("button", {
       type: "button",
-      className: "danger",
+      className: "text bad",
       textContent: t("deleteJob"),
     });
     confirmClick(remove, async () => {
@@ -259,31 +221,37 @@ const createItem = (key) => {
       }
     });
 
+    const labelled = (...names) =>
+      names.map((name) =>
+        element(
+          "label",
+          {},
+          element("span", { textContent: labels[name] }),
+          name === "status"
+            ? element("span", { className: "select" }, fields[name])
+            : fields[name],
+        ),
+      );
+    // Status, notes and the result. Everything else is under one row.
+    const heading = (key) => element("h3", { textContent: t(key) });
     body.append(
-      ...Object.entries(fields).map(([name, field]) =>
-        element("label", {}, labels[name], field),
-      ),
+      ...labelled("status", "notes"),
       error,
-      ...link,
-      element(
-        "details",
-        {},
-        element("summary", { textContent: t("statusHistory") }),
-        parts.history,
+      parts.analysis,
+      fold(
+        t("jobDetails"),
+        element(
+          "div",
+          { className: "details-body" },
+          ...labelled("coverLetter", "title", "company", "location"),
+          ...link,
+          heading("jobDescription"),
+          parts.description,
+          heading("statusHistory"),
+          parts.history,
+          remove,
+        ),
       ),
-      element(
-        "details",
-        {},
-        element("summary", { textContent: t("analysisSummary") }),
-        parts.analysis,
-      ),
-      element(
-        "details",
-        {},
-        element("summary", { textContent: t("jobDescription") }),
-        parts.description,
-      ),
-      remove,
     );
     fill();
   };
@@ -295,26 +263,28 @@ const createItem = (key) => {
   item.open = () => {
     if (!fields) build();
     root.open = true;
-    root.scrollIntoView({ block: "nearest" });
+    root.scrollIntoView({ block: "start" });
   };
 
-  let shownWith;
   item.update = (record) => {
-    const wanted = JSON.stringify(preferences);
-    const changed =
-      item.record?.updatedAt !== record.updatedAt || shownWith !== wanted;
-    shownWith = wanted;
+    const changed = item.record?.updatedAt !== record.updatedAt;
     item.record = record;
     if (!changed) return;
     heading.textContent = record.title.trim() || t("untitledJob");
-    meta.textContent = [
-      record.company.trim(),
-      statusLabel(record.status),
-      record.score === null ? t("noScore") : t("metaScore", record.score),
-      t("metaSaved", date(record.savedAt)),
-    ]
-      .filter(Boolean)
-      .join(" · ");
+    company.textContent = record.company.trim();
+    status.textContent = statusLabel(record.status);
+    const scored = record.score !== null;
+    score.classList.toggle("none", !scored);
+    score.replaceChildren(
+      element("span", {
+        className: "sr-only",
+        textContent: scored ? `${t("headingScore")} ` : t("noScore"),
+      }),
+      element("span", {
+        ariaHidden: scored ? null : "true",
+        textContent: scored ? record.score : "–",
+      }),
+    );
     if (fields) fill();
   };
   return item;
@@ -325,7 +295,6 @@ export const renderJobs = async () => {
   let jobs;
   try {
     jobs = await listJobs();
-    preferences = await getPreferences();
   } catch (error) {
     report(listError, error);
     return;
@@ -361,9 +330,12 @@ export const renderJobs = async () => {
 
   countLine.textContent = !jobs.length
     ? t("noSavedJobs")
-    : t("jobCount", shown.length, jobs.length);
-  exportButton.disabled = !jobs.length;
-  deleteAllButton.disabled = !jobs.length;
+    : shown.length < jobs.length
+      ? t("jobCount", shown.length, jobs.length)
+      : "";
+  // Nothing to filter, sort, export or delete.
+  controls.hidden = listActions.hidden = !jobs.length;
+  view.classList.toggle("empty", !jobs.length);
 };
 
 // Shows the list with this job open, whatever the filter was.
@@ -400,7 +372,6 @@ confirmClick(deleteAllButton, async () => {
 });
 chrome.storage.local.onChanged.addListener((changes) => {
   if (
-    changes[PREFERENCES_KEY] ||
     Object.keys(changes).some((name) => name.startsWith(JOB_PREFIX))
   ) {
     renderJobs();

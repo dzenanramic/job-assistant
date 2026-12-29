@@ -3,6 +3,7 @@
 /** @typedef {Schemas["AnalyzeResult"]} AnalysisResponse */
 /** @typedef {Schemas["CvResponse"]} CvResponse */
 /** @typedef {Schemas["JobUrlResponse"]} JobUrlResponse */
+/** @typedef {Schemas["PlanResponse"]} PlanResponse */
 
 // Analysis chains several model calls, so this is deliberately generous.
 const TIMEOUT_MS = 120_000;
@@ -11,10 +12,12 @@ export class ApiError extends Error {
   /**
    * @param {string} message
    * @param {string} [code] the server's error code, when it sent one
+   * @param {number} [status] the HTTP status, when there was a reply
    */
-  constructor(message, code) {
+  constructor(message, code, status) {
     super(message);
     this.code = code;
+    this.status = status;
   }
 }
 
@@ -42,7 +45,7 @@ const httpError = (response, body) => {
         ? ` Try again in ${seconds} seconds.`
         : ` Try again in ${Math.ceil(seconds / 60)} minutes.`;
   }
-  return new ApiError(text, code);
+  return new ApiError(text, code, response.status);
 };
 
 /**
@@ -53,6 +56,8 @@ export const createApi = (baseUrl, fetchFn = (...args) => fetch(...args)) => {
   // The anonymous access token, held only in this variable. Never log it.
   /** @type {{ token: string, renewAt: number } | null} */
   let session = null;
+  // The key of a paid pass, held only in this variable. Never log it.
+  let passKey = "";
 
   /**
    * @param {string} path
@@ -83,6 +88,8 @@ export const createApi = (baseUrl, fetchFn = (...args) => fetch(...args)) => {
 
   /** @param {string} token */
   const bearer = (token) => ({ Authorization: `Bearer ${token}` });
+  /** @returns {Record<string, string>} */
+  const pass = () => (passKey ? { "X-License-Key": passKey } : {});
 
   // The current token, or a new one: there is no sign-in. It is renewed half way
   // through its life, which keeps the session and so an uploaded CV.
@@ -107,7 +114,7 @@ export const createApi = (baseUrl, fetchFn = (...args) => fetch(...args)) => {
   const request = async (path, options) => {
     const attempt = async () => {
       const token = await sessionToken();
-      return send(path, { ...options, headers: { ...options.headers, ...bearer(token) } });
+      return send(path, { ...options, headers: { ...options.headers, ...pass(), ...bearer(token) } });
     };
     let { response, body } = await attempt();
     // Expired, revoked or the server restarted. Nothing was done, so once more.
@@ -120,6 +127,28 @@ export const createApi = (baseUrl, fetchFn = (...args) => fetch(...args)) => {
   };
 
   return {
+    /**
+     * What can still be used; null from a server too old to have plans.
+     * @returns {Promise<PlanResponse | null>}
+     */
+    async plan() {
+      try {
+        const body = await request("/api/v1/plan", { method: "GET" });
+        if (!["unlimited", "free", "pro"].includes(body?.plan) || !body.allowances) {
+          throw new ApiError("The server sent a reply this page cannot read.");
+        }
+        return body;
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 404) return null;
+        throw error;
+      }
+    },
+
+    /** @param {string} key empty for the free plan */
+    usePass(key) {
+      passKey = key;
+    },
+
     /**
      * @param {AnalyzeRequest} payload
      * @returns {Promise<AnalysisResponse>}

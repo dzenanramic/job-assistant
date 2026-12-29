@@ -9,7 +9,7 @@ As of 2026-12-29, in the working tree (not committed).
 
 | Part | Tech | State |
 |------|------|-------|
-| `extension/` | Chrome MV3, vanilla JS, pdf.js | Side panel for LinkedIn, dzobs and HelloWorld: CV upload, analysis by requirement, saved jobs, CV edits, cover letter, preferences, server settings, `en`/`hr`/`sr` interface |
+| `extension/` | Chrome MV3, vanilla JS, pdf.js | Side panel for LinkedIn, dzobs and HelloWorld: CV upload, analysis by requirement, saved jobs, CV edits, cover letter, `en`/`hr`/`sr` interface |
 | `backend/` | FastAPI, Pydantic, OpenAI SDK, TypeSafe | Analysis, CV edits, cover letter, CV upload, job ad from a URL, session tokens, rate limits and budgets, `/health`, `/stats` |
 | `web/` | Plain HTML/CSS/JS | Narrow-screen client: paste or fetch an ad, paste or upload a CV |
 | Tooling | pytest, `node --test`, ruff, ESLint, Docker Compose | Tests pass locally; the GitHub workflow has never run |
@@ -27,8 +27,7 @@ Not verified: an analysis with the real providers, the live job sites, and the d
 5. DeepSeek lists the CV's skills and the job's requirements, then compares them; TypeSafe checks
    that the suggestions are specific, and DeepSeek rewrites them if not.
 6. The code checks the CV quotes and computes the score.
-7. The panel shows the score, requirements, strengths, gaps, suggestions and flags, and any
-   conflicts with the user's preferences.
+7. The panel shows the score, requirements, strengths, gaps, suggestions and flags.
 
 ## Status legend
 
@@ -62,7 +61,7 @@ fires, everything else stops mattering.
 | [EXT-002](EXT/EXT-002.md) | Stop injecting model text with `innerHTML` | P1 | `DONE` |
 | [EXT-003](EXT/EXT-003.md) | Detect API failures instead of rendering `undefined` | P1 | `DONE` |
 | [EXT-004](EXT/EXT-004.md) | Warn when the page is not a supported job site | P1 | `DONE` |
-| [EXT-005](EXT/EXT-005.md) | Make the backend URL configurable | P2 | `PARTIAL` |
+| [EXT-005](EXT/EXT-005.md) | Make the backend URL configurable | P2 | `PLANNED` |
 | [EXT-006](EXT/EXT-006.md) | Re-analyze without re-uploading the CV | P2 | `DONE` |
 | [EXT-007](EXT/EXT-007.md) | Remove dead dependencies and add a build step | P2 | `DONE` |
 | [EXT-008](EXT/EXT-008.md) | Site adapter registry with a generic fallback | P3 | `PARTIAL` |
@@ -88,16 +87,17 @@ fires, everything else stops mattering.
 | [JOB-004](JOB/JOB-004.md) | Draft a cover letter from the CV and job ad | P3 | `PARTIAL` |
 | [JOB-005](JOB/JOB-005.md) | Keep the side panel in step with the job on screen | P2 | `DONE` |
 | [JOB-006](JOB/JOB-006.md) | Let users choose the analysis language | P2 | `PARTIAL` |
-| [JOB-007](JOB/JOB-007.md) | Check jobs against the user's preferences and deal-breakers | P3 | `DONE` |
+| [JOB-007](JOB/JOB-007.md) | Check jobs against the user's preferences and deal-breakers | P3 | `PARTIAL` |
+| [PAY-001](PAY/PAY-001.md) | Free allowance and a paid pass | P2 | `PARTIAL` |
 
-**Totals: 44 tickets — 26 done, 16 partial, 2 planned.** Audited against the code
+**Totals: 45 tickets — 25 done, 17 partial, 3 planned.** Audited against the code
 on 2026-12-29 ([DOC-002](DOC/DOC-002.md)).
 
 ## Suggested order
 
 1. **Commit, then check for real:** push and watch CI (QA-002, QA-004); run analyses with the real
    providers (DOC-001, JOB-001, JOB-004, JOB-006, MOB-003); run the live injection suite (QA-003,
-   BE-008); record latency (BE-013); try the extension by hand in Chrome (BE-006, EXT-005).
+   BE-008); record latency (BE-013); try the extension by hand in Chrome (BE-006).
 2. **Finish the code gaps:** ARCH-002 (`Makefile`), MOB-002 (extension upload), EXT-008 (generic
    adapter), BE-001 (imports), DOC-001 (screenshot, licence, stale README lines).
 3. **Later:** ARCH-003 (needs a hosting account) and MOB-005 (waits for a verified end-to-end run and

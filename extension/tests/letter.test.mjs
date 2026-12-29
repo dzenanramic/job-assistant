@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { draftLetter } from "../api.js";
 import { getJob, saveJob } from "../jobs.js";
 import { createLetter, placeholders } from "../letter.js";
-import { signedIn } from "./signed-in.mjs";
+import { emptyLocal, signedIn } from "./signed-in.mjs";
 
 // Minimal DOM stand-in. Any use of innerHTML fails the test.
 const fakeElement = (tag) => ({
@@ -194,7 +194,7 @@ test("the request carries no CV quotes and follows no redirect", async (t) => {
   t.after(() => (globalThis.fetch = realFetch));
   globalThis.chrome = {
     ...globalThis.chrome,
-    storage: { session: signedIn, sync: { get: async () => ({}) } },
+    storage: { local: emptyLocal, session: signedIn, sync: { get: async () => ({}) } },
     permissions: { contains: async () => true },
   };
   let request;

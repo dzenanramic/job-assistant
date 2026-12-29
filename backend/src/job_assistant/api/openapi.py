@@ -21,10 +21,12 @@ ANALYSIS_TAG = "Job analysis"
 SERVICE_TAG = "Service"
 SESSION_TAG = "Session"
 CV_TAG = "CV upload"
+PLAN_TAG = "Plan"
 TAGS = [
     {"name": ANALYSIS_TAG, "description": "Analyse how well a CV fits a job ad."},
     {"name": CV_TAG, "description": "Turn a CV file into text, kept for a short time."},
     {"name": SESSION_TAG, "description": "Anonymous tokens for the paid endpoints."},
+    {"name": PLAN_TAG, "description": "The free allowance and the paid pass."},
     {"name": SERVICE_TAG, "description": "Liveness and configuration status."},
 ]
 
@@ -122,6 +124,18 @@ ANALYZE_RESPONSES = {
         "The injection guard flagged the input",
         PROMPT_INJECTION="Prompt injection detected in the CV or job ad.",
     ),
+    402: _error(
+        "Only on a server that charges: the plan does not cover this request",
+        FREE_LIMIT_REACHED=(
+            "You have used this week's free analyses. Get a pass, or wait until Monday."
+        ),
+        FREE_NETWORK_LIMIT_REACHED=(
+            "This week's free analyses for your network are used up. "
+            "Get a pass, or wait until Monday."
+        ),
+        PRO_REQUIRED="CV edits and cover letters need a pass.",
+        PRO_LIMIT_REACHED="You have reached this month's limit of your pass.",
+    ),
     413: _error(
         "The body or the two texts together are too large",
         PAYLOAD_TOO_LARGE="The request body is too large: the limit is 1,048,576 bytes.",
@@ -152,7 +166,10 @@ ANALYZE_RESPONSES = {
         UPSTREAM_ERROR="The analysis service could not process the request.",
     ),
     503: _error(
-        "The daily budget is spent or a provider is unavailable",
+        "The daily budget is spent, or a provider or the license check is unavailable",
+        LICENSE_CHECK_UNAVAILABLE=(
+            "Your pass could not be checked right now. Please try again shortly."
+        ),
         DAILY_BUDGET_REACHED=(
             "The daily budget for analyses has been reached. It resets at midnight UTC."
         ),
@@ -164,6 +181,20 @@ ANALYZE_RESPONSES = {
         "A provider timed out",
         UPSTREAM_TIMEOUT=(
             "The analysis service took too long to respond. Please try again."
+        ),
+    ),
+}
+
+PLAN_RESPONSES = {
+    **UNAUTHORIZED_RESPONSES,
+    429: _error(
+        "Too many requests",
+        RATE_LIMITED="Too many requests: the limit per minute is reached.",
+    ),
+    503: _error(
+        "The license key could not be checked",
+        LICENSE_CHECK_UNAVAILABLE=(
+            "Your pass could not be checked right now. Please try again shortly."
         ),
     ),
 }

@@ -9,7 +9,7 @@ import {
   saveLanguage,
 } from "../language.js";
 import { flagLabel } from "../requirements.js";
-import { signedIn } from "./signed-in.mjs";
+import { emptyLocal, signedIn } from "./signed-in.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -57,7 +57,7 @@ test("every message the pages and scripts name exists", () => {
 
 test("the pages hold no text of their own", () => {
   // Names of companies and of the languages themselves are not translated.
-  const names = /TypeSafe|DeepSeek|English|Bosanski|Hrvatski|Srpski/g;
+  const names = /TypeSafe|DeepSeek|Polar|English|Bosanski|Hrvatski|Srpski/g;
   for (const page of ["popup.html", "privacy.html"]) {
     const text = read(page)
       .replace(/<!--[\s\S]*?-->|<style>[\s\S]*?<\/style>/g, "")
@@ -104,7 +104,7 @@ test("the language is sent, and known error codes are worded here", async (t) =>
   const realFetch = globalThis.fetch;
   t.after(() => (globalThis.fetch = realFetch));
   globalThis.chrome = {
-    storage: { session: signedIn, sync: { get: async () => ({}) } },
+    storage: { local: emptyLocal, session: signedIn, sync: { get: async () => ({}) } },
     permissions: { contains: async () => true },
   };
   let sent;
