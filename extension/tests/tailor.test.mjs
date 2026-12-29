@@ -22,8 +22,16 @@ const fakeElement = (tag) => ({
   remove() {
     this.parent.children = this.parent.children.filter((n) => n !== this);
   },
+  prepend(...nodes) {
+    for (const node of nodes) node.parent = this;
+    this.children.unshift(...nodes);
+  },
   addEventListener(name, listener) {
     this.listeners[name] = listener;
+  },
+  setAttribute() {},
+  focus() {
+    fakeElement.focused = this;
   },
   click() {
     return this.listeners.click?.();
@@ -102,6 +110,43 @@ test("one click copies an edit, and Dismiss removes it for good", async () => {
   tailor.show(context);
   assert.ok(!texts(elements.list).includes(PAYLOAD));
   assert.ok(texts(elements.list).includes("No edits to suggest."));
+});
+
+test("Tailor is the main button only until there are edits", async () => {
+  const { elements, tailor } = setup();
+  tailor.show({ key: "a", run: async () => response() });
+  assert.equal(elements.button.className, "primary");
+
+  // nothing under the button before it is pressed
+  assert.equal(elements.section.hidden, true);
+  await elements.button.click();
+  assert.equal(elements.section.hidden, false);
+  assert.equal(elements.button.className, "");
+  find(elements.list, "Dismiss").click();
+  assert.equal(elements.button.className, "");
+});
+
+test("Dismiss moves the focus to a neighbouring edit, then to the button", async () => {
+  const { elements, tailor } = setup();
+  const edits = ["a", "b", "c"].map((suggested) => ({
+    ...response().edits[0],
+    suggested,
+  }));
+  tailor.show({ key: "a", run: async () => ({ edits, missing: [] }) });
+  await elements.button.click();
+  const [first, second, third] = all(elements.list).filter(
+    (n) => n.textContent === "Copy",
+  );
+  const dismiss = (index) =>
+    all(elements.list).filter((n) => n.textContent === "Dismiss")[index].click();
+
+  dismiss(1);
+  assert.equal(fakeElement.focused, third);
+  dismiss(1);
+  assert.equal(fakeElement.focused, first);
+  assert.notEqual(second, third);
+  dismiss(0);
+  assert.equal(fakeElement.focused, elements.button);
 });
 
 test("results belong to their job and go when the CV is removed", async () => {

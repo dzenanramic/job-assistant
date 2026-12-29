@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Assistant: redesign v3 mockup</title>
+<!-- Drawn on the panel's own styles, so only what changes is written here. -->
+<link rel="stylesheet" href="../../extension/tokens.css">
+<link rel="stylesheet" href="../../extension/popup.css">
+<style>
+/* ---------- The mockup page ---------- */
+html { scrollbar-gutter: auto; }
+body { display: block; padding: 24px; background: #cfd4dc; color: #111827; }
+.sheet > h1 { font-size: 20px; line-height: 28px; }
+.sheet > p { margin: 4px 0 16px; }
+.sheet > button { margin-bottom: 24px; background: #fff; color: #111827; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
+figure { margin: 0; }
+figcaption { margin-bottom: 8px; font-weight: 500; }
+.panel { display: flex; flex-direction: column; width: 360px; height: 800px; overflow: hidden; background: var(--page); color: var(--text); }
+.panel .view { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.full .panel { height: auto; }
+.light { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* ---------- New colors ---------- */
+.panel {
+  --hero: light-dark(#1e40af, #1f3b7a);
+  --on-hero: light-dark(#ffffff, #f1f4f9);
+  --marker: light-dark(#dbeafe, #25427c);
+  --control: light-dark(#858e9f, #6b7890);
+  font-variant-numeric: tabular-nums;
+}
+.panel button { transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.panel button:active { transform: scale(0.98); }
+
+/* ---------- Top block ---------- */
+.hero { padding: 16px; border-radius: 12px; background: var(--hero); color: var(--on-hero); }
+.hero-title { display: flex; align-items: flex-start; gap: 12px; }
+.hero-title > div { flex: 1; min-width: 0; padding-top: 3px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 26px; }
+.hero .save { flex: none; width: 32px; min-height: 32px; padding: 0; border-color: transparent; background: rgb(255 255 255 / 14%); color: inherit; }
+.hero .save:hover { background: rgb(255 255 255 / 24%); }
+.hero .save:focus-visible { outline-color: var(--on-hero); }
+.hero-score { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin-top: 12px; }
+.hero-score strong { font-variant-numeric: normal; font-size: 48px; font-weight: 500; letter-spacing: -0.02em; line-height: 48px; }
+.hero .bar { margin: 8px 0 0; background: color-mix(in srgb, var(--on-hero) 25%, transparent); }
+.hero .bar span { border-radius: 4px; background: var(--on-hero); transform-origin: left; }
+.hero-wait { margin-top: 16px; }
+.hero .bar.waiting span { width: 30%; animation: wait 1.6s var(--ease) infinite alternate; }
+@keyframes wait { to { transform: translateX(233%); } }
+
+/* ---------- The marker: a line of your CV, and nothing else ---------- */
+.panel mark, .panel .requirement-evidence mark {
+  display: inline; margin: 0; padding: 2px 4px; border-radius: 3px;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%;
+  color: var(--text); -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.quote { margin-top: 4px; padding: 7px 8px; border-radius: 8px; background: var(--surface); line-height: 22px; }
+.fresh mark { animation: sweep 600ms 250ms var(--ease) backwards; }
+.fresh .bar:not(.waiting) span { animation: fill 600ms var(--ease) backwards; }
+@keyframes sweep { from { background-size: 0 100%; } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ---------- What you meet: one row ---------- */
+.met-row { padding: 0; }
+.met-row summary, .met-row .plain { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px 10px 12px; border-radius: 12px; font-size: 15px; font-weight: 500; line-height: 20px; }
+.met-row summary::before, .met-row .plain::before { content: ""; flex: none; width: 6px; height: 11px; margin: -4px 3px 0 4px; border: solid var(--on-yours); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.met-row summary span { flex: 1; }
+.met-row summary::after { flex: none; margin-top: -3px; }
+.met-row [open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.met-row .have { padding: 0 12px 12px; }
+
+/* ---------- White cards ---------- */
+.cv-box, .saved, .tailor-edit, .panel #example { border: 1px solid var(--line); }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 24px; padding: 32px 20px; border: 2px dashed var(--action); border-radius: 12px; background: var(--surface); text-align: center; }
+.drop.over { border-style: solid; background: var(--raised); }
+.drop svg { color: var(--action); }
+.drop h3 { font-size: 20px; line-height: 26px; }
+.drop button { width: 100%; min-height: 44px; }
+
+/* ---------- My jobs ---------- */
+.saved { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 2px 8px; padding: 12px; border-radius: 12px; background: var(--surface); }
+.saved + .saved { margin-top: 8px; }
+.saved .n { font-size: 20px; font-weight: 500; line-height: 20px; text-align: right; }
+.saved .end { grid-column: 2; text-align: right; }
+.saved .sub { grid-column: 1; }
+.saved .arrow { grid-column: 3; grid-row: 1 / 3; justify-self: end; width: 7px; height: 7px; margin: -3px 3px 0 0; border: solid var(--text-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.empty-jobs { display: grid; justify-items: start; gap: 8px; margin-top: 32px; }
+.empty-jobs h3 { font-size: 20px; line-height: 26px; }
+.empty-jobs p { display: flex; gap: 8px; color: var(--text-2); }
+.empty-jobs svg { flex: none; margin-top: 1px; color: var(--action); }
+
+.bottom { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.bottom .action-row > .text { flex: 1; justify-content: flex-start; margin-left: -5px; }
+.bottom .wide { flex: 1; min-height: 40px; }
+</style>
+</head>
+<body class="sheet">
+<h1>Job Assistant: redesign v3 mockup</h1>
+<p>Sample data. Tap a green row to open it. The marker and the bar play once when a new result arrives.</p>
+<button id="replay" type="button">Play the new result again</button>
+<div id="rows"></div>
+
+<template id="bookmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></template>
+
+<script>
+// Static sample text only.
+const mark = document.getElementById("bookmark").innerHTML;
+const tabs = (jobs) => `<nav class="tabs"><button aria-pressed="${!jobs}">This job</button><button aria-pressed="${!!jobs}">My jobs</button></nav>`;
+const title = `<div class="hero-title"><div>Senior Backend Developer</div><button class="save" aria-label="Save job">${mark}</button></div>`;
+const gap = (kind, label, text, have) => `<li class="card ${kind}"><p class="card-head"><span>They ask</span><span class="requirement-status">${label}</span></p><p class="requirement-text">${text}</p><p class="have-head">You have</p>${have ? `<p class="quote"><mark>${have}</mark></p>` : "<p>Nothing yet</p>"}</li>`;
+const met = (text, quote, open) => `<li class="card met met-row">${quote ? `<details${open ? " open" : ""}><summary><span>${text}</span></summary><div class="have"><p class="card-head">You have</p><p class="quote"><mark>${quote}</mark></p></div></details>` : `<p class="plain"><span>${text}</span></p>`}</li>`;
+const bottom = `<div class="bottom"><div class="action-row"><button class="text">cv-2026.pdf</button><button>Analyze again</button></div></div>`;
+
+const result = (open) => `${tabs()}<main class="view fresh"><div class="hero">${title}
+  <div class="hero-score"><strong>70</strong><span>4 of 6 must-haves</span></div><div class="bar"><span style="width:70%"></span></div></div>
+  <div class="analysis"><section><h3>Must-haves</h3><ul class="cards">
+  ${gap("missing", "Missing", "Kubernetes in production")}
+  ${gap("partial", "Partly", "CI/CD pipelines", "maintained GitLab jobs for three backend teams and their nightly builds")}
+  ${met("5 years of Python", "5 years of Python and FastAPI in production", open)}
+  ${met("PostgreSQL", "Designed and tuned PostgreSQL schemas for a billing service")}
+  ${met("Docker", "Packaged services with Docker Compose")}${met("English B2")}</ul></section>
+  <details class="fold nice"><summary>Nice to have (2)</summary></details></div>
+  <section class="tool"><h3>CV edits</h3><button class="primary">Tailor my CV</button></section>
+  <section class="tool"><h3>Cover letter</h3><button>Draft cover letter</button></section></main>${bottom}`;
+const edits = `${tabs()}<main class="view fresh"><section class="tool" style="margin-top:0"><h3>CV edits</h3><button>Tailor my CV</button>
+  <div class="tailor-edit"><p class="tailor-for meta">For: CI/CD pipelines</p><p class="meta">In your CV now</p><p class="tailor-text"><mark>maintained GitLab jobs for three backend teams</mark></p>
+  <p class="meta">Suggested</p><p class="tailor-text">Built and maintained GitLab CI/CD pipelines for three backend teams, with nightly builds</p><p class="small">Uses the ad's own words for the same work</p>
+  <div class="tailor-actions"><button>Copy</button><button class="text">Dismiss</button></div></div></section></main>${bottom}`;
+const waiting = `${tabs()}<main class="view"><div class="hero">${title}<p class="hero-wait">Comparing. Up to a minute</p><div class="bar waiting"><span></span></div></div>
+  <section id="setup"><div class="cv-box"><div class="cv-row"><span id="cvName">cv-2026.pdf</span><span class="cv-actions"><button class="text">Replace</button><button class="text">Remove CV</button></span></div></div></section></main>
+  <div class="bottom"><div class="action-row"><button class="primary wide" disabled aria-busy="true"><span class="spinner"></span>Analyzing</button></div></div>`;
+const first = (over) => `${tabs()}<main class="view"><div class="hero">${title}</div><div class="drop ${over ? "over" : ""}">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3-3 3 3"/></svg>
+  <h3>Add your CV to see your fit</h3><button class="primary">Choose your CV (PDF)</button></div></main>`;
+const job = (t, n, sub, status) => `<div class="saved"><span class="saved-title">${t}</span><span class="n">${n}</span><span class="arrow"></span><span class="sub small">${sub}</span><span class="end small">${status}</span></div>`;
+const jobs = `${tabs(1)}<main class="view"><div class="job-controls"><span class="select"><select><option>All</option></select></span><span class="select"><select><option>Date saved</option></select></span></div>
+  <div style="margin-top:16px">${job("Python Engineer", 81, "Mistral, 18 Dec 2026", "Interview")}${job("Senior Backend Developer", 70, "15 Dec 2026", "Applied")}${job("Platform Engineer, Payments and Billing", "–", "Infobip, 11 Dec 2026", "Saved")}</div>
+  <div class="list-actions"><button>Export CSV</button><button class="text bad">Delete all saved jobs</button></div></main>`;
+const none = `${tabs(1)}<main class="view"><div class="empty-jobs"><h3>No saved jobs yet</h3><p>${mark}<span>Press the bookmark on a job to keep it here</span></p></div></main>`;
+
+const screens = [["Result", result()], ["CV edits", edits], ["Analyzing", waiting], ["First run", first()], ["While dragging a PDF", first(1)], ["My jobs", jobs], ["My jobs, empty", none]];
+const figure = ([name, html], extra = "") => `<figure class="${extra}"><figcaption>${name}</figcaption><div class="panel">${html}</div></figure>`;
+document.getElementById("rows").innerHTML = ["light", "dark"].map((theme) => `<div class="row ${theme}">${figure(["Result, whole", result(1)], "full")}${screens.map((s) => figure(s)).join("")}</div>`).join("");
+document.getElementById("replay").addEventListener("click", () => {
+  for (const view of document.querySelectorAll(".fresh")) {
+    view.classList.remove("fresh"); void view.offsetWidth; view.classList.add("fresh");
+  }
+});
+</script>
+</body>
+</html>

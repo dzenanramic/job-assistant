@@ -20,16 +20,24 @@
     </nav>
 
     <main id="viewCurrent" class="view">
-        <div class="title-row">
-            <div id="job" role="status" hidden>
-                <div id="jobTitle"></div>
+        <!-- The job on screen: its title and, once analyzed, how well the CV fits. -->
+        <div id="hero" class="hero">
+            <div class="hero-title">
+                <div id="job" role="status" hidden>
+                    <div id="jobTitle"></div>
+                </div>
+                <button id="saveJob" type="button" hidden data-i18n-label="saveJob">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+                    </svg>
+                </button>
             </div>
-            <button id="saveJob" type="button" hidden data-i18n-label="saveJob">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
-                </svg>
-            </button>
+            <!-- How far to trust the score, so above it. -->
+            <div id="flags" role="status"></div>
+            <div id="score" role="status"></div>
+            <p id="waitText" role="status"></p>
+            <div id="waitBar" class="bar waiting" aria-hidden="true" hidden><span></span></div>
         </div>
         <div class="job-line">
             <span id="jobSite" class="small"></span>
@@ -90,34 +98,14 @@
 
         <div id="result" class="analysis" hidden></div>
 
-        <section id="tailor" class="tool" hidden>
-            <h3 data-i18n="tailorTitle"></h3>
-            <p class="small">
-                <span data-i18n="privacyNotice"></span>
-                <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
-            </p>
-            <button id="tailorButton" type="button" data-i18n="tailorButton"></button>
-            <p id="tailorStatus" class="small" role="status"></p>
-            <p id="tailorError" class="notice error" role="alert" hidden></p>
-            <div id="tailorResults"></div>
-        </section>
+        <!-- What can be made from the result. Each opens under the row. -->
+        <div class="draft-row">
+            <button id="tailorButton" type="button" hidden data-i18n="tailorButton"></button>
+            <button id="letterToggle" type="button" aria-controls="letter" aria-expanded="false" hidden
+                data-i18n="letterTitle"></button>
+        </div>
 
-        <!-- The suggestions, under CV edits. -->
-        <div id="tips" class="analysis" hidden></div>
-
-        <!-- In place of CV edits and the cover letter, on the free plan. -->
-        <section id="passOffer" class="tool" hidden>
-            <h3 data-i18n="passOfferTitle"></h3>
-            <p class="small" data-i18n="passOfferText"></p>
-            <button id="passOfferButton" type="button" data-i18n="planSee"></button>
-        </section>
-
-        <section id="letter" class="tool" hidden>
-            <h3 data-i18n="letterTitle"></h3>
-            <p class="small">
-                <span data-i18n="privacyNotice"></span>
-                <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
-            </p>
+        <section id="letter" data-i18n-label="letterTitle" hidden>
             <div class="letter-options">
                 <label><span data-i18n="letterTone"></span>
                     <span class="select"><select id="letterTone">
@@ -146,6 +134,24 @@
                 <p id="letterWarning" class="small" role="alert"></p>
             </div>
         </section>
+
+        <section id="tailor" class="tool" hidden>
+            <h3 data-i18n="tailorTitle"></h3>
+            <p id="tailorStatus" class="small" role="status"></p>
+            <p id="tailorError" class="notice error" role="alert" hidden></p>
+            <div id="tailorResults"></div>
+        </section>
+
+        <!-- The suggestions, under CV edits. -->
+        <div id="tips" class="analysis" hidden></div>
+
+        <!-- In place of the two buttons, on the free plan. -->
+        <section id="passOffer" class="tool" hidden>
+            <h3 data-i18n="passOfferTitle"></h3>
+            <p class="small" data-i18n="passOfferText"></p>
+            <button id="passOfferButton" type="button" data-i18n="planSee"></button>
+        </section>
+
     </main>
 
     <footer id="action" class="action">
@@ -158,10 +164,6 @@
             </div>
             <div id="planLineMeter"></div>
         </div>
-        <p id="privacyNotice" class="small">
-            <span data-i18n="privacyNotice"></span>
-            <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a>
-        </p>
         <div class="action-row">
             <button id="setupToggle" class="text" type="button" aria-controls="setup" aria-expanded="false"
                 hidden><span id="setupSummary"></span></button>
@@ -188,6 +190,13 @@
             </label>
         </div>
         <p id="jobCount" class="meta" role="status"></p>
+        <p id="emptyHint" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+                stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+            </svg>
+            <span data-i18n="saveFromJob"></span>
+        </p>
         <p id="jobsError" class="notice error" role="alert" hidden></p>
         <div id="jobList"></div>
         <div id="listActions" class="list-actions">

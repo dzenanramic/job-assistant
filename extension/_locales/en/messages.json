@@ -35,14 +35,23 @@
   "removeCv": {
     "message": "Remove CV"
   },
-  "privacyLink": {
-    "message": "Privacy"
-  },
   "save": {
     "message": "Save"
   },
   "resultLanguage": {
     "message": "Result language"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeAuto": {
+    "message": "Auto"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
   },
   "analyze": {
     "message": "Analyze"
@@ -227,6 +236,9 @@
   "noSavedJobs": {
     "message": "No saved jobs yet"
   },
+  "saveFromJob": {
+    "message": "Press the bookmark on a job to keep it here"
+  },
   "jobCount": {
     "message": "$1 of $2 jobs"
   },
@@ -366,19 +378,19 @@
     "message": "Your CV."
   },
   "pCv": {
-    "message": "The PDF is read in your browser. The file and its name are not sent anywhere. Its full text is sent when you click Analyze, Tailor my CV or Draft cover letter."
+    "message": "The PDF is read in your browser. The file and its name are not sent anywhere. Its full text is sent when you click Analyze, Tailor CV or Write draft."
   },
   "pPageLabel": {
     "message": "The job page."
   },
   "pPage": {
-    "message": "When you click Analyze, Tailor my CV, Draft cover letter or Save job, the extension reads the visible text of the active tab on a supported site (LinkedIn, Dzobs or HelloWorld) and tries to cut it down to the job ad. The cut is not exact: other text on the page, which can include names (yours or other people's), may be sent too. On LinkedIn it also reads the ad's title from the page, to label the result. Save job sends nothing anywhere."
+    "message": "When you click Analyze, Tailor CV, Write draft or Save job, the extension reads the visible text of the active tab on a supported site (LinkedIn, Dzobs or HelloWorld) and tries to cut it down to the job ad. The cut is not exact: other text on the page, which can include names (yours or other people's), may be sent too. On LinkedIn it also reads the ad's title from the page, to label the result. Save job sends nothing anywhere."
   },
   "pTabLabel": {
     "message": "The tab's address and title."
   },
   "pTab": {
-    "message": "While the side panel is open, the extension reads these for the active tab on LinkedIn, Dzobs and HelloWorld, to show which job you are looking at. It does not read the page's content until you click Analyze, Tailor my CV, Draft cover letter or Save job, and browsing sends nothing."
+    "message": "While the side panel is open, the extension reads these for the active tab on LinkedIn, Dzobs and HelloWorld, to show which job you are looking at. It does not read the page's content until you click Analyze, Tailor CV, Write draft or Save job, and browsing sends nothing."
   },
   "pContact": {
     "message": "Contact details are not removed. Your name, email address, phone number and street address are sent if they are in your CV. To keep them private, remove them before you upload the PDF."
@@ -390,10 +402,10 @@
     "message": "That server sends data to these outside providers, using the API keys of whoever set it up."
   },
   "pTypesafe": {
-    "message": "receives your CV text and the job page text to check them for prompt injection (instructions meant to manipulate the AI). It also receives the skills listed from your CV, the requirements listed from the job ad and the suggestions, to check that the suggestions are specific. When you click Tailor my CV or Draft cover letter, it receives the CV text, the job page text and the requirements again, for the same injection check."
+    "message": "receives your CV text and the job page text to check them for prompt injection (instructions meant to manipulate the AI). It also receives the skills listed from your CV, the requirements listed from the job ad and the suggestions, to check that the suggestions are specific. When you click Tailor CV or Write draft, it receives the CV text, the job page text and the requirements again, for the same injection check."
   },
   "pDeepseek": {
-    "message": "receives your CV text to list your skills and the job page text to list the job's requirements. It then receives your full CV text again, with both lists, to judge each requirement and quote the part of your CV that meets it. If the suggestions are too general, it receives your full CV text once more to write better ones. When you click Tailor my CV, it receives your full CV text, the job page text and the requirements your CV at least partly meets, to suggest edits. When you click Draft cover letter, it receives your full CV text, the job page text and the requirements your CV meets, to write the draft. If you have set job preferences, it receives the job page text once more when you click Analyze, to read the job's conditions; it does not receive the preferences."
+    "message": "receives your CV text to list your skills and the job page text to list the job's requirements. It then receives your full CV text again, with both lists, to judge each requirement and quote the part of your CV that meets it. If the suggestions are too general, it receives your full CV text once more to write better ones. When you click Tailor CV, it receives your full CV text, the job page text and the requirements your CV at least partly meets, to suggest edits. When you click Write draft, it receives your full CV text, the job page text and the requirements your CV meets, to write the draft. If you have set job preferences, it receives the job page text once more when you click Analyze, to read the job's conditions; it does not receive the preferences."
   },
   "pRejected": {
     "message": "If the CV or the job text fails the injection check, nothing is sent to DeepSeek."
@@ -408,7 +420,7 @@
     "message": "the CV text and file name, in the extension's session storage, so they survive closing the side panel. They are cleared when the browser closes and are not written to disk by the extension. Keeping the CV across browser restarts would mean storing it on disk, so the extension does not."
   },
   "pBrowserResults": {
-    "message": "the last 30 analysis results, in the same session storage. Each is kept with the job's title, its address (on LinkedIn, the job number), any warnings about reading the page, and a fingerprint (hash) of the CV used. An analysis includes short quotes copied from your CV. The edits from Tailor my CV, which contain lines of your CV, are kept only in the side panel's memory and are gone when it closes or you remove the CV. A cover letter draft is kept the same way, unless the job is saved."
+    "message": "the last 30 analysis results, in the same session storage. Each is kept with the job's title, its address (on LinkedIn, the job number), any warnings about reading the page, and a fingerprint (hash) of the CV used. An analysis includes short quotes copied from your CV. The edits from Tailor CV, which contain lines of your CV, are kept only in the side panel's memory and are gone when it closes or you remove the CV. A cover letter draft is kept the same way, unless the job is saved."
   },
   "pDiskLabel": {
     "message": "On your disk, only for jobs you save:"
@@ -495,7 +507,7 @@
     "message": "privacy policy"
   },
   "tailorButton": {
-    "message": "Tailor my CV"
+    "message": "Tailor CV"
   },
   "tailorWorking": {
     "message": "Looking for edits"
@@ -561,7 +573,7 @@
     "message": "Cover letter"
   },
   "letterButton": {
-    "message": "Draft cover letter"
+    "message": "Write draft"
   },
   "letterRegenerate": {
     "message": "Regenerate"
@@ -619,9 +631,6 @@
   },
   "checkCv": {
     "message": "Check the text"
-  },
-  "privacyNotice": {
-    "message": "Sent to TypeSafe and DeepSeek."
   },
   "saveHint": {
     "message": "Saved on this computer"

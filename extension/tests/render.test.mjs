@@ -81,6 +81,42 @@ test("every must-have is a card, missing first, then partly met and met", () => 
   assert.deepEqual(texts(root, ".counts"), ["1 of 3 must-haves"]);
 });
 
+test("a met row is closed and holds its quote; without a quote it does not open", () => {
+  const root = draw({
+    ...base,
+    requirements: [
+      requirement("Python", "must_have", "met", "5 years of Python"),
+      requirement("English", "must_have", "met"),
+    ],
+  });
+  const [quoted, bare] = root.querySelectorAll(".met-row");
+
+  assert.equal(quoted.querySelector("details").open, false);
+  assert.deepEqual(texts(quoted, "summary .requirement-text"), ["Python"]);
+  assert.deepEqual(texts(quoted, "summary .requirement-status"), ["Met"]);
+  assert.deepEqual(texts(quoted, "mark"), ["5 years of Python"]);
+  assert.equal(bare.querySelector("details, summary, mark"), null);
+  assert.deepEqual(texts(bare, ".requirement-status"), ["Met"]);
+});
+
+test("the score and the flags can be left out", () => {
+  const result = {
+    ...base,
+    flags: ["possible_prompt_injection"],
+    requirements: many(1, "met"),
+  };
+  const root = draw(result, { score: false, flags: false });
+
+  assert.equal(root.querySelector(".score, .bar, .counts, .notice"), null);
+  assert.equal(root.querySelectorAll(".card").length, 1);
+  // with no score at all, that is still said
+  assert.ok(
+    texts(draw({ ...base, requirements: [] }, { score: false }), "h3").includes(
+      "No score",
+    ),
+  );
+});
+
 test("nice-to-haves are closed behind one row", () => {
   const root = draw({
     ...base,

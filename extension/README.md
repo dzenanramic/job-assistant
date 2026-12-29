@@ -21,7 +21,7 @@ Run from `extension/` with Node 24:
 
 `tokens.css` holds the colors, controls and the look of an analysis; `popup.css` the panel's layout.
 `web/public/` has an identical copy of `tokens.css` and `fonts/`, so change both (a web test compares
-them). Green means "yours" (a line from your CV, a requirement you meet) or the next thing to press.
+them). Blue is the next thing to press; green, amber and red say whether a requirement is met.
 The font is Instrument Sans, under the [SIL OFL](fonts/OFL.txt). The reasoning is in
 [docs/ui-redesign-v2.md](../docs/ui-redesign-v2.md).
 

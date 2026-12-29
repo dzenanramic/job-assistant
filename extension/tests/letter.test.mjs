@@ -19,6 +19,11 @@ const fakeElement = (tag) => ({
   addEventListener(name, listener) {
     this.listeners[name] = listener;
   },
+  attributes: {},
+  prepend() {},
+  setAttribute(name, value) {
+    this.attributes = { ...this.attributes, [name]: value };
+  },
   fire(name) {
     return this.listeners[name]?.();
   },
@@ -32,7 +37,7 @@ const response = (letter = DRAFT) => ({ letter, removed: [], flagged: [] });
 
 const setup = () => {
   const names = [
-    "section", "tone", "length", "button", "status", "error", "draft",
+    "section", "toggle", "tone", "length", "button", "status", "error", "draft",
     "text", "removed", "removedList", "flagged", "copyButton", "warning",
   ];
   const elements = Object.fromEntries(
@@ -75,6 +80,28 @@ test("the options are sent and the draft is editable text", async () => {
   assert.equal(elements.draft.hidden, false);
   assert.equal(elements.button.textContent, "Regenerate");
   assert.deepEqual(saved, [["job-a", DRAFT]]);
+});
+
+test("the letter is closed until its button is pressed, and for each new job", () => {
+  const { elements, letter } = setup();
+  letter.show(context());
+  assert.equal(elements.toggle.hidden, false);
+  assert.equal(elements.section.hidden, true);
+
+  elements.toggle.fire("click");
+  assert.equal(elements.section.hidden, false);
+  assert.equal(elements.toggle.attributes["aria-expanded"], "true");
+  // a redraw of the panel leaves it open
+  letter.show(context());
+  assert.equal(elements.section.hidden, false);
+
+  letter.close();
+  assert.equal(elements.section.hidden, true);
+  elements.toggle.fire("click");
+  letter.show(context({ key: "b" }));
+  assert.equal(elements.section.hidden, true);
+  letter.show(null);
+  assert.equal(elements.toggle.hidden, true);
 });
 
 test("regenerating asks before replacing the user's edits", async () => {

@@ -35,7 +35,7 @@ to DeepSeek.
 
 You need:
 
-- Chrome 119 or newer
+- Chrome 123 or newer
 - [`uv`](https://docs.astral.sh/uv/) (Python 3.10 or newer), or Docker with Compose
 - A [DeepSeek](https://platform.deepseek.com/) API key and a [TypeSafe](https://typesafe.ai/) API
   key. Analyses are paid calls on your accounts.
@@ -166,7 +166,7 @@ What is **not**:
 - Saved jobs are stored unencrypted in your browser profile.
 - The backend has no persistent storage.
 
-[The privacy page](extension/privacy.html), also linked from the side panel, lists what is read,
+[The privacy page](extension/privacy.html) lists what is read,
 sent and stored.
 
 ## Roadmap

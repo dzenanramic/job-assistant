@@ -11,6 +11,7 @@ body {
   min-height: 100vh;
   font-size: 13px;
   line-height: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .view {
@@ -33,7 +34,7 @@ h3 {
 }
 
 .meta {
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .small:empty,
@@ -42,7 +43,16 @@ h3 {
 }
 
 label > span:first-child {
-  color: var(--text-3);
+  color: var(--text-2);
+}
+
+button {
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease),
+    color 150ms var(--ease), transform 150ms var(--ease);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 /* ---------- Tabs ---------- */
@@ -60,13 +70,14 @@ label > span:first-child {
   /* equal shares of the width: halves, or thirds with Plan */
   flex: 1;
   min-height: 44px;
+  font-size: 16px;
   margin-bottom: -1px;
   padding: 0;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: none;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .tabs button:hover:not(:disabled) {
@@ -85,32 +96,117 @@ label > span:first-child {
 
 /* ---------- The job on screen ---------- */
 
-#jobTitle {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 24px;
-  text-wrap: pretty;
-}
-
-.title-row {
+.hero-title {
   display: flex;
   align-items: flex-start;
   gap: 12px;
 }
 
-.title-row > #job {
+.hero-title > #job {
   flex: 1;
   min-width: 0;
+}
+
+#jobTitle {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+  text-wrap: pretty;
 }
 
 /* an icon alone: its name is in the label and the tooltip */
 #saveJob {
   flex: none;
-  width: 24px;
-  min-height: 24px;
+  width: 32px;
+  min-height: 32px;
   margin: 0 0 0 auto;
   padding: 0;
-  border-radius: 6px;
+}
+
+/* Only a job stands out, as a solid block. */
+.hero.job {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--hero);
+  color: var(--on-hero);
+}
+
+.job .hero-title > #job {
+  /* the first line of the title, level with the middle of the button */
+  padding-top: 3px;
+}
+
+.job #saveJob {
+  border-color: transparent;
+  background: rgb(255 255 255 / 14%);
+  color: inherit;
+}
+
+.job #saveJob:hover:not(:disabled) {
+  background: rgb(255 255 255 / 24%);
+}
+
+.job #saveJob:focus-visible {
+  outline-color: var(--on-hero);
+}
+
+#flags .notice,
+#score .score-line,
+#waitText:not(:empty) {
+  margin-top: 12px;
+}
+
+#waitText:not(:empty) {
+  margin-top: 16px;
+}
+
+/* The previous score, while a new one is made or after the CV changed. */
+#score.busy {
+  opacity: 0.5;
+}
+
+/* The waiting bar takes its place. */
+#score:has(~ #waitBar:not([hidden])) .bar {
+  display: none;
+}
+
+.hero .counts {
+  color: inherit;
+}
+
+.hero .bar {
+  margin: 8px 0 0;
+  background: color-mix(in srgb, var(--on-hero) 25%, transparent);
+}
+
+.hero .bar span {
+  border-radius: 4px;
+  background: var(--on-hero);
+}
+
+/* popup.js fills it, by the time passed. */
+.bar.waiting span {
+  width: 0;
+}
+
+.score-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.score strong {
+  font-size: 48px;
+  /* a large number reads better with its own widths */
+  font-variant-numeric: normal;
+  line-height: 48px;
+}
+
+.score-line + .bar {
+  margin-top: 8px;
 }
 
 .job-line {
@@ -145,13 +241,13 @@ label > span:first-child {
 
 /* ---------- First run ---------- */
 
-/* In the middle of the empty panel, so that it is the first thing seen. */
+/* The one thing to do without a CV. A PDF can also be dropped on it. */
 #example {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  margin-top: 48px;
+  margin-top: 24px;
   padding: 32px 20px;
   border: 2px dashed var(--action);
   border-radius: 12px;
@@ -159,13 +255,18 @@ label > span:first-child {
   text-align: center;
 }
 
+#example.over {
+  border-style: solid;
+  background: var(--raised);
+}
+
 #example svg {
   color: var(--action);
 }
 
 #example h3 {
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 20px;
+  line-height: 26px;
   text-wrap: balance;
 }
 
@@ -181,6 +282,7 @@ label > span:first-child {
 }
 
 .cv-box {
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
@@ -201,7 +303,7 @@ label > span:first-child {
 
 .cv-row svg {
   flex: none;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .cv-row #cvName {
@@ -236,17 +338,82 @@ label > span:first-child {
 
 /* ---------- Result ---------- */
 
-#result {
+/* The first thing under the job, a heading or a line, keeps its distance. */
+#result > :first-child {
   margin-top: 24px;
 }
 
-#result.enter {
+/* The previous result, while a new one is made or after the CV changed. */
+#result.busy {
+  opacity: 0.5;
+}
+
+/* What you meet: one row. */
+.met-row {
+  padding: 0;
+}
+
+.met-row summary,
+.met-row .plain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px 10px 12px;
+  border-radius: 12px;
+}
+
+/* a check */
+.met-row summary::before,
+.met-row .plain::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 11px;
+  margin: -4px 3px 0 4px;
+  border: solid var(--on-yours);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.met-row .requirement-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.met-row summary::after {
+  flex: none;
+  margin-top: -3px;
+}
+
+.met-row [open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.met-row .have {
+  padding: 0 12px 12px;
+}
+
+.met-row .have-head {
+  margin: 0;
+}
+
+/* ---------- A new result ---------- */
+
+.fresh #result,
+.fresh #score {
   animation: enter 250ms var(--ease);
 }
 
-/* The previous result, while a new one is made. */
-#result.busy {
-  opacity: 0.5;
+.fresh #score .bar span {
+  transform-origin: left;
+  animation: fill 600ms var(--ease) backwards;
+}
+
+.fresh #result mark {
+  animation: sweep 600ms 250ms var(--ease) backwards;
 }
 
 @keyframes enter {
@@ -256,10 +423,50 @@ label > span:first-child {
   }
 }
 
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}
+
 /* ---------- CV edits and cover letter ---------- */
 
 .tool {
   margin-top: 28px;
+}
+
+/* Tailor CV and Cover letter, side by side. */
+.draft-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+/* neither is offered: no gap is left for them */
+.draft-row:not(:has(> button:not([hidden]))) {
+  display: none;
+}
+
+#letterToggle[aria-expanded="true"]::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 3px;
+  border: solid currentcolor;
+  border-width: 1.5px 0 0 1.5px;
+  transform: rotate(45deg);
+}
+
+#tips {
+  margin-top: 12px;
 }
 
 .tool .small,
@@ -329,6 +536,20 @@ label > span:first-child {
 
 #tailorResults h3 {
   margin: 24px 0 8px;
+}
+
+#letter > button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+#letterCopy {
+  width: 100%;
+}
+
+#letter > [role="status"]:not(:empty),
+#letter > .notice {
+  margin-top: 8px;
 }
 
 .letter-options {
@@ -443,10 +664,24 @@ label > span:first-child {
 
 #viewJobs.empty #jobCount {
   margin: 32px 0 0;
-  color: var(--text-2);
-  font-size: 18px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 500;
   line-height: 26px;
   text-wrap: pretty;
+}
+
+#emptyHint {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
+#emptyHint svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--action);
 }
 
 .saved-job {
@@ -460,15 +695,25 @@ label > span:first-child {
 
 .saved-job > summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 16px;
+  grid-template-columns: minmax(0, 1fr) auto 12px;
+  gap: 2px 8px;
   padding: 12px;
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
 
+/* the arrow that says the card opens */
 .saved-job > summary::after {
-  display: none;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  place-self: center;
+  margin-top: -3px;
+}
+
+.saved-job[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
 }
 
 .saved-job > summary:hover {
@@ -482,7 +727,7 @@ label > span:first-child {
 }
 
 .saved-score {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 20px;
   text-align: right;
@@ -500,7 +745,7 @@ label > span:first-child {
 }
 
 .saved-score.none {
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .saved-body {
@@ -514,6 +759,10 @@ label > span:first-child {
 
 .saved-body label > :last-child {
   margin-top: 4px;
+}
+
+.saved-body .score-line {
+  color: var(--text);
 }
 
 .saved-body > .analysis {
@@ -605,6 +854,7 @@ label > span:first-child {
 
 #planOffer {
   padding: 12px;
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }

@@ -9,7 +9,7 @@
     content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src http://127.0.0.1:8000; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Job Assistant</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%231f6652'/%3E%3Cpath d='M3 3h7v2H3zM3 11h8v2H3z' fill='%23fff'/%3E%3Crect x='2' y='6' width='12' height='4' rx='.8' fill='%23e1f0ea'/%3E%3Cpath d='M3 7h9v2H3z' fill='%231b5a48'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%232563eb'/%3E%3Cpath d='M3 3h7v2H3zM3 11h8v2H3z' fill='%23fff'/%3E%3Crect x='2' y='6' width='12' height='4' rx='.8' fill='%23dbeafe'/%3E%3Cpath d='M3 7h9v2H3z' fill='%231d4ed8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
@@ -75,20 +75,6 @@
         </section>
 
         <div class="send">
-          <div class="hint privacy">
-            <p>Sent to TypeSafe and DeepSeek.</p>
-            <details class="fold">
-              <summary>Privacy</summary>
-              <p>
-              Your CV and the job ad are sent to the Job Assistant server, which sends them to TypeSafe
-              and DeepSeek. An uploaded file is read on the server, and its text is kept in the server's
-              memory for up to 1 hour; Remove CV deletes it sooner. To limit use, the server gives this
-              page a random access token, without sign-up, and counts requests under it and under your
-              IP address. If the server charges for analyses, it also stores how many were used this week or month
-              and checks a pass key with Polar, which sells the pass. This page stores nothing in your browser.
-              </p>
-            </details>
-          </div>
           <div class="go">
             <label for="language">Result language</label>
             <span class="select"><select id="language">

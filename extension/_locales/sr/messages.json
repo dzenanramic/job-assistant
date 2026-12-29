@@ -35,14 +35,23 @@
   "removeCv": {
     "message": "Ukloni CV"
   },
-  "privacyLink": {
-    "message": "Privatnost"
-  },
   "save": {
     "message": "Sačuvaj"
   },
   "resultLanguage": {
     "message": "Jezik rezultata"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Automatski"
+  },
+  "themeLight": {
+    "message": "Svetla"
+  },
+  "themeDark": {
+    "message": "Tamna"
   },
   "analyze": {
     "message": "Analiziraj"
@@ -227,6 +236,9 @@
   "noSavedJobs": {
     "message": "Još nema sačuvanih poslova"
   },
+  "saveFromJob": {
+    "message": "Pritisnite obeleživač uz posao i ostaće ovde"
+  },
   "jobCount": {
     "message": "Poslovi: $1 od $2"
   },
@@ -366,19 +378,19 @@
     "message": "Vaš CV."
   },
   "pCv": {
-    "message": "PDF se čita u vašem pregledaču. Datoteka i njen naziv se nigde ne šalju. Ceo tekst se šalje kada kliknete na Analiziraj, Prilagodi moj CV ili Sastavi propratno pismo."
+    "message": "PDF se čita u vašem pregledaču. Datoteka i njen naziv se nigde ne šalju. Ceo tekst se šalje kada kliknete na Analiziraj, Prilagodi CV ili Napiši nacrt."
   },
   "pPageLabel": {
     "message": "Stranica sa oglasom."
   },
   "pPage": {
-    "message": "Kada kliknete na Analiziraj, Prilagodi moj CV, Sastavi propratno pismo ili Sačuvaj posao, ekstenzija čita vidljivi tekst aktivne kartice na podržanom sajtu (LinkedIn, Dzobs ili HelloWorld) i pokušava da ga skrati na sam oglas. Rez nije precizan: može se poslati i drugi tekst sa stranice, koji može sadržati imena (vaše ili tuđa). Na LinkedInu sa stranice čita i naslov oglasa radi označavanja rezultata. Sačuvaj posao ništa nigde ne šalje."
+    "message": "Kada kliknete na Analiziraj, Prilagodi CV, Napiši nacrt ili Sačuvaj posao, ekstenzija čita vidljivi tekst aktivne kartice na podržanom sajtu (LinkedIn, Dzobs ili HelloWorld) i pokušava da ga skrati na sam oglas. Rez nije precizan: može se poslati i drugi tekst sa stranice, koji može sadržati imena (vaše ili tuđa). Na LinkedInu sa stranice čita i naslov oglasa radi označavanja rezultata. Sačuvaj posao ništa nigde ne šalje."
   },
   "pTabLabel": {
     "message": "Adresa i naslov kartice."
   },
   "pTab": {
-    "message": "Dok je bočni panel otvoren, ekstenzija ih čita za aktivnu karticu na LinkedInu, Dzobsu i HelloWorldu kako bi prikazala koji oglas gledate. Sadržaj stranice ne čita dok ne kliknete na Analiziraj, Prilagodi moj CV, Sastavi propratno pismo ili Sačuvaj posao, a samo pregledanje ništa ne šalje."
+    "message": "Dok je bočni panel otvoren, ekstenzija ih čita za aktivnu karticu na LinkedInu, Dzobsu i HelloWorldu kako bi prikazala koji oglas gledate. Sadržaj stranice ne čita dok ne kliknete na Analiziraj, Prilagodi CV, Napiši nacrt ili Sačuvaj posao, a samo pregledanje ništa ne šalje."
   },
   "pContact": {
     "message": "Kontakt podaci se ne uklanjaju. Vaše ime, adresa e-pošte, broj telefona i kućna adresa šalju se ako su u CV-ju. Ako želite da ostanu privatni, uklonite ih pre učitavanja PDF-a."
@@ -390,10 +402,10 @@
     "message": "Taj server šalje podatke ovim spoljnim pružaocima usluga, koristeći API ključeve osobe koja ga je postavila."
   },
   "pTypesafe": {
-    "message": "prima tekst vašeg CV-ja i stranice sa oglasom radi provere na prompt injection (uputstva kojima se pokušava manipulisati veštačkom inteligencijom). Prima i spisak veština iz CV-ja, spisak zahteva iz oglasa i predloge, kako bi proverio da li su predlozi konkretni. Kada kliknete na Prilagodi moj CV ili Sastavi propratno pismo, ponovo prima tekst CV-ja, stranice sa oglasom i zahteve radi iste provere."
+    "message": "prima tekst vašeg CV-ja i stranice sa oglasom radi provere na prompt injection (uputstva kojima se pokušava manipulisati veštačkom inteligencijom). Prima i spisak veština iz CV-ja, spisak zahteva iz oglasa i predloge, kako bi proverio da li su predlozi konkretni. Kada kliknete na Prilagodi CV ili Napiši nacrt, ponovo prima tekst CV-ja, stranice sa oglasom i zahteve radi iste provere."
   },
   "pDeepseek": {
-    "message": "prima tekst vašeg CV-ja radi spiska veština i tekst stranice sa oglasom radi spiska zahteva. Zatim ponovo prima ceo tekst CV-ja, sa oba spiska, kako bi ocenio svaki zahtev i citirao deo CV-ja koji ga ispunjava. Ako su predlozi previše uopšteni, ceo tekst CV-ja prima još jednom kako bi napisao bolje. Kada kliknete na Prilagodi moj CV, prima ceo tekst CV-ja, stranice sa oglasom i zahteve koje CV bar delimično ispunjava, kako bi predložio izmene. Kada kliknete na Sastavi propratno pismo, prima ceo tekst CV-ja, stranice sa oglasom i zahteve koje CV ispunjava, kako bi napisao nacrt. Ako ste podesili želje za posao, kada kliknete na Analiziraj još jednom prima tekst stranice sa oglasom radi čitanja uslova posla; same želje ne prima."
+    "message": "prima tekst vašeg CV-ja radi spiska veština i tekst stranice sa oglasom radi spiska zahteva. Zatim ponovo prima ceo tekst CV-ja, sa oba spiska, kako bi ocenio svaki zahtev i citirao deo CV-ja koji ga ispunjava. Ako su predlozi previše uopšteni, ceo tekst CV-ja prima još jednom kako bi napisao bolje. Kada kliknete na Prilagodi CV, prima ceo tekst CV-ja, stranice sa oglasom i zahteve koje CV bar delimično ispunjava, kako bi predložio izmene. Kada kliknete na Napiši nacrt, prima ceo tekst CV-ja, stranice sa oglasom i zahteve koje CV ispunjava, kako bi napisao nacrt. Ako ste podesili želje za posao, kada kliknete na Analiziraj još jednom prima tekst stranice sa oglasom radi čitanja uslova posla; same želje ne prima."
   },
   "pRejected": {
     "message": "Ako CV ili tekst oglasa ne prođe proveru, DeepSeeku se ništa ne šalje."
@@ -408,7 +420,7 @@
     "message": "tekst CV-ja i naziv datoteke, u skladištu sesije ekstenzije, pa ostaju i posle zatvaranja bočnog panela. Brišu se zatvaranjem pregledača i ekstenzija ih ne upisuje na disk. Čuvanje CV-ja posle ponovnog pokretanja značilo bi upisivanje na disk, pa ekstenzija to ne radi."
   },
   "pBrowserResults": {
-    "message": "poslednjih 30 rezultata analize, u istom skladištu sesije. Uz svaki se čuvaju naziv posla, adresa (na LinkedInu broj oglasa), upozorenja o čitanju stranice i otisak (hash) korišćenog CV-ja. Analiza sadrži kratke citate prepisane iz CV-ja. Izmene iz opcije Prilagodi moj CV, koje sadrže redove CV-ja, čuvaju se samo u memoriji bočnog panela i nestaju kada se on zatvori ili kada uklonite CV. Nacrt propratnog pisma čuva se na isti način, osim ako je posao sačuvan."
+    "message": "poslednjih 30 rezultata analize, u istom skladištu sesije. Uz svaki se čuvaju naziv posla, adresa (na LinkedInu broj oglasa), upozorenja o čitanju stranice i otisak (hash) korišćenog CV-ja. Analiza sadrži kratke citate prepisane iz CV-ja. Izmene iz opcije Prilagodi CV, koje sadrže redove CV-ja, čuvaju se samo u memoriji bočnog panela i nestaju kada se on zatvori ili kada uklonite CV. Nacrt propratnog pisma čuva se na isti način, osim ako je posao sačuvan."
   },
   "pDiskLabel": {
     "message": "Na vašem disku, samo za poslove koje sačuvate:"
@@ -495,7 +507,7 @@
     "message": "politika privatnosti"
   },
   "tailorButton": {
-    "message": "Prilagodi moj CV"
+    "message": "Prilagodi CV"
   },
   "tailorWorking": {
     "message": "Traženje izmena"
@@ -561,7 +573,7 @@
     "message": "Propratno pismo"
   },
   "letterButton": {
-    "message": "Sastavi propratno pismo"
+    "message": "Napiši nacrt"
   },
   "letterRegenerate": {
     "message": "Sastavi ponovo"
@@ -619,9 +631,6 @@
   },
   "checkCv": {
     "message": "Proveri tekst"
-  },
-  "privacyNotice": {
-    "message": "Šalje se TypeSafeu i DeepSeeku."
   },
   "saveHint": {
     "message": "Sačuvano na ovom računaru"

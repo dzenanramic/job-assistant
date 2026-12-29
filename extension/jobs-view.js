@@ -23,6 +23,7 @@ const filterSelect = document.getElementById("filterStatus");
 const sortSelect = document.getElementById("sortJobs");
 const list = document.getElementById("jobList");
 const countLine = document.getElementById("jobCount");
+const emptyHint = document.getElementById("emptyHint");
 const listError = document.getElementById("jobsError");
 const exportButton = document.getElementById("exportCsv");
 const deleteAllButton = document.getElementById("deleteAll");
@@ -271,7 +272,12 @@ const createItem = (key) => {
     item.record = record;
     if (!changed) return;
     heading.textContent = record.title.trim() || t("untitledJob");
-    company.textContent = record.company.trim();
+    company.textContent = [
+      record.company.trim(),
+      record.savedAt && date(record.savedAt),
+    ]
+      .filter(Boolean)
+      .join(", ");
     status.textContent = statusLabel(record.status);
     const scored = record.score !== null;
     score.classList.toggle("none", !scored);
@@ -336,6 +342,7 @@ export const renderJobs = async () => {
   // Nothing to filter, sort, export or delete.
   controls.hidden = listActions.hidden = !jobs.length;
   view.classList.toggle("empty", !jobs.length);
+  emptyHint.hidden = !!jobs.length;
 };
 
 // Shows the list with this job open, whatever the filter was.

@@ -13,7 +13,12 @@ import { createLetter } from "./letter.js";
 import { createTailor } from "./tailor.js";
 import { ExtractError, prepareJobText } from "./text-utils.js";
 import { extractPdfText } from "./file-utils.js";
-import { analysisNodes, tipsNodes } from "./render.js";
+import {
+  analysisNodes,
+  flagNodes,
+  scoreNodes,
+  tipsNodes,
+} from "./render.js";
 import { scoreOf } from "./requirements.js";
 import { readCv } from "./cv.js";
 import {
@@ -46,6 +51,12 @@ const resultDiv = document.getElementById("result");
 const tipsDiv = document.getElementById("tips");
 const errorDiv = document.getElementById("error");
 const jobDiv = document.getElementById("job");
+const hero = document.getElementById("hero");
+const flagsDiv = document.getElementById("flags");
+const scoreDiv = document.getElementById("score");
+const waitText = document.getElementById("waitText");
+const waitBar = document.getElementById("waitBar");
+const waitFill = waitBar.firstElementChild;
 const jobTitleDiv = document.getElementById("jobTitle");
 const jobSiteDiv = document.getElementById("jobSite");
 const outdatedNote = document.getElementById("outdated");
@@ -75,7 +86,6 @@ const planLineMeter = document.getElementById("planLineMeter");
 const planLineText = document.getElementById("planLineText");
 
 const actionBar = document.getElementById("action");
-const privacyNotice = document.getElementById("privacyNotice");
 const example = document.getElementById("example");
 const setup = document.getElementById("setup");
 const setupToggle = document.getElementById("setupToggle");
@@ -102,6 +112,7 @@ const tailor = createTailor({
 const letter = createLetter({
   elements: {
     section: document.getElementById("letter"),
+    toggle: document.getElementById("letterToggle"),
     tone: document.getElementById("letterTone"),
     length: document.getElementById("letterLength"),
     button: document.getElementById("letterButton"),
@@ -119,6 +130,11 @@ const letter = createLetter({
   // Does nothing unless the job is saved.
   persist: (jobKey, coverLetter) => updateJob(jobKey, { coverLetter }),
 });
+
+// CV edits open under the row, so the letter makes room for them.
+document
+  .getElementById("tailorButton")
+  .addEventListener("click", () => letter.close());
 
 const plan = createPlan({
   elements: {
@@ -166,8 +182,24 @@ let cvText = "";
 let readingCv = false;
 // Whether the CV and language are shown above a result.
 let setupOpen = false;
-// The result on screen, so that it is drawn, and fades in, only when it changes.
+// The result on screen, so that it is drawn, and announced, only when it changes.
 let drawnResult = "";
+// The job whose new result has not been shown yet. Only that one is animated.
+let freshKey;
+let freshTimer;
+// How far an analysis probably is. Nothing is reported while it runs, so the bar
+// goes by the usual time, slows down, and stays short of full until the reply.
+const WAIT_MS = 45_000;
+const WAIT_STEPS = [
+  { width: "0%" },
+  { width: "45%", offset: 0.25 },
+  { width: "75%", offset: 0.55 },
+  { width: "95%" },
+];
+const FINISH_MS = 300;
+let waitAnimation;
+// The analysis whose bar is on screen.
+let waitingFor;
 // Bumped on every selection, so a slower, older parse or restore is ignored.
 let cvVersion = 0;
 
@@ -266,18 +298,36 @@ const letterContext = (job, entry, saved) => {
   };
 };
 
+// Unchanged content is left alone, so that open rows stay open and nothing is
+// announced twice.
 const drawResult = (result) => {
   const drawn = result ? JSON.stringify(result) : "";
   if (drawn === drawnResult) return;
   drawnResult = drawn;
+  flagsDiv.replaceChildren(...flagNodes(document, result?.flags));
+  scoreDiv.replaceChildren(...(result ? scoreNodes(document, result) : []));
   resultDiv.replaceChildren(
-    ...(result ? analysisNodes(document, result, { tips: false }) : []),
+    ...(result
+      ? analysisNodes(document, result, {
+          tips: false,
+          score: false,
+          flags: false,
+        })
+      : []),
   );
   tipsDiv.replaceChildren(...tipsNodes(document, result?.suggestions));
-  // Removing the class and reading a size restarts the animation.
-  resultDiv.classList.remove("enter");
-  void resultDiv.offsetWidth;
-  resultDiv.classList.add("enter");
+};
+
+// The fade, the bar and the marker play once. The class goes afterwards, as they
+// would start over whenever the view is shown again.
+const animateResult = () => {
+  const view = views.current;
+  clearTimeout(freshTimer);
+  // Removing the class and reading a size restarts the animations.
+  view.classList.remove("fresh");
+  void view.offsetWidth;
+  view.classList.add("fresh");
+  freshTimer = setTimeout(() => view.classList.remove("fresh"), 900);
 };
 
 // The one place that decides what is shown about a job. Everything is looked up
@@ -302,6 +352,8 @@ const render = async () => {
   const title = entry?.title ?? running?.title ?? job?.title;
   jobDiv.hidden = false;
   show(jobTitleDiv, title ?? t("noJobPage"));
+  // Only a job stands out.
+  hero.classList.toggle("job", !!job);
   show(jobSiteDiv, job ? "" : UNSUPPORTED_PAGE);
 
   // Before a result the page is about the CV, after it about the result.
@@ -313,8 +365,6 @@ const render = async () => {
   setupToggle.hidden = !cvText || !entry;
   setupToggle.setAttribute("aria-expanded", String(open));
   setupSummary.textContent = cvName.textContent;
-  // Before every send, so also under a result.
-  privacyNotice.hidden = !cvText;
 
   chooseCvButton.hidden = !!cvText;
   chooseCvButton.disabled = readingCv;
@@ -330,8 +380,20 @@ const render = async () => {
     : entry
       ? t("analyzeAgain")
       : t("analyze");
-  const message = running?.message ?? (readingCv ? t("readingCv") : "");
+  const message = readingCv ? t("readingCv") : "";
   if (statusDiv.textContent !== message) statusDiv.textContent = message;
+  const waiting = running?.message ?? "";
+  if (waitText.textContent !== waiting) waitText.textContent = waiting;
+  waitBar.hidden = !running;
+  waitingFor = running;
+  if (running) {
+    // Set from the start time, so that switching tabs or jobs doesn't restart it.
+    waitAnimation ??= waitFill.animate(WAIT_STEPS, {
+      duration: WAIT_MS,
+      fill: "forwards",
+    });
+    waitAnimation.currentTime = Date.now() - running.started;
+  }
 
   saveButton.hidden = !job || !!saved;
   saveHint.hidden = !saved || saved.key !== firstSaved;
@@ -372,7 +434,28 @@ const render = async () => {
   drawResult(entry?.result);
   resultDiv.hidden = !entry;
   tipsDiv.hidden = !entry || !tipsDiv.hasChildNodes();
-  resultDiv.classList.toggle("busy", !!running);
+  // An old result, while a new one is made or after the CV changed.
+  const old = !!running || !!entry?.outdated;
+  resultDiv.classList.toggle("busy", old);
+  scoreDiv.classList.toggle("busy", old);
+
+  if (entry && !running && job.key === freshKey && !views.current.hidden) {
+    freshKey = undefined;
+    animateResult();
+  }
+};
+
+// The reply is here: the bar runs to the end before the result takes its place.
+// Returns what puts the bar back.
+const finishWait = async (running) => {
+  if (waitingFor !== running || views.current.hidden) return () => {};
+  const end = waitFill.animate([{ width: "100%" }], {
+    duration: FINISH_MS,
+    fill: "forwards",
+  });
+  // A timer, as an animation that is not on screen may never report its end.
+  await new Promise((resolve) => setTimeout(resolve, FINISH_MS + 100));
+  return () => end.cancel();
 };
 
 const showError = (message) => {
@@ -473,6 +556,7 @@ const handleExtract = async () => {
     title: job.title,
     message: t("extracting"),
     warnings: [],
+    started: Date.now(),
   };
   pending.set(job.key, running);
   jobErrors.delete(job.key);
@@ -481,6 +565,7 @@ const handleExtract = async () => {
   // The new result starts at the top.
   window.scrollTo(0, 0);
 
+  let resetWait = () => {};
   try {
     const epoch = await resultsEpoch();
     const page = await extractText(tab);
@@ -505,6 +590,8 @@ const handleExtract = async () => {
       console.error(error);
       unsaved.set(job.key, entry);
     }
+    resetWait = await finishWait(running);
+    freshKey = job.key;
   } catch (error) {
     console.error(error);
     jobErrors.set(
@@ -515,7 +602,8 @@ const handleExtract = async () => {
     );
   } finally {
     pending.delete(job.key);
-    render();
+    await render();
+    resetWait();
   }
 };
 
@@ -592,12 +680,7 @@ const showView = (name) => {
   window.scrollTo(0, 0);
 };
 
-const handleAddCv = async () => {
-  const file = cvInput.files[0];
-  if (!file) return;
-  // Otherwise selecting the same file again does not fire "change".
-  cvInput.value = "";
-
+const addCv = async (file) => {
   const version = ++cvVersion;
   showError("");
   // Drop the previous CV first, so a failed replacement can't leave it in use.
@@ -621,6 +704,32 @@ const handleAddCv = async () => {
     showError(error.message);
     render();
   }
+};
+
+const handleAddCv = () => {
+  const file = cvInput.files[0];
+  if (!file) return;
+  // Otherwise selecting the same file again does not fire "change".
+  cvInput.value = "";
+  return addCv(file);
+};
+
+// A first CV can also be dropped on its box. A file dropped anywhere else is
+// refused, as the browser would open it in place of the panel.
+const handleDrag = (event) => {
+  if (!event.dataTransfer?.types.includes("Files")) return;
+  event.preventDefault();
+  const over = example.contains(event.target);
+  event.dataTransfer.dropEffect = over ? "copy" : "none";
+  example.classList.toggle("over", over);
+};
+
+const handleDrop = (event) => {
+  if (!event.dataTransfer?.types.includes("Files")) return;
+  event.preventDefault();
+  example.classList.remove("over");
+  const [file] = event.dataTransfer.files;
+  if (file && example.contains(event.target)) addCv(file);
 };
 
 const handleRemoveCv = async () => {
@@ -660,7 +769,6 @@ chrome.storage.session.onChanged.addListener((changes) => {
 });
 
 chrome.storage.local.onChanged.addListener((changes) => {
-  // Chosen in another window.
   if (changes[LANGUAGE_KEY]) restoreLanguage().then(render);
   if (changes[LICENSE_KEY]) plan.refresh();
   if (
@@ -686,6 +794,13 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 extractButton.addEventListener("click", handleExtract);
 removeCvButton.addEventListener("click", handleRemoveCv);
 cvInput.addEventListener("change", handleAddCv);
+document.addEventListener("dragenter", handleDrag);
+document.addEventListener("dragover", handleDrag);
+document.addEventListener("drop", handleDrop);
+// Left the panel without dropping.
+document.addEventListener("dragleave", (event) => {
+  if (!event.relatedTarget) example.classList.remove("over");
+});
 chooseCvButton.addEventListener("click", () => cvInput.click());
 replaceCvButton.addEventListener("click", () => cvInput.click());
 setupToggle.addEventListener("click", async () => {
@@ -700,7 +815,11 @@ openSavedButton.addEventListener("click", () => {
   showView("jobs");
   openJob(openSavedButton.dataset.key);
 });
-tabButtons.current.addEventListener("click", () => showView("current"));
+tabButtons.current.addEventListener("click", () => {
+  showView("current");
+  // A result that arrived meanwhile is animated now.
+  render();
+});
 tabButtons.jobs.addEventListener("click", () => {
   showView("jobs");
   renderJobs();

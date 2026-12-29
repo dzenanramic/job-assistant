@@ -35,14 +35,23 @@
   "removeCv": {
     "message": "Ukloni životopis"
   },
-  "privacyLink": {
-    "message": "Privatnost"
-  },
   "save": {
     "message": "Spremi"
   },
   "resultLanguage": {
     "message": "Jezik rezultata"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Automatski"
+  },
+  "themeLight": {
+    "message": "Svijetla"
+  },
+  "themeDark": {
+    "message": "Tamna"
   },
   "analyze": {
     "message": "Analiziraj"
@@ -227,6 +236,9 @@
   "noSavedJobs": {
     "message": "Još nema spremljenih poslova"
   },
+  "saveFromJob": {
+    "message": "Pritisnite oznaku uz posao i ostat će ovdje"
+  },
   "jobCount": {
     "message": "Poslovi: $1 od $2"
   },
@@ -366,19 +378,19 @@
     "message": "Vaš životopis."
   },
   "pCv": {
-    "message": "PDF se čita u vašem pregledniku. Datoteka i njezin naziv nikamo se ne šalju. Cijeli tekst šalje se kad kliknete Analiziraj, Prilagodi moj životopis ili Sastavi motivacijsko pismo."
+    "message": "PDF se čita u vašem pregledniku. Datoteka i njezin naziv nikamo se ne šalju. Cijeli tekst šalje se kad kliknete Analiziraj, Prilagodi životopis ili Napiši nacrt."
   },
   "pPageLabel": {
     "message": "Stranica s oglasom."
   },
   "pPage": {
-    "message": "Kad kliknete Analiziraj, Prilagodi moj životopis, Sastavi motivacijsko pismo ili Spremi posao, proširenje čita vidljivi tekst aktivne kartice na podržanoj stranici (LinkedIn, Dzobs ili HelloWorld) i pokušava ga skratiti na sam oglas. Rez nije precizan: može se poslati i drugi tekst sa stranice, koji može sadržavati imena (vaše ili tuđa). Na LinkedInu sa stranice čita i naslov oglasa radi označavanja rezultata. Spremi posao ništa nikamo ne šalje."
+    "message": "Kad kliknete Analiziraj, Prilagodi životopis, Napiši nacrt ili Spremi posao, proširenje čita vidljivi tekst aktivne kartice na podržanoj stranici (LinkedIn, Dzobs ili HelloWorld) i pokušava ga skratiti na sam oglas. Rez nije precizan: može se poslati i drugi tekst sa stranice, koji može sadržavati imena (vaše ili tuđa). Na LinkedInu sa stranice čita i naslov oglasa radi označavanja rezultata. Spremi posao ništa nikamo ne šalje."
   },
   "pTabLabel": {
     "message": "Adresa i naslov kartice."
   },
   "pTab": {
-    "message": "Dok je bočna ploča otvorena, proširenje ih čita za aktivnu karticu na LinkedInu, Dzobsu i HelloWorldu kako bi prikazalo koji oglas gledate. Sadržaj stranice ne čita dok ne kliknete Analiziraj, Prilagodi moj životopis, Sastavi motivacijsko pismo ili Spremi posao, a samo pregledavanje ništa ne šalje."
+    "message": "Dok je bočna ploča otvorena, proširenje ih čita za aktivnu karticu na LinkedInu, Dzobsu i HelloWorldu kako bi prikazalo koji oglas gledate. Sadržaj stranice ne čita dok ne kliknete Analiziraj, Prilagodi životopis, Napiši nacrt ili Spremi posao, a samo pregledavanje ništa ne šalje."
   },
   "pContact": {
     "message": "Kontaktni podaci se ne uklanjaju. Vaše ime, e-adresa, broj telefona i kućna adresa šalju se ako su u životopisu. Ako ih želite zadržati za sebe, uklonite ih prije učitavanja PDF-a."
@@ -390,10 +402,10 @@
     "message": "Taj poslužitelj šalje podatke ovim vanjskim pružateljima usluga, koristeći API ključeve osobe koja ga je postavila."
   },
   "pTypesafe": {
-    "message": "prima tekst vašeg životopisa i stranice s oglasom radi provjere na prompt injection (upute kojima se pokušava manipulirati umjetnom inteligencijom). Prima i popis vještina iz životopisa, popis zahtjeva iz oglasa i prijedloge, kako bi provjerio jesu li prijedlozi konkretni. Kad kliknete Prilagodi moj životopis ili Sastavi motivacijsko pismo, ponovno prima tekst životopisa, stranice s oglasom i zahtjeve radi iste provjere."
+    "message": "prima tekst vašeg životopisa i stranice s oglasom radi provjere na prompt injection (upute kojima se pokušava manipulirati umjetnom inteligencijom). Prima i popis vještina iz životopisa, popis zahtjeva iz oglasa i prijedloge, kako bi provjerio jesu li prijedlozi konkretni. Kad kliknete Prilagodi životopis ili Napiši nacrt, ponovno prima tekst životopisa, stranice s oglasom i zahtjeve radi iste provjere."
   },
   "pDeepseek": {
-    "message": "prima tekst vašeg životopisa radi popisa vještina i tekst stranice s oglasom radi popisa zahtjeva. Zatim ponovno prima cijeli tekst životopisa, s oba popisa, kako bi ocijenio svaki zahtjev i citirao dio životopisa koji ga ispunjava. Ako su prijedlozi preopćeniti, cijeli tekst životopisa prima još jednom kako bi napisao bolje. Kad kliknete Prilagodi moj životopis, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis barem djelomično ispunjava, kako bi predložio izmjene. Kad kliknete Sastavi motivacijsko pismo, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis ispunjava, kako bi napisao nacrt. Ako ste postavili želje za posao, kad kliknete Analiziraj još jednom prima tekst stranice s oglasom radi čitanja uvjeta posla; same želje ne prima."
+    "message": "prima tekst vašeg životopisa radi popisa vještina i tekst stranice s oglasom radi popisa zahtjeva. Zatim ponovno prima cijeli tekst životopisa, s oba popisa, kako bi ocijenio svaki zahtjev i citirao dio životopisa koji ga ispunjava. Ako su prijedlozi preopćeniti, cijeli tekst životopisa prima još jednom kako bi napisao bolje. Kad kliknete Prilagodi životopis, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis barem djelomično ispunjava, kako bi predložio izmjene. Kad kliknete Napiši nacrt, prima cijeli tekst životopisa, stranice s oglasom i zahtjeve koje životopis ispunjava, kako bi napisao nacrt. Ako ste postavili želje za posao, kad kliknete Analiziraj još jednom prima tekst stranice s oglasom radi čitanja uvjeta posla; same želje ne prima."
   },
   "pRejected": {
     "message": "Ako životopis ili tekst oglasa ne prođe provjeru, DeepSeeku se ništa ne šalje."
@@ -408,7 +420,7 @@
     "message": "tekst životopisa i naziv datoteke, u pohrani sesije proširenja, pa ostaju i nakon zatvaranja bočne ploče. Brišu se zatvaranjem preglednika i proširenje ih ne zapisuje na disk. Čuvanje životopisa nakon ponovnog pokretanja značilo bi spremanje na disk, pa to proširenje ne radi."
   },
   "pBrowserResults": {
-    "message": "zadnjih 30 rezultata analize, u istoj pohrani sesije. Uz svaki se čuvaju naziv posla, adresa (na LinkedInu broj oglasa), upozorenja o čitanju stranice i otisak (hash) korištenog životopisa. Analiza sadrži kratke citate prepisane iz životopisa. Izmjene iz opcije Prilagodi moj životopis, koje sadrže retke životopisa, čuvaju se samo u memoriji bočne ploče i nestaju kad se ona zatvori ili kad uklonite životopis. Nacrt motivacijskog pisma čuva se na isti način, osim ako je posao spremljen."
+    "message": "zadnjih 30 rezultata analize, u istoj pohrani sesije. Uz svaki se čuvaju naziv posla, adresa (na LinkedInu broj oglasa), upozorenja o čitanju stranice i otisak (hash) korištenog životopisa. Analiza sadrži kratke citate prepisane iz životopisa. Izmjene iz opcije Prilagodi životopis, koje sadrže retke životopisa, čuvaju se samo u memoriji bočne ploče i nestaju kad se ona zatvori ili kad uklonite životopis. Nacrt motivacijskog pisma čuva se na isti način, osim ako je posao spremljen."
   },
   "pDiskLabel": {
     "message": "Na vašem disku, samo za poslove koje spremite:"
@@ -495,7 +507,7 @@
     "message": "pravila privatnosti"
   },
   "tailorButton": {
-    "message": "Prilagodi moj životopis"
+    "message": "Prilagodi životopis"
   },
   "tailorWorking": {
     "message": "Traženje izmjena"
@@ -561,7 +573,7 @@
     "message": "Motivacijsko pismo"
   },
   "letterButton": {
-    "message": "Sastavi motivacijsko pismo"
+    "message": "Napiši nacrt"
   },
   "letterRegenerate": {
     "message": "Sastavi ponovno"
@@ -619,9 +631,6 @@
   },
   "checkCv": {
     "message": "Provjeri tekst"
-  },
-  "privacyNotice": {
-    "message": "Šalje se TypeSafeu i DeepSeeku."
   },
   "saveHint": {
     "message": "Spremljeno na ovom računalu"

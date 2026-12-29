@@ -39,6 +39,12 @@ export const createTailor = ({
   // What the panel is about: { key, run }, or null when there is nothing to tailor.
   let current = null;
   let drawn;
+  const spinner = node(doc, "span", "spinner");
+  spinner.setAttribute("aria-hidden", "true");
+  spinner.hidden = true;
+  button.prepend(spinner);
+  // Per edit on screen, where the focus goes when the one before it is dismissed.
+  const copyButtons = new WeakMap();
 
   const editCard = (result, edit) => {
     const card = node(doc, "div", "tailor-edit");
@@ -56,12 +62,17 @@ export const createTailor = ({
     const dismiss = node(doc, "button", "text", t("tailorDismiss"));
     dismiss.type = "button";
     dismiss.addEventListener("click", () => {
+      const index = result.edits.indexOf(edit);
       result.edits = result.edits.filter((other) => other !== edit);
       card.remove();
       if (!result.edits.length) draw(true);
+      // The focus would otherwise go back to the top of the panel.
+      const next = result.edits[index] ?? result.edits[index - 1];
+      (next ? copyButtons.get(next) : button).focus();
     });
     const actions = node(doc, "div", "tailor-actions");
     actions.append(copyButton, dismiss);
+    copyButtons.set(edit, copyButton);
     const original = node(doc, "p", "tailor-text");
     original.append(node(doc, "mark", "", edit.original));
 
@@ -109,15 +120,22 @@ export const createTailor = ({
   // The cards are rebuilt only when their content changes, so that "Copied" and
   // the focus survive the panel's frequent redraws.
   const draw = (force = false) => {
-    section.hidden = !current;
+    button.hidden = !current;
+    // The section has nothing to show before the first click.
+    section.hidden = true;
     if (!current) return;
     const { key } = current;
     const result = results.get(key);
     const busy = pending.has(key);
     button.disabled = busy;
+    button.setAttribute("aria-busy", String(busy));
+    spinner.hidden = !busy;
+    // The next thing to press, until there are edits.
+    button.className = result ? "" : "primary";
     status.textContent = busy ? t("tailorWorking") : "";
     error.textContent = errors.get(key) ?? "";
     error.hidden = !errors.has(key);
+    section.hidden = !(result || busy || errors.has(key));
     if (force || drawn !== (result ?? null)) {
       drawn = result ?? null;
       list.replaceChildren(...(result ? resultNodes(result) : []));

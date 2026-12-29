@@ -13,6 +13,7 @@ export const placeholders = (text) => text.match(/\[[^[\]\n]{1,120}\]/g) ?? [];
 export const createLetter = ({
   elements: {
     section,
+    toggle,
     tone,
     length,
     button,
@@ -31,6 +32,14 @@ export const createLetter = ({
 }) => {
   const doc = section.ownerDocument;
   const label = button.textContent;
+  const spinner = doc.createElement("span");
+  spinner.className = "spinner";
+  spinner.setAttribute("aria-hidden", "true");
+  const toggleSpinner = doc.createElement("span");
+  toggleSpinner.className = "spinner";
+  toggleSpinner.setAttribute("aria-hidden", "true");
+  toggleSpinner.hidden = true;
+  toggle.prepend(toggleSpinner);
   // Per key: { jobKey, text, generated, stored, removed, flagged, timer, writing }
   const drafts = new Map();
   const errors = new Map();
@@ -42,6 +51,8 @@ export const createLetter = ({
   let current = null;
   let shownKey;
   let confirmTimer;
+  // Whether the section is shown, under the button that names it.
+  let open = false;
 
   const resetConfirm = () => {
     clearTimeout(confirmTimer);
@@ -74,7 +85,11 @@ export const createLetter = ({
   };
 
   const draw = () => {
-    section.hidden = !current;
+    toggle.hidden = !current;
+    section.hidden = !current || !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    // Closed while a draft is being written: the button says that it is.
+    toggleSpinner.hidden = open || !pending.has(current?.key);
     if (!current) return;
     const { key } = current;
     const draft = drafts.get(key);
@@ -86,6 +101,9 @@ export const createLetter = ({
         : draft
           ? t("letterRegenerate")
           : label;
+    button.setAttribute("aria-busy", String(busy));
+    // Writing the label removed it.
+    if (busy) button.prepend(spinner);
     status.textContent = busy
       ? t("letterWorking")
       : draft?.empty
@@ -115,6 +133,13 @@ export const createLetter = ({
       ? t("letterFlagged", draft.flagged.join(", "))
       : "";
   };
+
+  const setOpen = (value) => {
+    open = value;
+    resetConfirm();
+    draw();
+  };
+  toggle.addEventListener("click", () => setOpen(!open));
 
   area.addEventListener("input", () => {
     const draft = current && drafts.get(current.key);
@@ -204,8 +229,15 @@ export const createLetter = ({
   });
 
   return {
+    close() {
+      setOpen(false);
+    },
     show(context) {
-      if (context?.key !== current?.key) resetConfirm();
+      // Another job or CV starts closed.
+      if (context?.key !== current?.key) {
+        resetConfirm();
+        open = false;
+      }
       current = context;
       if (current?.saved !== undefined) {
         const { key, jobKey, saved } = current;
@@ -249,6 +281,7 @@ export const createLetter = ({
       pending.clear();
       current = null;
       shownKey = undefined;
+      open = false;
       area.value = "";
       warning.textContent = "";
       removedList.replaceChildren();

@@ -2,6 +2,8 @@
 
 Written 2026-12-29. **Built the same day**, after the [mockup](mockups/ui-redesign-v2.html) was approved.
 
+[Version 3](ui-redesign-v3.md) changes the side panel's result, waiting state, first run and My jobs.
+
 Where the build differs from the plan below:
 
 - Above Tailor and Draft the line is "Sent to TypeSafe and DeepSeek. Privacy", not "Uses 1 analysis".
@@ -9,7 +11,10 @@ Where the build differs from the plan below:
 - Changed after trying it: every must-have is a card, tinted green, amber or red, and there are no
   "You have" tags. Nice-to-haves are behind one closed row. The tabs share the width, "Save job" is a
   button under the title, and choosing a first CV is a box in the middle of the panel.
-- The web client has no privacy page, so its full privacy text is behind a "Privacy" row.
+- The deep green palette was replaced: a neutral page with blue as the main color. Green, amber and
+  red are only for met, partly met and missing. `extension/tokens.css` has the values.
+- Later removed on request: the line naming TypeSafe and DeepSeek, and the link to the privacy page,
+  in both clients. The data is sent without a notice on screen.
 
 It replaces the look described in [ui-redesign.md](ui-redesign.md), which is what the app shows now.
 

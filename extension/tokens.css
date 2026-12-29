@@ -24,52 +24,34 @@
 }
 
 :root {
+  /* follows the system */
   color-scheme: light dark;
-  --page: #f3f6f5;
-  --surface: #ffffff;
-  --raised: #e8eeec;
-  --line: rgb(27 42 38 / 13%);
-  --control: #7d8d88;
-  --text: #1b2a26;
-  --text-2: #51615c;
-  --text-3: #51615c;
-  /* Green means yours, from your CV, or the next thing to press. */
-  --action: #1f6652;
-  --action-hover: #174f40;
-  --on-action: #ffffff;
-  --yours: #e1f0ea;
-  --on-yours: #1b5a48;
-  --partly: #f4ecdc;
-  --on-partly: #6f4e12;
-  --missing: #fae8e3;
-  --on-missing: #9c3a26;
-  --bad: #9c3a26;
-  --warn: #6f4e12;
+  --page: light-dark(#f7f8fa, #111620);
+  --surface: light-dark(#ffffff, #1a2130);
+  --raised: light-dark(#eef0f4, #252e40);
+  --line: light-dark(#e5e7eb, #2a3346);
+  --control: light-dark(#858e9f, #6b7890);
+  --text: light-dark(#111827, #f1f4f9);
+  --text-2: light-dark(#5b6474, #a3adbf);
+  /* Blue is the next thing to press. Green, amber and red say how well the CV
+     meets something. */
+  --action: light-dark(#2563eb, #7aa7ff);
+  --action-hover: light-dark(#1d4ed8, #9bbcff);
+  --on-action: light-dark(#ffffff, #0b1530);
+  /* The job's block: deeper than the buttons, so it does not look pressable. */
+  --hero: light-dark(#1e40af, #1f3b7a);
+  --on-hero: light-dark(#ffffff, #f1f4f9);
+  /* The highlighter over a line quoted from the CV, and nothing else. */
+  --marker: light-dark(#dbeafe, #25427c);
+  --yours: light-dark(#e7f8ee, #143524);
+  --on-yours: light-dark(#0f7a3d, #7ee2a8);
+  --partly: light-dark(#fff5db, #3a2f12);
+  --on-partly: light-dark(#8a5a00, #f5cf6b);
+  --missing: light-dark(#ffecec, #3d1c21);
+  --on-missing: light-dark(#c4262e, #ff9ea3);
+  --bad: light-dark(#c4262e, #ff9ea3);
+  --warn: light-dark(#8a5a00, #f5cf6b);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #131a18;
-    --surface: #1b2421;
-    --raised: #26312e;
-    --line: rgb(230 238 235 / 13%);
-    --control: #647872;
-    --text: #e6eeeb;
-    --text-2: #9db0aa;
-    --text-3: #9db0aa;
-    --action: #7cc7ae;
-    --action-hover: #9bd8c3;
-    --on-action: #10201b;
-    --yours: #1e3a31;
-    --on-yours: #a6dcc8;
-    --partly: #3a3020;
-    --on-partly: #e2c48a;
-    --missing: #44251e;
-    --on-missing: #f0a897;
-    --bad: #f0a897;
-    --warn: #e2c48a;
-  }
 }
 
 *,
@@ -228,7 +210,7 @@ textarea {
 }
 
 ::placeholder {
-  color: var(--text-3);
+  color: var(--text-2);
   opacity: 1;
 }
 
@@ -311,24 +293,26 @@ summary::-webkit-details-marker {
 /* ---------- Notices ---------- */
 
 .notice {
-  padding-left: 12px;
-  border-left: 2px solid var(--warn);
-  color: var(--warn);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--partly);
+  color: var(--on-partly);
 }
 
 .notice.error {
-  border-color: var(--bad);
-  color: var(--bad);
+  background: var(--missing);
+  color: var(--on-missing);
 }
 
 /* ---------- Analysis ---------- */
 
-/* A line of your CV. */
+/* A line of your CV. The highlight is a background image, so that it can be
+   swept across. */
 mark {
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: var(--yours);
-  color: var(--on-yours);
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%;
+  color: var(--text);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -449,13 +433,13 @@ mark {
   margin-top: 12px;
 }
 
-.requirement-evidence mark {
-  display: block;
+/* a quoted line sits on white, inside the tinted card */
+.requirement-evidence:has(mark) {
   margin-top: 4px;
-  padding: 6px 10px;
+  padding: 7px 8px;
   border-radius: 8px;
   background: var(--surface);
-  color: var(--text);
+  line-height: 22px;
 }
 
 .nice {
@@ -479,7 +463,7 @@ mark {
 
 /* ---------- What a plan has left ---------- */
 
-/* One segment per use, or one bar when there are many. Not green: see --action. */
+/* One segment per use, or one bar when there are many. */
 .meter {
   display: flex;
   gap: 4px;
@@ -500,8 +484,9 @@ mark {
   background: var(--text-2);
 }
 
+/* The spinner is not decoration: standing still, it looks like nothing happens. */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.spinner),
   *::before,
   *::after {
     animation: none !important;
