@@ -1,0 +1,27 @@
+{
+  "name": "job-assistant-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node recorder/record.ts",
+    "marks": "node scripts/marks.ts",
+    "assets": "node scripts/assets.ts",
+    "studio": "npm run assets && remotion studio src/index.ts",
+    "render": "node scripts/render.ts",
+    "check": "node scripts/check.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "esbuild": "^0.25.0",
+    "typescript": "5.9.3"
+  }
+}
