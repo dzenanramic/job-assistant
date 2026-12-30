@@ -15,6 +15,8 @@ from ...services.plans import (
     allowance,
     find_access,
     next_reset,
+    pass_uses,
+    period,
 )
 from ..auth import require_caller
 from ..openapi import PLAN_RESPONSES
@@ -51,6 +53,9 @@ def get_access(
 class Allowance(BaseModel):
     remaining: int
     limit: int
+    # a calendar week from Monday, or a calendar month (UTC)
+    period: Literal["week", "month"]
+    resets_on: date
 
 
 class PlanResponse(BaseModel):
@@ -58,15 +63,12 @@ class PlanResponse(BaseModel):
     # whether the license key sent with the request is accepted
     license: Literal["none", "valid", "invalid"]
     pass_ends: datetime | None = None
-    # a calendar week from Monday, or a calendar month (UTC)
-    period: Literal["week", "month"] | None = None
     # uses per period; empty when unlimited
     allowances: dict[Feature, Allowance] = {}
-    resets_on: date | None = None
     checkout_url: str | None = None
     price: str | None = None
     # what a pass gives: uses of each feature per month
-    pass_uses: int | None = None
+    pass_uses: dict[Feature, int] = {}
 
 
 @router.get(
@@ -88,15 +90,18 @@ def get_plan(response: Response, access: Access = Depends(get_access)):
     allowances = {}
     for feature in FEATURES:
         remaining, limit = allowance(access, feature)
-        allowances[feature] = Allowance(remaining=remaining, limit=limit)
+        allowances[feature] = Allowance(
+            remaining=remaining,
+            limit=limit,
+            period=period(access.plan, feature),
+            resets_on=next_reset(access.plan, feature),
+        )
     return PlanResponse(
         plan=access.plan,
         license=access.license,
         pass_ends=access.pass_ends,
         allowances=allowances,
-        period="week" if access.plan == "free" else "month",
-        resets_on=next_reset(access.plan),
         checkout_url=settings.checkout_url,
         price=settings.pro_price or None,
-        pass_uses=settings.pro_uses_per_month,
+        pass_uses=pass_uses(),
     )

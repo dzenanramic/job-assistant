@@ -279,6 +279,16 @@ export interface components {
             remaining: number;
             /** Limit */
             limit: number;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "week" | "month";
+            /**
+             * Resets On
+             * Format: date
+             */
+            resets_on: string;
         };
         /**
          * AnalyzeRequest
@@ -613,8 +623,6 @@ export interface components {
             license: "none" | "valid" | "invalid";
             /** Pass Ends */
             pass_ends?: string | null;
-            /** Period */
-            period?: ("week" | "month") | null;
             /**
              * Allowances
              * @default {}
@@ -622,14 +630,17 @@ export interface components {
             allowances?: {
                 [key: string]: components["schemas"]["Allowance"];
             };
-            /** Resets On */
-            resets_on?: string | null;
             /** Checkout Url */
             checkout_url?: string | null;
             /** Price */
             price?: string | null;
-            /** Pass Uses */
-            pass_uses?: number | null;
+            /**
+             * Pass Uses
+             * @default {}
+             */
+            pass_uses?: {
+                [key: string]: number;
+            };
         };
         /** Requirement */
         Requirement: {

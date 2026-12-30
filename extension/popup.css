@@ -454,6 +454,10 @@ button:active:not(:disabled) {
   display: none;
 }
 
+#draftsLeft {
+  margin-top: 8px;
+}
+
 #letterToggle[aria-expanded="true"]::after {
   content: "";
   flex: none;

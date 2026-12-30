@@ -164,6 +164,8 @@ export const createTailor = ({
   });
 
   return {
+    // Whether there is something to show for this key, or soon will be.
+    has: (key) => results.has(key) || pending.has(key) || errors.has(key),
     show(context) {
       current = context;
       draw();

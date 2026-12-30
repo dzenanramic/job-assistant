@@ -133,6 +133,10 @@ ANALYZE_RESPONSES = {
             "This week's free analyses for your network are used up. "
             "Get a pass, or wait until Monday."
         ),
+        FREE_DRAFT_LIMIT_REACHED=(
+            "This month's free use is spent, by you or on your network. "
+            "Get a pass, or wait until next month."
+        ),
         PRO_REQUIRED="CV edits and cover letters need a pass.",
         PRO_LIMIT_REACHED="You have reached this month's limit of your pass.",
     ),

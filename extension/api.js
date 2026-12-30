@@ -63,6 +63,7 @@ const ERROR_KEYS = {
   CALLER_BUDGET_REACHED: "errCallerBudget",
   FREE_LIMIT_REACHED: "errFreeLimit",
   FREE_NETWORK_LIMIT_REACHED: "errFreeNetworkLimit",
+  FREE_DRAFT_LIMIT_REACHED: "errFreeDraftLimit",
   PRO_REQUIRED: "errProRequired",
   PRO_LIMIT_REACHED: "errProLimit",
   LICENSE_CHECK_UNAVAILABLE: "errLicenseCheck",
@@ -283,7 +284,7 @@ const PLAN_TIMEOUT_MS = 15_000;
 const isPlan = (body) =>
   ["unlimited", "free", "pro"].includes(body?.plan) &&
   !!body.allowances &&
-  (body.plan === "unlimited" || typeof body.resets_on === "string");
+  Object.values(body.allowances).every((one) => typeof one?.resets_on === "string");
 
 // What can still be used. `license` tries a pass key without saving it.
 // null from a server that is too old to have plans.

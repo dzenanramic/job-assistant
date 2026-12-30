@@ -135,7 +135,7 @@ const showPlan = (plan) => {
   byId("plan").hidden = !plan || plan.plan === "unlimited" || !analyses;
   if (!plan || !analyses) return;
   const pro = plan.plan === "pro";
-  const resets = new Date(plan.resets_on ?? "").toLocaleDateString("en", {
+  const resets = new Date(analyses.resets_on).toLocaleDateString("en", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -146,7 +146,7 @@ const showPlan = (plan) => {
     `${analyses.remaining} of ${analyses.limit} analyses left this ${pro ? "month" : "week"}. ` +
     `They start again on ${resets}.` +
     (pro ? "" : ` A 30-day pass${plan.price ? ` for ${plan.price}` : ""} gives you ` +
-      `${plan.pass_uses} a month. You pay once and it does not renew.`);
+      `${plan.pass_uses?.analysis} a month, and more CV edits and cover letters in the extension. You pay once and it does not renew.`);
   byId("planOffer").hidden = pro;
   // one segment per analysis, or one bar when there are many
   const parts = analyses.limit <= 10 ? analyses.limit : 1;

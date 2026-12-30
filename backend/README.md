@@ -74,10 +74,13 @@ All settings come from environment variables, loaded from `backend/.env` by
 | `POLAR_ORGANIZATION_ID` / `POLAR_BENEFIT_ID` | with billing | empty | Public ids of the Polar organization and of the pass's license key benefit |
 | `CHECKOUT_URL` | with billing | empty | The https checkout link that clients open |
 | `POLAR_API_URL` | no | `https://api.polar.sh` | Or `https://sandbox-api.polar.sh` for test payments |
-| `PRO_PRICE` | no | empty | Price shown before the checkout, for example `€7`; Polar charges what is set there |
+| `PRO_PRICE` | no | empty | Price shown before the checkout, for example `€5`; Polar charges what is set there |
 | `FREE_ANALYSES_PER_WEEK` | no | `5` | Per installation, per week from Monday (UTC) |
 | `FREE_ANALYSES_PER_NETWORK_PER_WEEK` | no | `20` | For all free users of one IP address (IPv6: /64) together |
-| `PRO_USES_PER_MONTH` | no | `100` | Per pass key and calendar month, for analyses, CV edits and cover letters each |
+| `FREE_DRAFTS_PER_MONTH` | no | `1` | CV edits, and as many cover letters, per installation and calendar month (UTC); `0` means they need a pass |
+| `FREE_DRAFTS_PER_NETWORK_PER_MONTH` | no | `4` | The same for all free users of one IP address together |
+| `PRO_ANALYSES_PER_MONTH` | no | `100` | Per pass key and calendar month |
+| `PRO_DRAFTS_PER_MONTH` | no | `30` | CV edits, and as many cover letters, per pass key and calendar month |
 | `LOG_LEVEL` | no | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, for the application's own logs |
 
 Copy [`.env.example`](.env.example) to `.env` and fill in both keys. `.env` is gitignored — never
@@ -212,8 +215,11 @@ nothing below applies. With `BILLING_ENABLED=true`:
 | | Free | 30-day pass |
 |---|---|---|
 | Analyses | 5 a week | 100 a month |
-| CV edits, cover letters | no | 100 a month each |
-| Payment | | once, no renewal |
+| CV edits, cover letters | 1 a month each | 30 a month each |
+| Payment | | once, no renewal; €5 suggested |
+
+A pass is valid for 30 days but its uses are counted per calendar month, so one that runs over the
+end of a month can use up to twice these numbers.
 
 Reading an ad from an address and uploading a CV stay free; they are rate limited as before.
 
@@ -225,10 +231,10 @@ secret and no webhook. The answer is reused for an hour, so a refund takes effec
 Polar is down, a key that was valid goes on working for 24 hours, unless the server restarts. A key
 that is refused or has expired falls back to the free plan.
 
-**Counting** ([`services/plans.py`](src/job_assistant/services/plans.py)). A free analysis counts
+**Counting** ([`services/plans.py`](src/job_assistant/services/plans.py)). A free use counts
 for the random UUID in `X-Install-Id` (or the session without one) *and* for the network. The first
 can be reset by reinstalling, or by reloading the web page, which keeps none; the second bounds that.
-People behind one address share the 20. A use is counted before the work starts, so parallel requests
+People behind one address share the 20 analyses and the 4 of each draft. A use is counted before the work starts, so parallel requests
 cannot exceed the limit, and given back if the work fails. The file holds HMACs made with
 `TOKEN_SIGNING_KEY`, never the key, UUID or address. Changing `TOKEN_SIGNING_KEY` resets the counts.
 
@@ -238,7 +244,8 @@ Refusals:
 | `code` | Status | When |
 |--------|--------|------|
 | `FREE_LIMIT_REACHED` / `FREE_NETWORK_LIMIT_REACHED` | `402` | The free analyses of this installation or network are used |
-| `PRO_REQUIRED` | `402` | CV edits or a cover letter without a pass |
+| `FREE_DRAFT_LIMIT_REACHED` | `402` | The month's free CV edits or cover letter of this installation or network are used |
+| `PRO_REQUIRED` | `402` | CV edits or a cover letter without a pass, if `FREE_DRAFTS_PER_MONTH=0` |
 | `PRO_LIMIT_REACHED` | `402` | The pass's monthly limit is reached |
 | `LICENSE_CHECK_UNAVAILABLE` | `503` | Polar gave no usable answer |
 

@@ -702,10 +702,10 @@
     "message": "Broj analiza mesečno: $1"
   },
   "planOfferEdits": {
-    "message": "Izmene CV-ja za svaki oglas"
+    "message": "Izmene CV-ja, broj oglasa mesečno: $1"
   },
   "planOfferLetters": {
-    "message": "Nacrti propratnih pisama"
+    "message": "Nacrti propratnih pisama mesečno: $1"
   },
   "planOfferTerms": {
     "message": "Plaćate jednom, ne obnavlja se. Dobijate ključ."
@@ -731,8 +731,17 @@
   "passOfferText": {
     "message": "Potrebna je propusnica"
   },
+  "passOfferUsed": {
+    "message": "Besplatno korišćenje za ovaj mesec je potrošeno"
+  },
+  "draftsLeft": {
+    "message": "Besplatno ovog meseca: izmene CV-ja $1, propratna pisma $2"
+  },
   "errFreeLimit": {
     "message": "Besplatne analize za ovu nedelju su potrošene. Uzmite propusnicu ili sačekajte ponedeljak."
+  },
+  "errFreeDraftLimit": {
+    "message": "Besplatno korišćenje za ovaj mesec je potrošeno, kod vas ili na vašoj mreži. Uzmite propusnicu ili sačekajte sledeći mesec."
   },
   "errFreeNetworkLimit": {
     "message": "Besplatne analize za vašu mrežu za ovu nedelju su potrošene. Uzmite propusnicu ili sačekajte ponedeljak."
@@ -750,7 +759,7 @@
     "message": "Samo ako server naplaćuje analize:"
   },
   "pPlanDisk": {
-    "message": "ekstenzija na vašem disku drži nasumični broj koji sama napravi, radi brojanja besplatnih analiza, i ključ propusnice ako ga unesete. Oboje šalje samo Job Assistant serveru. Ukloni ključ iz ovog pregledača, u kartici Plan, briše ključ; uklanjanje ekstenzije briše oboje."
+    "message": "ekstenzija na vašem disku drži nasumični broj koji sama napravi, radi brojanja besplatnih analiza i nacrta, i ključ propusnice ako ga unesete. Oboje šalje samo Job Assistant serveru. Ukloni ključ iz ovog pregledača, u kartici Plan, briše ključ; uklanjanje ekstenzije briše oboje."
   },
   "pPlanServer": {
     "message": "server na disku drži broj analiza, izmena CV-ja i propratnih pisama iskorišćenih u nedelji ili mesecu. Brojevi se čuvaju pod heševima sa ključem napravljenim od tog nasumičnog broja (ili broja iz vašeg pristupnog tokena), vaše mrežne adrese i ključa propusnice, a ne pod samim vrednostima. Završeni period se briše kada se zabeleži sledeće korišćenje."

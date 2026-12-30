@@ -80,6 +80,14 @@ class FreeNetworkLimitError(PlanLimitError):
     )
 
 
+class FreeDraftLimitError(PlanLimitError):
+    code = "FREE_DRAFT_LIMIT_REACHED"
+    message = (
+        "This month's free use is spent, by you or on your network. "
+        "Get a pass, or wait until next month."
+    )
+
+
 class ProRequiredError(PlanLimitError):
     code = "PRO_REQUIRED"
     message = "CV edits and cover letters need a pass."

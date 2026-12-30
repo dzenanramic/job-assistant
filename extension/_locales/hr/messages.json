@@ -702,10 +702,10 @@
     "message": "Broj analiza mjesečno: $1"
   },
   "planOfferEdits": {
-    "message": "Izmjene životopisa za svaki oglas"
+    "message": "Izmjene životopisa, broj oglasa mjesečno: $1"
   },
   "planOfferLetters": {
-    "message": "Nacrti motivacijskih pisama"
+    "message": "Nacrti motivacijskih pisama mjesečno: $1"
   },
   "planOfferTerms": {
     "message": "Plaćate jednom, ne obnavlja se. Dobivate ključ."
@@ -731,8 +731,17 @@
   "passOfferText": {
     "message": "Potrebna je propusnica"
   },
+  "passOfferUsed": {
+    "message": "Besplatno korištenje za ovaj mjesec je potrošeno"
+  },
+  "draftsLeft": {
+    "message": "Besplatno ovaj mjesec: izmjene životopisa $1, motivacijska pisma $2"
+  },
   "errFreeLimit": {
     "message": "Besplatne analize za ovaj tjedan su potrošene. Uzmite propusnicu ili pričekajte ponedjeljak."
+  },
+  "errFreeDraftLimit": {
+    "message": "Besplatno korištenje za ovaj mjesec je potrošeno, kod vas ili na vašoj mreži. Uzmite propusnicu ili pričekajte sljedeći mjesec."
   },
   "errFreeNetworkLimit": {
     "message": "Besplatne analize za vašu mrežu za ovaj tjedan su potrošene. Uzmite propusnicu ili pričekajte ponedjeljak."
@@ -750,7 +759,7 @@
     "message": "Samo ako poslužitelj naplaćuje analize:"
   },
   "pPlanDisk": {
-    "message": "proširenje na vašem disku drži nasumični broj koji samo izradi, radi brojanja besplatnih analiza, i ključ propusnice ako ga upišete. Oboje šalje samo Job Assistant poslužitelju. Ukloni ključ iz ovog preglednika, u kartici Plan, briše ključ; uklanjanje proširenja briše oboje."
+    "message": "proširenje na vašem disku drži nasumični broj koji samo izradi, radi brojanja besplatnih analiza i nacrta, i ključ propusnice ako ga upišete. Oboje šalje samo Job Assistant poslužitelju. Ukloni ključ iz ovog preglednika, u kartici Plan, briše ključ; uklanjanje proširenja briše oboje."
   },
   "pPlanServer": {
     "message": "poslužitelj na disku drži broj analiza, izmjena životopisa i motivacijskih pisama iskorištenih u tjednu ili mjesecu. Brojevi se spremaju pod hashevima s ključem izrađenima od tog nasumičnog broja (ili broja iz vašeg pristupnog tokena), vaše mrežne adrese i ključa propusnice, a ne pod samim vrijednostima. Završeno razdoblje briše se kad se zabilježi sljedeće korištenje."

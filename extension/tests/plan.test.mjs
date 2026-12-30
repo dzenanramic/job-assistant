@@ -9,27 +9,26 @@ import { signedIn } from "./signed-in.mjs";
 
 const realFetch = globalThis.fetch;
 const ANALYSIS = { score: 1, strengths: [], gaps: [], suggestions: [] };
+const MONTH = { period: "month", resets_on: "2027-02-01" };
 const FREE = {
   plan: "free",
   license: "none",
   pass_ends: null,
   allowances: {
-    analysis: { remaining: 2, limit: 5 },
-    tailor: { remaining: 0, limit: 0 },
-    cover_letter: { remaining: 0, limit: 0 },
+    analysis: { remaining: 2, limit: 5, period: "week", resets_on: "2027-01-04" },
+    tailor: { remaining: 1, limit: 1, ...MONTH },
+    cover_letter: { remaining: 0, limit: 1, ...MONTH },
   },
-  period: "week",
-  resets_on: "2027-01-04",
   checkout_url: "https://buy.example/pass",
-  price: "€7",
-  pass_uses: 100,
+  price: "€5",
+  pass_uses: { analysis: 100, tailor: 30, cover_letter: 30 },
 };
 const PRO = {
   ...FREE,
   plan: "pro",
   license: "valid",
   pass_ends: "2027-01-28T10:00:00Z",
-  allowances: { ...FREE.allowances, analysis: { remaining: 95, limit: 100 } },
+  allowances: { ...FREE.allowances, analysis: { remaining: 95, limit: 100, ...MONTH } },
 };
 const UNLIMITED = { plan: "unlimited", license: "none", allowances: {} };
 
@@ -117,6 +116,8 @@ const ids = {
   offer: "planOffer",
   offerTitle: "planOfferTitle",
   uses: "planOfferAnalyses",
+  edits: "planOfferEdits",
+  letters: "planOfferLetters",
   buy: "planBuy",
   form: "planForm",
   key: "planKey",
@@ -160,19 +161,31 @@ test("the free plan shows what is left and the offer", async () => {
   assert.equal(elements.title.textContent, "Free plan");
   assert.match(elements.usage.textContent, /Analyses2 of 5 left/);
   assert.match(elements.usage.textContent, /4 January 2027|January 4, 2027/);
-  // features that are not part of the plan are not listed as "0 of 0"
-  assert.doesNotMatch(elements.usage.textContent, /Cover letters/);
-  assert.equal(elements.offerTitle.textContent, "30-day pass for €7");
+  assert.match(elements.usage.textContent, /CV edits1 of 1 left/);
+  assert.match(elements.usage.textContent, /Cover letters0 of 1 left/);
+  // each date once: analyses start again weekly, the others monthly
+  assert.equal(elements.usage.querySelectorAll(".meta").length, 2);
+  assert.match(elements.edits.textContent, /30/);
+  assert.match(elements.letters.textContent, /30/);
+  assert.equal(elements.offerTitle.textContent, "30-day pass for €5");
   assert.equal(elements.offer.hidden, false);
   assert.equal(elements.remove.hidden, true);
 
   const widths = [...elements.usage.querySelectorAll(".meter i")].map(
     (fill) => fill.style.width,
   );
-  assert.deepEqual(widths, ["100%", "100%", "0%", "0%", "0%"]);
+  assert.deepEqual(widths, ["100%", "100%", "0%", "0%", "0%", "100%", "0%"]);
 
   elements.buy.click();
   assert.deepEqual(opened, ["https://buy.example/pass"]);
+});
+
+test("a feature that needs a pass is not listed as 0 of 0", async () => {
+  const none = { remaining: 0, limit: 0, ...MONTH };
+  const allowances = { ...FREE.allowances, tailor: none, cover_letter: none };
+  const { view, elements } = panel(async () => ({ ...FREE, allowances }));
+  await view.refresh();
+  assert.doesNotMatch(elements.usage.textContent, /CV edits|Cover letters/);
 });
 
 test("only a web address is opened to pay", async () => {

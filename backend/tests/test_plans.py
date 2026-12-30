@@ -42,7 +42,7 @@ def billing(monkeypatch, tmp_path):
         "POLAR_ORGANIZATION_ID": str(uuid4()),
         "POLAR_BENEFIT_ID": str(uuid4()),
         "CHECKOUT_URL": CHECKOUT,
-        "PRO_PRICE": "€7",
+        "PRO_PRICE": "€5",
         "TOKEN_SIGNING_KEY": "k" * 32,
         "REVOKED_TOKENS_FILE": str(tmp_path / "revoked"),
     }
@@ -87,6 +87,10 @@ def analyse(client):
 
 def remaining(client, feature="analysis"):
     return client.get(PLAN).json()["allowances"][feature]["remaining"]
+
+
+def resets_on(client, feature="analysis"):
+    return client.get(PLAN).json()["allowances"][feature]["resets_on"]
 
 
 def assert_refused(response, code, status=402):
@@ -191,13 +195,14 @@ def test_the_free_allowance_returns_on_monday(server, monkeypatch, billing):
     for _ in range(5):
         analyse(client)
     plan = client.get(PLAN).json()
-    assert (plan["period"], plan["resets_on"]) == ("week", "2027-01-04")
+    allowance = plan["allowances"]["analysis"]
+    assert (allowance["period"], allowance["resets_on"]) == ("week", "2027-01-04")
     assert analyse(client).status_code == 402
 
     today[0] = datetime(2027, 1, 4, tzinfo=timezone.utc)
 
     assert analyse(client).status_code == 200
-    assert client.get(PLAN).json()["resets_on"] == "2027-01-11"
+    assert resets_on(client) == "2027-01-11"
 
 
 def test_free_use_does_not_reset_the_month_of_a_pass(server, monkeypatch, billing):
@@ -210,7 +215,7 @@ def test_free_use_does_not_reset_the_month_of_a_pass(server, monkeypatch, billin
     today[0] = datetime(2026, 12, 29, tzinfo=timezone.utc)
     analyse(free)
     assert remaining(paying) == 99
-    assert paying.get(PLAN).json()["resets_on"] == "2027-01-01"
+    assert resets_on(paying) == "2027-01-01"
 
     today[0] = datetime(2027, 1, 1, tzinfo=timezone.utc)  # the same week
     analyse(paying)
@@ -221,8 +226,37 @@ def test_free_use_does_not_reset_the_month_of_a_pass(server, monkeypatch, billin
         assert periods.fetchall() == [("2026-12-28",), ("2027-01-01",)]
 
 
-@pytest.mark.parametrize("path", ["/jobs/tailor", "/api/v1/jobs/cover-letter"])
-def test_edits_and_letters_need_a_pass(server, path):
+TAILOR, LETTER = "/jobs/tailor", "/api/v1/jobs/cover-letter"
+
+
+def test_one_free_edit_and_one_free_letter_a_month(server, monkeypatch):
+    today = [datetime(2027, 1, 31, 23, 59, tzinfo=timezone.utc)]
+    monkeypatch.setattr(plans, "now", lambda: today[0])
+    client = install(server.app)
+
+    for path, feature in ((TAILOR, "tailor"), (LETTER, "cover_letter")):
+        assert remaining(client, feature) == 1
+        assert resets_on(client, feature) == "2027-02-01"
+        assert client.post(path, json=DRAFT_BODY).status_code == 200
+        refused = client.post(path, json=DRAFT_BODY)
+        assert_refused(refused, "FREE_DRAFT_LIMIT_REACHED")
+    assert remaining(client) == 5  # analyses are counted apart
+
+    today[0] = datetime(2027, 2, 1, tzinfo=timezone.utc)
+
+    assert client.post(TAILOR, json=DRAFT_BODY).status_code == 200
+
+
+def test_new_install_ids_run_into_the_network_limit_of_drafts(server):
+    codes = [
+        install(server.app).post(LETTER, json=DRAFT_BODY).status_code for _ in range(5)
+    ]
+    assert codes == [200] * 4 + [402]
+
+
+@pytest.mark.parametrize("path", [TAILOR, LETTER])
+def test_edits_and_letters_can_need_a_pass(server, monkeypatch, path):
+    monkeypatch.setenv("FREE_DRAFTS_PER_MONTH", "0")
     assert_refused(install(server.app).post(path, json=DRAFT_BODY), "PRO_REQUIRED")
     paying = install(server.app, key=KEY)
     assert paying.post(path, json=DRAFT_BODY).status_code == 200
@@ -237,14 +271,21 @@ def test_a_pass_lifts_the_free_limit(server):
 
     plan = client.get(PLAN).json()
     assert (plan["plan"], plan["license"]) == ("pro", "valid")
-    assert plan["allowances"]["analysis"] == {"remaining": 95, "limit": 100}
-    assert plan["allowances"]["tailor"] == {"remaining": 100, "limit": 100}
+    left = {
+        name: (a["remaining"], a["limit"]) for name, a in plan["allowances"].items()
+    }
+    assert left == {
+        "analysis": (95, 100),
+        "tailor": (30, 30),
+        "cover_letter": (30, 30),
+    }
+    assert plan["pass_uses"] == {"analysis": 100, "tailor": 30, "cover_letter": 30}
     assert datetime.fromisoformat(plan["pass_ends"].replace("Z", "+00:00")) == ends
     server.ask.assert_called_once_with(KEY)  # the answer is reused
 
 
 def test_a_shared_key_shares_its_monthly_limit(server, monkeypatch):
-    monkeypatch.setenv("PRO_USES_PER_MONTH", "2")
+    monkeypatch.setenv("PRO_ANALYSES_PER_MONTH", "2")
 
     for ip in ("10.0.0.1", "10.0.0.2"):
         assert analyse(install(server.app, ip, KEY)).status_code == 200
@@ -260,7 +301,7 @@ def test_a_refused_key_falls_back_to_the_free_plan(server):
     plan = client.get(PLAN).json()
 
     assert (plan["plan"], plan["license"]) == ("free", "invalid")
-    assert (plan["checkout_url"], plan["price"]) == (CHECKOUT, "€7")
+    assert (plan["checkout_url"], plan["price"]) == (CHECKOUT, "€5")
     assert [analyse(client).status_code for _ in range(6)] == [200] * 5 + [402]
 
 

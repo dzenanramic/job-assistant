@@ -702,10 +702,10 @@
     "message": "$1 analyses a month"
   },
   "planOfferEdits": {
-    "message": "CV edits for each job ad"
+    "message": "CV edits for $1 job ads a month"
   },
   "planOfferLetters": {
-    "message": "Cover letter drafts"
+    "message": "$1 cover letter drafts a month"
   },
   "planOfferTerms": {
     "message": "Pay once, does not renew. You get a key."
@@ -731,8 +731,17 @@
   "passOfferText": {
     "message": "Needs a pass"
   },
+  "passOfferUsed": {
+    "message": "This month's free use is spent"
+  },
+  "draftsLeft": {
+    "message": "Free this month: CV edits $1, cover letters $2"
+  },
   "errFreeLimit": {
     "message": "This week's free analyses are used up. Get a pass, or wait until Monday."
+  },
+  "errFreeDraftLimit": {
+    "message": "This month's free use is spent, by you or on your network. Get a pass, or wait until next month."
   },
   "errFreeNetworkLimit": {
     "message": "This week's free analyses for your network are used up. Get a pass, or wait until Monday."
@@ -750,7 +759,7 @@
     "message": "Only if the server charges for analyses:"
   },
   "pPlanDisk": {
-    "message": "the extension keeps on your disk a random number it makes itself, used to count your free analyses, and your pass key if you enter one. It sends both only to the Job Assistant server. Remove the key from this browser, in Plan, deletes the key; removing the extension deletes both."
+    "message": "the extension keeps on your disk a random number it makes itself, used to count your free analyses and drafts, and your pass key if you enter one. It sends both only to the Job Assistant server. Remove the key from this browser, in Plan, deletes the key; removing the extension deletes both."
   },
   "pPlanServer": {
     "message": "the server keeps on disk how many analyses, CV edits and cover letters were used in the week or month. The counts are stored under keyed hashes of that random number (or of the number in your access token), your network address and your pass key, not under the values themselves. A finished period is deleted when the next use is counted."

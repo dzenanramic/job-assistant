@@ -22,6 +22,7 @@ from .. import usage_store
 from ..clients.polar_client import License
 from ..config import get_auth_settings, get_billing_settings
 from ..errors import (
+    FreeDraftLimitError,
     FreeLimitError,
     FreeNetworkLimitError,
     LicenseCheckError,
@@ -60,15 +61,30 @@ def _month_start() -> date:
     return now().date().replace(day=1)
 
 
-def period_start(plan: str) -> date:
-    """Free counts run from Monday, a pass's from the first of the month (UTC)."""
-    return _week_start() if plan == "free" else _month_start()
+def period(plan: str, feature: Feature) -> Literal["week", "month"]:
+    """Free analyses are counted per week, everything else per month (UTC)."""
+    return "week" if plan == "free" and feature == "analysis" else "month"
 
 
-def next_reset(plan: str) -> date:
-    if plan == "free":
+def _period_start(plan: str, feature: Feature) -> date:
+    return _week_start() if period(plan, feature) == "week" else _month_start()
+
+
+def next_reset(plan: str, feature: Feature) -> date:
+    if period(plan, feature) == "week":
         return _week_start() + timedelta(days=7)
     return (_month_start() + timedelta(days=32)).replace(day=1)
+
+
+def pass_uses() -> dict[Feature, int]:
+    """What a pass gives per month."""
+    settings = get_billing_settings()
+    drafts = settings.pro_drafts_per_month
+    return {
+        "analysis": settings.pro_analyses_per_month,
+        "tailor": drafts,
+        "cover_letter": drafts,
+    }
 
 
 def _subject(kind: str, value: str) -> str:
@@ -157,12 +173,14 @@ def find_access(
         if _KEY.fullmatch(license_key):
             known = license_cache.check(license_key, ask_license)
         if known.valid:
-            limit = {_subject("license", license_key): settings.pro_uses_per_month}
+            subject = _subject("license", license_key)
             return Access(
                 plan="pro",
                 license="valid",
                 pass_ends=known.expires_at,
-                limits={feature: limit for feature in FEATURES},
+                limits={
+                    feature: {subject: uses} for feature, uses in pass_uses().items()
+                },
             )
         # an ended pass falls back to the free plan
         status = "invalid"
@@ -171,18 +189,20 @@ def find_access(
         own = _subject("install", install_id)
     else:
         own = _subject("session", caller)
-    return Access(
-        plan="free",
-        license=status,
-        limits={
-            "analysis": {
-                own: settings.free_analyses_per_week,
-                _subject(
-                    "network", _network(ip)
-                ): settings.free_analyses_per_network_per_week,
-            }
-        },
-    )
+    network = _subject("network", _network(ip))
+    limits: dict[Feature, dict[str, int]] = {
+        "analysis": {
+            own: settings.free_analyses_per_week,
+            network: settings.free_analyses_per_network_per_week,
+        }
+    }
+    if settings.free_drafts_per_month:
+        drafts = {
+            own: settings.free_drafts_per_month,
+            network: settings.free_drafts_per_network_per_month,
+        }
+        limits["tailor"] = limits["cover_letter"] = drafts
+    return Access(plan="free", license=status, limits=limits)
 
 
 @contextmanager
@@ -198,19 +218,21 @@ def use(access: Access, feature: Feature):
     limits = access.limits.get(feature)
     if limits is None:
         raise ProRequiredError()
-    period = period_start(access.plan).isoformat()
+    start = _period_start(access.plan, feature).isoformat()
     # weeks and months are in one table, so what is still running of either is kept
     oldest = min(_week_start(), _month_start()).isoformat()
-    full = usage_store.reserve(limits, feature, period, oldest)
+    full = usage_store.reserve(limits, feature, start, oldest)
     if full:
         if access.plan == "pro":
             raise ProLimitError()
+        if feature != "analysis":
+            raise FreeDraftLimitError()
         own = next(iter(limits))
         raise FreeLimitError() if full == own else FreeNetworkLimitError()
     try:
         yield
     except BaseException:
-        usage_store.refund(limits, feature, period)
+        usage_store.refund(limits, feature, start)
         raise
 
 
@@ -219,9 +241,9 @@ def allowance(access: Access, feature: Feature) -> tuple[int, int]:
     limits = access.limits.get(feature)
     if not limits:
         return 0, 0
-    period = period_start(access.plan).isoformat()
+    start = _period_start(access.plan, feature).isoformat()
     left = min(
-        limit - usage_store.count(subject, feature, period)
+        limit - usage_store.count(subject, feature, start)
         for subject, limit in limits.items()
     )
     return max(left, 0), next(iter(limits.values()))

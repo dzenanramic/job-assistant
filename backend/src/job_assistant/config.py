@@ -158,15 +158,20 @@ class BillingSettings(BaseSettings):
         hide_input_in_errors=True,  # the same file holds the API keys
     )
     billing_enabled: bool = False
-    # the SQLite file with the monthly counts; it must outlive a restart
+    # the SQLite file with the counts; it must outlive a restart
     usage_db_file: str | None = None
     free_analyses_per_week: int = Field(default=5, ge=0)
     # For all free callers of one network together: an install id is easily replaced.
     # Higher, so that people who share an address get their own.
     free_analyses_per_network_per_week: int = Field(default=20, ge=0)
-    # of each paid feature, per license key: bounds what a shared key can cost
-    pro_uses_per_month: int = Field(default=100, ge=1)
-    # Shown before the checkout, e.g. "€7". Polar charges what is set there.
+    # A taste of the paid features. Drafts are CV edits and cover letters, each with
+    # its own count; 0 means they need a pass.
+    free_drafts_per_month: int = Field(default=1, ge=0)
+    free_drafts_per_network_per_month: int = Field(default=4, ge=0)
+    # per license key: bounds what a shared key can cost
+    pro_analyses_per_month: int = Field(default=100, ge=1)
+    pro_drafts_per_month: int = Field(default=30, ge=1)
+    # Shown before the checkout, e.g. "€5". Polar charges what is set there.
     pro_price: str = Field(default="", max_length=20)
     # Public ids, not secrets. The benefit is the license key benefit of the pass.
     polar_organization_id: UUID | None = None

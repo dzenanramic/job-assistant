@@ -229,6 +229,8 @@ export const createLetter = ({
   });
 
   return {
+    // Whether there is something to show for this key, or soon will be.
+    has: (key) => drafts.has(key) || pending.has(key) || errors.has(key),
     close() {
       setOpen(false);
     },

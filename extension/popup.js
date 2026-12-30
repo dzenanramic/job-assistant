@@ -81,6 +81,9 @@ const views = {
   plan: document.getElementById("viewPlan"),
 };
 const passOffer = document.getElementById("passOffer");
+const passOfferTitle = document.getElementById("passOfferTitle");
+const passOfferText = document.getElementById("passOfferText");
+const draftsLeft = document.getElementById("draftsLeft");
 const planLine = document.getElementById("planLine");
 const planLineMeter = document.getElementById("planLineMeter");
 const planLineText = document.getElementById("planLineText");
@@ -144,6 +147,8 @@ const plan = createPlan({
     offer: document.getElementById("planOffer"),
     offerTitle: document.getElementById("planOfferTitle"),
     uses: document.getElementById("planOfferAnalyses"),
+    edits: document.getElementById("planOfferEdits"),
+    letters: document.getElementById("planOfferLetters"),
     buy: document.getElementById("planBuy"),
     form: document.getElementById("planForm"),
     key: document.getElementById("planKey"),
@@ -160,8 +165,27 @@ const plan = createPlan({
   },
 });
 
-const outOfAnalyses = () =>
-  plan.current()?.allowances.analysis?.remaining === 0;
+const usedUp = (feature) =>
+  plan.current()?.allowances[feature]?.remaining === 0;
+const outOfAnalyses = () => usedUp("analysis");
+
+// Checked before a draft, so that the CV is not sent only to be refused. Asked
+// again first: a pass or a new month may have changed it.
+const checkDraft = async (feature) => {
+  if (!usedUp(feature)) return;
+  await plan.refresh();
+  if (!usedUp(feature)) return;
+  const { plan: name, allowances } = plan.current();
+  throw new Error(
+    t(
+      name === "pro"
+        ? "errProLimit"
+        : allowances[feature].limit
+          ? "errFreeDraftLimit"
+          : "errProRequired",
+    ),
+  );
+};
 
 // Runs a request that the plan counts, then asks what is left.
 const counted = async (send) => {
@@ -271,6 +295,7 @@ const tailorContext = (job, entry) => {
     key: JSON.stringify([job.key, entry.cvHash, requirements]),
     run: async () => {
       const language = languageSelect.value;
+      await checkDraft("tailor");
       const text = await jobText();
       return counted(() => tailorCv(text, cv, requirements, { language }));
     },
@@ -290,12 +315,32 @@ const letterContext = (job, entry, saved) => {
     saved: saved?.coverLetter,
     run: async (options) => {
       const language = languageSelect.value;
+      await checkDraft("cover_letter");
       const text = await jobText();
       return counted(() =>
         draftLetter(text, cv, requirements, { ...options, language }),
       );
     },
   };
+};
+
+// Under the two buttons: how many drafts are free, and what needs a pass.
+const drawDraftPlan = (shown, noEdits, noLetter) => {
+  const { tailor: edits, cover_letter: letters } =
+    plan.current()?.allowances ?? {};
+  show(
+    draftsLeft,
+    shown && !(noEdits && noLetter)
+      ? t("draftsLeft", edits?.remaining ?? 0, letters?.remaining ?? 0)
+      : "",
+  );
+  passOffer.hidden = !shown || !(noEdits || noLetter);
+  if (passOffer.hidden) return;
+  passOfferTitle.textContent = t(
+    noEdits && noLetter ? "passOfferTitle" : noEdits ? "planEdits" : "planLetters",
+  );
+  const limit = (noEdits ? edits : letters)?.limit;
+  passOfferText.textContent = t(limit ? "passOfferUsed" : "passOfferText");
 };
 
 // Unchanged content is left alone, so that open rows stay open and nothing is
@@ -415,10 +460,18 @@ const render = async () => {
 
   const account = plan.current();
   const tailoring = running ? null : tailorContext(job, entry);
+  const lettering = running ? null : letterContext(job, entry, saved);
   const free = account?.plan === "free";
-  tailor.show(free ? null : tailoring);
-  letter.show(free || running ? null : letterContext(job, entry, saved));
-  passOffer.hidden = !free || !tailoring;
+  // What was made with the last free use stays on screen.
+  const noEdits = free && usedUp("tailor");
+  const noLetter = free && usedUp("cover_letter");
+  tailor.show(noEdits && !tailor.has(tailoring?.key) ? null : tailoring);
+  letter.show(
+    noLetter && lettering?.saved === undefined && !letter.has(lettering?.key)
+      ? null
+      : lettering,
+  );
+  drawDraftPlan(!!tailoring && free, noEdits, noLetter);
 
   tabButtons.plan.hidden = !account;
   const left = account?.allowances.analysis;

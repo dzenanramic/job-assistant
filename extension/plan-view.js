@@ -36,7 +36,7 @@ const day = (value) =>
 
 // `load(key)` asks the server; without a key it uses the saved one.
 export const createPlan = ({
-  elements: { title, status, usage, offer, offerTitle, uses, buy, form, key, use, remove, error },
+  elements: { title, status, usage, offer, offerTitle, uses, edits, letters, buy, form, key, use, remove, error },
   load,
   open,
   onChange,
@@ -65,9 +65,10 @@ export const createPlan = ({
         : "";
     status.hidden = !status.textContent;
 
-    const rows = FEATURES.filter(([name]) => plan.allowances[name]?.limit).map(
-      ([name, label]) => {
-        const { remaining, limit } = plan.allowances[name];
+    const shown = FEATURES.filter(([name]) => plan.allowances[name]?.limit);
+    const rows = shown.flatMap(
+      ([name, label], index) => {
+        const { remaining, limit, resets_on: resets } = plan.allowances[name];
         const row = node(doc, "li");
         const words = node(doc, "div", "plan-row");
         words.append(
@@ -75,19 +76,23 @@ export const createPlan = ({
           node(doc, "span", "small", t("planLeft", remaining, limit)),
         );
         row.append(words, meter(doc, { remaining, limit }));
-        return row;
+        // said once for the features that start again together
+        const next = plan.allowances[shown[index + 1]?.[0]];
+        return next?.resets_on === resets
+          ? [row]
+          : [row, node(doc, "li", "meta", t("planResets", day(resets)))];
       },
     );
-    usage.replaceChildren(
-      ...rows,
-      node(doc, "li", "meta", t("planResets", day(plan.resets_on))),
-    );
+    usage.replaceChildren(...rows);
 
     offer.hidden = pro;
     offerTitle.textContent = plan.price
       ? t("planOfferPrice", plan.price)
       : t("planPass");
-    uses.textContent = t("planOfferAnalyses", plan.pass_uses);
+    const gives = plan.pass_uses ?? {};
+    uses.textContent = t("planOfferAnalyses", gives.analysis);
+    edits.textContent = t("planOfferEdits", gives.tailor);
+    letters.textContent = t("planOfferLetters", gives.cover_letter);
     form.hidden = pro;
     remove.hidden = !hasKey;
   };

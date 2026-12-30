@@ -104,6 +104,7 @@
             <button id="letterToggle" type="button" aria-controls="letter" aria-expanded="false" hidden
                 data-i18n="letterTitle"></button>
         </div>
+        <p id="draftsLeft" class="small" hidden></p>
 
         <section id="letter" data-i18n-label="letterTitle" hidden>
             <div class="letter-options">
@@ -145,10 +146,10 @@
         <!-- The suggestions, under CV edits. -->
         <div id="tips" class="analysis" hidden></div>
 
-        <!-- In place of the two buttons, on the free plan. -->
+        <!-- What the free plan does not cover, or no longer does. -->
         <section id="passOffer" class="tool" hidden>
-            <h3 data-i18n="passOfferTitle"></h3>
-            <p class="small" data-i18n="passOfferText"></p>
+            <h3 id="passOfferTitle"></h3>
+            <p id="passOfferText" class="small"></p>
             <button id="passOfferButton" type="button" data-i18n="planSee"></button>
         </section>
 
@@ -214,8 +215,8 @@
             <h3 id="planOfferTitle"></h3>
             <ul class="points">
                 <li id="planOfferAnalyses"></li>
-                <li data-i18n="planOfferEdits"></li>
-                <li data-i18n="planOfferLetters"></li>
+                <li id="planOfferEdits"></li>
+                <li id="planOfferLetters"></li>
             </ul>
             <p class="small" data-i18n="planOfferTerms"></p>
             <button id="planBuy" class="primary" type="button" data-i18n="planBuy"></button>
