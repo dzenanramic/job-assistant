@@ -8,6 +8,7 @@
     "lint": "npx --yes eslint@10.17.0 --config ../.github/eslint.config.mjs --max-warnings 0 .",
     "test": "node --import ./node-i18n.mjs --test",
     "vendor": "node vendor.mjs",
+    "privacy": "node privacy-page.mjs",
     "zip": "node build.mjs --zip"
   },
   "license": "ISC",

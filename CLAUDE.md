@@ -8,6 +8,22 @@ Job Assistant compares a job ad with a CV and returns a structured fit analysis,
 - `backend/`: FastAPI, Python 3.10+, managed with `uv`
 - `web/`: a small web client, plain ES modules
 
+## Deployed: this is live
+
+This project is **publicly deployed** at <https://job.dzelog.com> (anyone, no login) from this server, built from this folder
+(`~/apps`). State as of 2026-12-31. Setup, control script and troubleshooting:
+`~/apps/server/README.md`.
+
+- **Publish a change:** `~/apps/server/server.sh up`. It builds from the working folders of
+  all apps, so uncommitted edits in any of them go live too. Ask the owner first.
+- **Check:** `~/apps/server/server.sh status`
+- **Do not run `docker compose` here directly:** it acts on the live containers without the
+  server settings. Use `~/apps/server/server.sh dc job ...`.
+- Port `127.0.0.1:8000` is taken by the live backend; use another port for a development server.
+- Provider calls made through the live site cost money.
+- The browser extension is not published. It talks to `https://job.dzelog.com`, not to a local server.
+
+
 ## Commands
 
 ```bash
@@ -41,7 +57,7 @@ The extension has no bundler; load `extension/` through `chrome://extensions` â†
 
 1. `popup.js` parses the CV PDF in the browser (`cv.js`, `file-utils.js`, vendored pdf.js) and keeps the text in `chrome.storage.session`.
 2. On Analyze, `chrome-utils.js` reads the active tab and `text-utils.js` extracts the ad using the site's entry in `adapters.js`.
-3. `api.js` gets a session token from `POST /api/v1/session`, then POSTs `{ text, cvText }` to `/jobs/` on `http://127.0.0.1:8000` (`config.js`).
+3. `api.js` gets a session token from `POST /api/v1/session`, then POSTs `{ text, cvText }` to `/jobs/` on `https://job.dzelog.com` (`config.js`), after the user has agreed once (`consent.js`).
 4. `api/v1/analyze.py` checks the token and builds `AnalysisService` (`services/analyzer.py`) through the `get_analysis_service` dependency.
 5. The service checks input size and the token budget, then runs the TypeSafe injection guard (`clients/jev_client.py`) on the CV and the job ad. DeepSeek is not called unless both pass.
 6. `ai_response` (`clients/deepseek_client.py`) extracts CV skills and job requirements, compares them, and rewrites the suggestions if TypeSafe judges them too vague.

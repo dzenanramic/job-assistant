@@ -8,6 +8,22 @@ its text and the job ad go to a FastAPI backend, which checks both for prompt in
 TypeSafe and analyses them with DeepSeek. You can also save jobs, track their application status in
 **My jobs** and export them to CSV.
 
+## Deployed: this is live
+
+This project is **publicly deployed** at <https://job.dzelog.com> (anyone, no login) from this server, built from this folder
+(`~/apps`). State as of 2026-12-31. Setup, control script and troubleshooting:
+`~/apps/server/README.md`.
+
+- **Publish a change:** `~/apps/server/server.sh up`. It builds from the working folders of
+  all apps, so uncommitted edits in any of them go live too. Ask the owner first.
+- **Check:** `~/apps/server/server.sh status`
+- **Do not run `docker compose` here directly:** it acts on the live containers without the
+  server settings. Use `~/apps/server/server.sh dc job ...`.
+- Port `127.0.0.1:8000` is taken by the live backend; use another port for a development server.
+- Provider calls made through the live site cost money.
+- The browser extension is not published. It talks to `https://job.dzelog.com`, not to a local server.
+
+
 ## How it works
 
 ```mermaid
@@ -65,7 +81,11 @@ To use Docker instead, see [Run with Docker](backend/README.md#run-with-docker).
 3. Choose your CV: a PDF with selectable text, at most 5 MB and 60,000 characters.
 4. Click **Analyze**.
 
-The extension calls `http://127.0.0.1:8000` and no other address.
+The first time, the panel asks you to agree before the CV is sent.
+
+The extension calls `https://job.dzelog.com` and no other address, so a backend started as above is
+not used by it. To use your own, change the address in `extension/config.js` and in
+`host_permissions` and `connect-src` in `extension/manifest.json`, then reload the extension.
 
 ## Configuration
 
@@ -79,7 +99,7 @@ There is also a phone-friendly [web client](web/README.md) for pasted job ads.
 
 Paid endpoints need `Authorization: Bearer <token>`, with a token from `POST /api/v1/session`; the
 extension and web client do this by themselves ([details](backend/README.md#authentication)).
-There is nothing to configure on your own computer. After updating the backend, reload the extension
+There is nothing to configure in the extension. After updating the backend, reload the extension
 in `chrome://extensions`: versions before 1.2.0 send no token and get `401`.
 
 The analysis endpoint is `POST /api/v1/jobs/` (`POST /jobs/`, used by the extension, is a
@@ -172,4 +192,5 @@ sent and stored.
 ## Roadmap
 
 Work is tracked in [`docs/tickets/`](docs/tickets/README.md), where the index lists each ticket's
-status. Per-user history (MOB-005) and public deployment (ARCH-003) are not started.
+status. Per-user history (MOB-005) is not started. The web client and backend are deployed
+(see above); publishing the extension (ARCH-003) is not done.

@@ -12,6 +12,7 @@ Run from `extension/` with Node 24:
 | `npm ci --omit=optional` | Installs `jsdom` and `pdfjs-dist` (for `lib/`)         |
 | `npm run lint`           | ESLint with `../.github/eslint.config.mjs`             |
 | `npm test`               | `node --test`                                          |
+| `npm run privacy`        | Rewrites the public `web/public/privacy.html`          |
 | `npm run vendor`         | Refreshes `lib/` (see [lib/README.md](lib/README.md))  |
 | `npm run zip`            | Writes `../dist/job-assistant-<version>.zip`           |
 

@@ -309,7 +309,7 @@
     "message": "Analiza je istekla nakon $1 s. Pokušajte ponovno."
   },
   "apiUnreachable": {
-    "message": "Usluga analize na $1 nije dostupna. Je li poslužitelj pokrenut?"
+    "message": "Usluga analize na $1 nije dostupna. Provjerite vezu i pokušajte ponovno."
   },
   "apiUnreadable": {
     "message": "Usluga analize vratila je nečitljiv odgovor. Pokušajte ponovno."
@@ -399,7 +399,7 @@
     "message": "Tko ih prima i zašto"
   },
   "pProviders": {
-    "message": "Taj poslužitelj šalje podatke ovim vanjskim pružateljima usluga, koristeći API ključeve osobe koja ga je postavila."
+    "message": "Taj poslužitelj šalje podatke ovim vanjskim pružateljima usluga, koristeći nositeljeve API ključeve."
   },
   "pTypesafe": {
     "message": "prima tekst vašeg životopisa i stranice s oglasom radi provjere na prompt injection (upute kojima se pokušava manipulirati umjetnom inteligencijom). Prima i popis vještina iz životopisa, popis zahtjeva iz oglasa i prijedloge, kako bi provjerio jesu li prijedlozi konkretni. Kad kliknete Prilagodi životopis ili Napiši nacrt, ponovno prima tekst životopisa, stranice s oglasom i zahtjeve radi iste provjere."
@@ -468,7 +468,7 @@
     "message": "Izvezena CSV datoteka obična je datoteka sa spremljenim poslovima i bilješkama, uključujući citate iz životopisa. Proširenje je ne može izbrisati, pa to učinite sami."
   },
   "pDeleteSent": {
-    "message": "Job Assistant ne može izbrisati podatke već poslane servisima TypeSafe ili DeepSeek. Obratite se pružatelju usluge ili osobi koja je postavila vaš poslužitelj jer su korisnički računi njezini."
+    "message": "Job Assistant ne može izbrisati podatke već poslane servisima TypeSafe ili DeepSeek. Obratite se pružatelju usluge ili nositelju proširenja jer su korisnički računi njegovi."
   },
   "pTerms": {
     "message": "Uvjeti pružatelja usluga o čuvanju podataka i treniranju"
@@ -624,7 +624,7 @@
     "message": "brojači zahtjeva i tokena pod nasumičnim brojem iz vašeg pristupnog tokena i pod vašom IP adresom, radi ograničavanja korištenja. Drže se u memoriji i brišu nakon otprilike jednog dana, kad stigne kasniji zahtjev, ili kad se poslužitelj zaustavi. Zapisnik pristupa poslužitelja također bilježi IP adrese. Ako se sesija opozove, čuva se hash njezina broja, na disku ako je poslužitelj tako postavljen."
   },
   "pServer": {
-    "message": "Proširenje šalje oba teksta Job Assistant poslužitelju na vašem računalu, na adresi 127.0.0.1:8000."
+    "message": "Proširenje šalje oba teksta Job Assistant poslužitelju na https://job.dzelog.com. Veza prolazi kroz Cloudflare, koji može vidjeti nešifrirane podatke."
   },
   "replaceCv": {
     "message": "Zamijeni"
@@ -787,5 +787,29 @@
   },
   "niceCount": {
     "message": "Poželjno ($1)"
+  },
+  "consentTitle": {
+    "message": "Prije slanja životopisa"
+  },
+  "consentText": {
+    "message": "Analiziraj, Prilagodi životopis i Napiši nacrt šalju cijeli tekst vašeg životopisa, uključujući kontaktne podatke u njemu, i tekst stranice s oglasom Job Assistant poslužitelju na job.dzelog.com. Poslužitelj ih prosljeđuje servisima TypeSafe i DeepSeek radi provjere i analize."
+  },
+  "consentPrivacy": {
+    "message": "Pročitajte stranicu o privatnosti"
+  },
+  "consentAgree": {
+    "message": "Pristajem, analiziraj"
+  },
+  "consentDecline": {
+    "message": "Ne sada"
+  },
+  "pOperator": {
+    "message": "Poslužiteljem upravlja nositelj ovog proširenja. Za pitanja o svojim podacima ili zahtjev za njihovo brisanje pišite na dzenan.ramic1210@gmail.com."
+  },
+  "pLimitedUse": {
+    "message": "Job Assistant podatke koje čita koristi u skladu s Pravilima o korisničkim podacima Chrome web-trgovine, uključujući zahtjeve o ograničenoj upotrebi (Limited Use). Podaci se koriste samo za ovdje opisane funkcije. Ne prodaju se, ne koriste za oglašavanje ni procjenu kreditne sposobnosti i ljudi ih ne čitaju, osim uz vaš pristanak, kad je to potrebno radi sigurnosti ili kad to zahtijeva zakon."
+  },
+  "pConsentStore": {
+    "message": "da ste pristali na slanje životopisa i na koji poslužitelj."
   }
 }

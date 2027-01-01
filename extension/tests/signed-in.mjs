@@ -2,7 +2,7 @@
 // test of one request sees only that request.
 export const signedIn = {
   get: async () => ({
-    session: { url: "http://127.0.0.1:8000", token: "test-token", renewAt: Infinity },
+    session: { url: "https://job.dzelog.com", token: "test-token", renewAt: Infinity },
   }),
 };
 

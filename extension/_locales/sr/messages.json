@@ -309,7 +309,7 @@
     "message": "Analiza je istekla posle $1 s. Pokušajte ponovo."
   },
   "apiUnreachable": {
-    "message": "Servis za analizu na $1 nije dostupan. Da li je server pokrenut?"
+    "message": "Servis za analizu na $1 nije dostupan. Proverite vezu i pokušajte ponovo."
   },
   "apiUnreadable": {
     "message": "Servis za analizu vratio je nečitljiv odgovor. Pokušajte ponovo."
@@ -399,7 +399,7 @@
     "message": "Ko ih prima i zašto"
   },
   "pProviders": {
-    "message": "Taj server šalje podatke ovim spoljnim pružaocima usluga, koristeći API ključeve osobe koja ga je postavila."
+    "message": "Taj server šalje podatke ovim spoljnim pružaocima usluga, koristeći API ključeve vlasnika."
   },
   "pTypesafe": {
     "message": "prima tekst vašeg CV-ja i stranice sa oglasom radi provere na prompt injection (uputstva kojima se pokušava manipulisati veštačkom inteligencijom). Prima i spisak veština iz CV-ja, spisak zahteva iz oglasa i predloge, kako bi proverio da li su predlozi konkretni. Kada kliknete na Prilagodi CV ili Napiši nacrt, ponovo prima tekst CV-ja, stranice sa oglasom i zahteve radi iste provere."
@@ -468,7 +468,7 @@
     "message": "Izvezena CSV datoteka je obična datoteka sa sačuvanim poslovima i beleškama, uključujući citate iz CV-ja. Ekstenzija ne može da je obriše, pa to uradite sami."
   },
   "pDeleteSent": {
-    "message": "Job Assistant ne može da obriše podatke već poslate servisima TypeSafe ili DeepSeek. Obratite se pružaocu usluge ili osobi koja je postavila vaš server, jer su nalozi njeni."
+    "message": "Job Assistant ne može da obriše podatke već poslate servisima TypeSafe ili DeepSeek. Obratite se pružaocu usluge ili vlasniku ekstenzije, jer su nalozi njegovi."
   },
   "pTerms": {
     "message": "Uslovi pružalaca usluga o čuvanju podataka i treniranju"
@@ -624,7 +624,7 @@
     "message": "brojači zahteva i tokena pod nasumičnim brojem iz vašeg pristupnog tokena i pod vašom IP adresom, radi ograničavanja korišćenja. Drže se u memoriji i brišu posle otprilike jednog dana, kada stigne kasniji zahtev, ili kada se server zaustavi. Pristupni log servera takođe beleži IP adrese. Ako se sesija opozove, čuva se heš njenog broja, na disku ako je server tako podešen."
   },
   "pServer": {
-    "message": "Proširenje šalje oba teksta Job Assistant serveru na vašem računaru, na adresi 127.0.0.1:8000."
+    "message": "Ekstenzija šalje oba teksta Job Assistant serveru na https://job.dzelog.com. Veza prolazi kroz Cloudflare, koji može da vidi nešifrovane podatke."
   },
   "replaceCv": {
     "message": "Zameni"
@@ -787,5 +787,29 @@
   },
   "niceCount": {
     "message": "Poželjno ($1)"
+  },
+  "consentTitle": {
+    "message": "Pre slanja CV-ja"
+  },
+  "consentText": {
+    "message": "Analiziraj, Prilagodi CV i Napiši nacrt šalju ceo tekst vašeg CV-ja, uključujući kontakt podatke u njemu, i tekst stranice sa oglasom Job Assistant serveru na job.dzelog.com. Server ih prosleđuje servisima TypeSafe i DeepSeek radi provere i analize."
+  },
+  "consentPrivacy": {
+    "message": "Pročitajte stranicu o privatnosti"
+  },
+  "consentAgree": {
+    "message": "Pristajem, analiziraj"
+  },
+  "consentDecline": {
+    "message": "Ne sada"
+  },
+  "pOperator": {
+    "message": "Serverom upravlja vlasnik ove ekstenzije. Za pitanja o svojim podacima ili zahtev za njihovo brisanje pišite na dzenan.ramic1210@gmail.com."
+  },
+  "pLimitedUse": {
+    "message": "Job Assistant podatke koje čita koristi u skladu sa Politikom o korisničkim podacima Chrome veb-prodavnice, uključujući zahteve o ograničenoj upotrebi (Limited Use). Podaci se koriste samo za ovde opisane funkcije. Ne prodaju se, ne koriste se za oglašavanje ni procenu kreditne sposobnosti i ljudi ih ne čitaju, osim uz vaš pristanak, kada je to potrebno radi bezbednosti ili kada to zahteva zakon."
+  },
+  "pConsentStore": {
+    "message": "da ste pristali na slanje CV-ja i na koji server."
   }
 }

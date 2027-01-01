@@ -3,7 +3,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { emptyLocal } from "./signed-in.mjs";
 import { sendTextToApi } from "../api.js";
 
-const SERVER = "http://127.0.0.1:8000";
+const SERVER = "https://job.dzelog.com";
 const ANALYSIS = { score: 1, strengths: [], gaps: [], suggestions: [] };
 const realFetch = globalThis.fetch;
 let stored;

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { DEFAULT_API_URL } from "../config.js";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { boards } from "../adapters.js";
@@ -105,7 +106,10 @@ test("host_permissions cover exactly the detected job hosts", () => {
   );
   assert.ok(!manifest.permissions.includes("activeTab"));
 
-  const patterns = manifest.host_permissions.filter((p) => p.startsWith("https:"));
+  // One more is for the Job Assistant server.
+  const server = `${DEFAULT_API_URL}/*`;
+  assert.ok(manifest.host_permissions.includes(server));
+  const patterns = manifest.host_permissions.filter((p) => p !== server);
   assert.deepEqual(
     patterns.sort(),
     boards

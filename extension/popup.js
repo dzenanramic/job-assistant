@@ -21,6 +21,7 @@ import {
 } from "./render.js";
 import { scoreOf } from "./requirements.js";
 import { readCv } from "./cv.js";
+import { giveConsent, hasConsent } from "./consent.js";
 import {
   RESULTS_KEY,
   clearResults,
@@ -89,6 +90,7 @@ const planLineMeter = document.getElementById("planLineMeter");
 const planLineText = document.getElementById("planLineText");
 
 const actionBar = document.getElementById("action");
+const consentBox = document.getElementById("consent");
 const example = document.getElementById("example");
 const setup = document.getElementById("setup");
 const setupToggle = document.getElementById("setupToggle");
@@ -590,6 +592,12 @@ const handleExtract = async () => {
     showError(UNSUPPORTED_PAGE);
     return;
   }
+  // Tailoring and letters need a result, so this covers them too.
+  if (!(await hasConsent())) {
+    consentBox.hidden = false;
+    consentBox.scrollIntoView();
+    return;
+  }
   if (pending.has(job.key)) return;
   // Checked again first: a pass or a new month may have changed it. The CV is not
   // sent only to be refused.
@@ -658,6 +666,18 @@ const handleExtract = async () => {
     await render();
     resetWait();
   }
+};
+
+const handleConsent = async () => {
+  try {
+    await giveConsent();
+  } catch (error) {
+    console.error(error);
+    showError(t("errorPrefix", error.message));
+    return;
+  }
+  consentBox.hidden = true;
+  await handleExtract();
 };
 
 // Runs a click that writes a saved job, and keeps what it says with that job.
@@ -845,6 +865,10 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 });
 
 extractButton.addEventListener("click", handleExtract);
+document.getElementById("consentAgree").addEventListener("click", handleConsent);
+document.getElementById("consentDecline").addEventListener("click", () => {
+  consentBox.hidden = true;
+});
 removeCvButton.addEventListener("click", handleRemoveCv);
 cvInput.addEventListener("change", handleAddCv);
 document.addEventListener("dragenter", handleDrag);

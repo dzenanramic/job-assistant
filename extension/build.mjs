@@ -26,6 +26,7 @@ const skipped = [
   "build.mjs",
   "vendor.mjs",
   "node-i18n.mjs",
+  "privacy-page.mjs",
   "README.md",
 ];
 await cp(source, resolve(out), {

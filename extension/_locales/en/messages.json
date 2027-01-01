@@ -309,7 +309,7 @@
     "message": "The analysis timed out after $1 seconds. Please try again."
   },
   "apiUnreachable": {
-    "message": "Can't reach the analysis service at $1. Is the backend running?"
+    "message": "Can't reach the analysis service at $1. Check your connection and try again."
   },
   "apiUnreadable": {
     "message": "The analysis service returned an unreadable response. Please try again."
@@ -399,7 +399,7 @@
     "message": "Who receives it, and why"
   },
   "pProviders": {
-    "message": "That server sends data to these outside providers, using the API keys of whoever set it up."
+    "message": "That server sends data to these outside providers, using the operator's API keys."
   },
   "pTypesafe": {
     "message": "receives your CV text and the job page text to check them for prompt injection (instructions meant to manipulate the AI). It also receives the skills listed from your CV, the requirements listed from the job ad and the suggestions, to check that the suggestions are specific. When you click Tailor CV or Write draft, it receives the CV text, the job page text and the requirements again, for the same injection check."
@@ -468,7 +468,7 @@
     "message": "A CSV file you export is an ordinary file that holds your saved jobs and notes, including the quotes from your CV. The extension cannot delete it, so delete it yourself."
   },
   "pDeleteSent": {
-    "message": "Job Assistant cannot delete data already sent to TypeSafe or DeepSeek. Contact the provider, or the person who set up your server, because the provider accounts are theirs."
+    "message": "Job Assistant cannot delete data already sent to TypeSafe or DeepSeek. Contact the provider or the operator, because the provider accounts are the operator's."
   },
   "pTerms": {
     "message": "Provider terms on retention and training"
@@ -624,7 +624,7 @@
     "message": "request and token counts under the random number in your access token and under your IP address, to limit use. They are held in memory, and dropped after about a day when a later request arrives, or when the server stops. The server’s access log also records IP addresses. If a session is revoked, a hash of its number is kept, on disk if the server is set up so."
   },
   "pServer": {
-    "message": "The extension sends both texts to the Job Assistant server on your computer, at 127.0.0.1:8000."
+    "message": "The extension sends both texts to the Job Assistant server at https://job.dzelog.com. The connection passes through Cloudflare, which can see the data unencrypted."
   },
   "replaceCv": {
     "message": "Replace"
@@ -787,5 +787,29 @@
   },
   "niceCount": {
     "message": "Nice to have ($1)"
+  },
+  "consentTitle": {
+    "message": "Before your CV is sent"
+  },
+  "consentText": {
+    "message": "Analyze, Tailor CV and Write draft send the full text of your CV, including any contact details in it, and the text of the job page to the Job Assistant server at job.dzelog.com. The server passes them to TypeSafe and DeepSeek to check and analyze them."
+  },
+  "consentPrivacy": {
+    "message": "Read the privacy page"
+  },
+  "consentAgree": {
+    "message": "Agree and analyze"
+  },
+  "consentDecline": {
+    "message": "Not now"
+  },
+  "pOperator": {
+    "message": "The server is run by the operator of this extension. To ask about your data or to have it deleted, write to dzenan.ramic1210@gmail.com."
+  },
+  "pLimitedUse": {
+    "message": "Job Assistant's use of the data it reads follows the Chrome Web Store User Data Policy, including the Limited Use requirements. The data is used only for the features described here. It is not sold, not used for advertising or to judge creditworthiness, and not read by people, unless you agree, or it is needed for security or required by law."
+  },
+  "pConsentStore": {
+    "message": "that you agreed to your CV being sent, and to which server."
   }
 }

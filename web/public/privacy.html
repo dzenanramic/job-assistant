@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Assistant: privacy</title>
+
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="privacy.css">
+</head>
+
+<body>
+    <h1>Job Assistant privacy</h1>
+    <p>Job Assistant compares your CV with a job ad. This page says where your data goes.</p>
+
+    <h2>What is read</h2>
+    <ul>
+        <li><strong>Your CV.</strong> <span>The PDF is read in your browser. The file and its name are not sent anywhere. Its full text is sent when you click Analyze, Tailor CV or Write draft.</span></li>
+        <li><strong>The job page.</strong> <span>When you click Analyze, Tailor CV, Write draft or Save job, the extension reads the visible text of the active tab on a supported site (LinkedIn, Dzobs or HelloWorld) and tries to cut it down to the job ad. The cut is not exact: other text on the page, which can include names (yours or other people's), may be sent too. On LinkedIn it also reads the ad's title from the page, to label the result. Save job sends nothing anywhere.</span></li>
+        <li><strong>The tab's address and title.</strong> <span>While the side panel is open, the extension reads these for the active tab on LinkedIn, Dzobs and HelloWorld, to show which job you are looking at. It does not read the page's content until you click Analyze, Tailor CV, Write draft or Save job, and browsing sends nothing.</span></li>
+    </ul>
+    <p>Contact details are not removed. Your name, email address, phone number and street address are sent if they are in your CV. To keep them private, remove them before you upload the PDF.</p>
+
+    <h2>Who receives it, and why</h2>
+    <p>The server is run by the operator of this extension. To ask about your data or to have it deleted, write to dzenan.ramic1210@gmail.com.</p>
+    <p>The extension sends both texts to the Job Assistant server at https://job.dzelog.com. The connection passes through Cloudflare, which can see the data unencrypted.</p>
+    <p>That server sends data to these outside providers, using the operator's API keys.</p>
+    <ul>
+        <li><strong>TypeSafe</strong> <span>receives your CV text and the job page text to check them for prompt injection (instructions meant to manipulate the AI). It also receives the skills listed from your CV, the requirements listed from the job ad and the suggestions, to check that the suggestions are specific. When you click Tailor CV or Write draft, it receives the CV text, the job page text and the requirements again, for the same injection check.</span></li>
+        <li><strong>DeepSeek</strong> <span>receives your CV text to list your skills and the job page text to list the job's requirements. It then receives your full CV text again, with both lists, to judge each requirement and quote the part of your CV that meets it. If the suggestions are too general, it receives your full CV text once more to write better ones. When you click Tailor CV, it receives your full CV text, the job page text and the requirements your CV at least partly meets, to suggest edits. When you click Write draft, it receives your full CV text, the job page text and the requirements your CV meets, to write the draft. If you have set job preferences, it receives the job page text once more when you click Analyze, to read the job's conditions; it does not receive the preferences.</span></li>
+        <li><strong>Polar</strong> <span>sells the pass, if the server charges. You pay on its own page, under its own terms, and it receives what you enter there. The server sends it your pass key to check that it is valid, and never your CV or a job ad.</span></li>
+    </ul>
+    <p>If the CV or the job text fails the injection check, nothing is sent to DeepSeek.</p>
+    <p>Job Assistant's use of the data it reads follows the Chrome Web Store User Data Policy, including the Limited Use requirements. The data is used only for the features described here. It is not sold, not used for advertising or to judge creditworthiness, and not read by people, unless you agree, or it is needed for security or required by law.</p>
+
+    <h2>What is stored</h2>
+    <ul>
+        <li><strong>In your browser:</strong> <span>the CV text and file name, in the extension's session storage, so they survive closing the side panel. They are cleared when the browser closes and are not written to disk by the extension. Keeping the CV across browser restarts would mean storing it on disk, so the extension does not.</span></li>
+        <li><strong>In your browser:</strong> <span>the last 30 analysis results, in the same session storage. Each is kept with the job's title, its address (on LinkedIn, the job number), any warnings about reading the page, and a fingerprint (hash) of the CV used. An analysis includes short quotes copied from your CV. The edits from Tailor CV, which contain lines of your CV, are kept only in the side panel's memory and are gone when it closes or you remove the CV. A cover letter draft is kept the same way, unless the job is saved.</span></li>
+        <li><strong>On your disk, only for jobs you save:</strong> <span>when you click Save job, the extension keeps the job's title, site and address, the job description cut from the page, the latest analysis of it (score, requirements, strengths, gaps, suggestions and flags), the date, and then what you add: company, location, notes, status and the dates it changed. If you draft a cover letter for a saved job, or save a job after drafting one, the draft and your edits to it are kept too; it is based on your CV and can include your name and other details from it. This is in the extension's local storage in your browser profile. It stays after the browser closes, is not encrypted by the extension and is not synced to other devices. The analysis was made from your CV and contains quotes copied from it: for each requirement it may hold up to 200 characters, for up to 30 requirements, which together can be a large part of your CV and can include names or contact details. The description and your notes can contain names too. The CV file and its full text are not stored there. If job preferences were set at the analysis, it also holds the job's conditions with short quotes from the ad.</span></li>
+        <li><strong>Job page text of jobs you do not save:</strong> <span>not saved by the extension.</span></li>
+        <li><strong>On your disk:</strong> <span>the result language you chose.</span></li>
+        <li><strong>On your disk:</strong> <span>that you agreed to your CV being sent, and to which server.</span></li>
+        <li><strong>Access token:</strong> <span>when the side panel first opens, the server gives the extension a random token, with no sign-up, name or account. The extension keeps it in session storage until the browser closes and sends it only to that server, to show which requests belong together. The panel uses it to ask the server for your plan; that request holds nothing about your CV or the page.</span></li>
+        <li><strong>On the Job Assistant server:</strong> <span>it does not save or log the CV, the job text or the results to disk or logs. Skills extracted from your CV are kept in the server's memory and reused for 15 minutes; an expired entry is removed at the next analysis or when the server stops. This applies to the unmodified server with default logging settings. Debug logging in the provider libraries would record them.</span></li>
+        <li><strong>On the Job Assistant server:</strong> <span>request and token counts under the random number in your access token and under your IP address, to limit use. They are held in memory, and dropped after about a day when a later request arrives, or when the server stops. The server’s access log also records IP addresses. If a session is revoked, a hash of its number is kept, on disk if the server is set up so.</span></li>
+        <li><strong>Only if the server charges for analyses:</strong> <span>the extension keeps on your disk a random number it makes itself, used to count your free analyses and drafts, and your pass key if you enter one. It sends both only to the Job Assistant server. Remove the key from this browser, in Plan, deletes the key; removing the extension deletes both.</span></li>
+        <li><strong>Only if the server charges for analyses:</strong> <span>the server keeps on disk how many analyses, CV edits and cover letters were used in the week or month. The counts are stored under keyed hashes of that random number (or of the number in your access token), your network address and your pass key, not under the values themselves. A finished period is deleted when the next use is counted.</span></li>
+        <li><strong>At TypeSafe and DeepSeek:</strong> <span>governed by their terms, below. Job Assistant does not control it.</span></li>
+    </ul>
+
+    <h2>How to delete it</h2>
+    <ul>
+        <li>To remove the stored CV, click Remove CV in the side panel. Closing the browser, or reloading, disabling or removing the extension, also removes it. Choosing another file replaces it; earlier results are then kept and marked as outdated.</li>
+        <li>Remove CV also deletes the session's stored results. They are cleared when the browser closes, or the extension is reloaded, disabled or removed.</li>
+        <li>Saved jobs are not deleted by Remove CV or by closing the browser. In My jobs, use Delete job for one job or Delete all saved jobs for all of them. Removing the extension also deletes them.</li>
+        <li>A CSV file you export is an ordinary file that holds your saved jobs and notes, including the quotes from your CV. The extension cannot delete it, so delete it yourself.</li>
+        <li>Job Assistant cannot delete data already sent to TypeSafe or DeepSeek. Contact the provider or the operator, because the provider accounts are the operator's.</li>
+    </ul>
+
+    <h2>Provider terms on retention and training</h2>
+    <p>This is a short summary of the documents as read on 29 December 2026. They can change, and the documents themselves are what count.</p>
+
+    <h3>TypeSafe</h3>
+    <ul>
+        <li>It says it does not use inputs or outputs to train AI models without the customer's prior consent.</li>
+        <li>We found no fixed retention period for them. Its customer agreement allows it to keep customer data indefinitely for some purposes, including usage data derived from it, abuse monitoring and legal compliance.</li>
+        <li>Zero data retention can be requested for an account. Job Assistant does not turn it on.</li>
+    </ul>
+    <p>
+        <a href="https://typesafe.ai/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>,
+        <a href="https://typesafe.ai/legal/mca" target="_blank" rel="noopener noreferrer">customer agreement</a>,
+        <a href="https://typesafe.ai/legal/data-processing" target="_blank" rel="noopener noreferrer">data processing agreement</a>
+    </p>
+
+    <h3>DeepSeek</h3>
+    <ul>
+        <li>We found no statement in its Open Platform terms of how long API inputs are kept, or whether they are used for training.</li>
+        <li>Its privacy policy says it does not cover people who use apps built on the Open Platform, such as this one. Do not assume that its statements about retention, training or opting out apply to your data.</li>
+    </ul>
+    <p>
+        <a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html" target="_blank" rel="noopener noreferrer">Open Platform terms</a>,
+        <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a>
+    </p>
+
+    <h3>Polar</h3>
+    <p>
+        <a href="https://polar.sh/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+    </p>
+    
+
+
+
+</body></html>
